@@ -469,10 +469,36 @@ Need more than a quick answer? These guides cover the details.
 
     Yes, rebranding is available with a **Regular** or **Extended** license:
 
-    - **HTML Injection mode:** Customize text and labels via `config.js`
+    - **HTML Injection mode:** Customize text and labels via `.env` (`BRAND_HTML_INJECTION=true`)
     - **Full customization:** Edit frontend files directly (landing page, room pages, Open Graph tags)
 
     See the rebranding guides for [P2P](../mirotalk-p2p/rebranding.md) and [SFU](../mirotalk-sfu/rebranding.md).
+
+??? question "Is MiroTalk white-label? Can I remove MiroTalk branding?"
+
+    Yes. With a **Regular** or **Extended** license, you can white-label MiroTalk and run it under your own name, domain, and brand.
+
+    Branding is configured in **`.env`**. `config.js` (created from `config.template.js`) reads these variables and supplies the defaults. Always edit `.env` rather than `config.js`, so your branding survives updates:
+
+    ```bash
+    BRAND_HTML_INJECTION=true
+    APP_NAME="Acme Meetings"
+    APP_TITLE="<h1>Acme Meetings</h1>Private browser-based video calls."
+    APP_DESCRIPTION="Start a video call with one click."
+    OG_SITE_NAME="Acme Meetings"
+    OG_IMAGE_URL=https://meet.example.com/images/preview.png
+    OG_URL=https://meet.example.com
+    SHOW_POWERED_BY=false
+    SHOW_SPONSORS=false
+    SHOW_FOOTER=false
+    ```
+
+    - **Text and labels:** landing, new-room, and login/waiting pages (`APP_*`, `NEW_ROOM_*`, `WHO_ARE_YOU_*`, and similar)
+    - **Landing sections:** hide sponsors, powered-by badge, footer, and more with `SHOW_*=false`
+    - **Social previews:** Open Graph tags (`OG_*`)
+    - **Logos, colors, and layout:** set `BRAND_HTML_INJECTION=false` and edit the frontend views directly
+
+    See the rebranding guides for [P2P](../mirotalk-p2p/rebranding.md) and [SFU](../mirotalk-sfu/rebranding.md). To keep frontend changes safe across upgrades, see the update guides for [P2P](../mirotalk-p2p/updates.md) and [SFU](../mirotalk-sfu/updates.md).
 
 ---
 

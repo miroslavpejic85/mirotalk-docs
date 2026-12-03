@@ -266,7 +266,7 @@
       <p class="lead">Quick answers about MiroTalk products, self-hosting, licensing, and troubleshooting.</p>
       <div class="searchbox">
         <i data-lucide="search"></i>
-        <input class="search" id="search" type="search" placeholder="Search 50 questions..." aria-label="Search questions" autocomplete="off">
+        <input class="search" id="search" type="search" placeholder="Search 51 questions..." aria-label="Search questions" autocomplete="off">
         <button class="clear" id="clear" type="button" aria-label="Clear search"><i data-lucide="x"></i></button>
       </div>
       <p class="kbd-hint">Tip: press <kbd>/</kbd> to jump to search and <kbd>Esc</kbd> to clear it quickly.</p>
@@ -288,7 +288,7 @@
 <button class="topic" type="button" data-section="stun-turn-servers" aria-pressed="false"><i data-lucide="network"></i><span class="name">STUN &amp; TURN Servers</span><span class="num">2</span></button>
 <button class="topic" type="button" data-section="configuration" aria-pressed="false"><i data-lucide="settings"></i><span class="name">Configuration</span><span class="num">2</span></button>
 <button class="topic" type="button" data-section="api-integration" aria-pressed="false"><i data-lucide="plug"></i><span class="name">API &amp; Integration</span><span class="num">2</span></button>
-<button class="topic" type="button" data-section="features" aria-pressed="false"><i data-lucide="sparkles"></i><span class="name">Features</span><span class="num">8</span></button>
+<button class="topic" type="button" data-section="features" aria-pressed="false"><i data-lucide="sparkles"></i><span class="name">Features</span><span class="num">9</span></button>
 <button class="topic" type="button" data-section="licensing" aria-pressed="false"><i data-lucide="key-round"></i><span class="name">Licensing</span><span class="num">4</span></button>
 <button class="topic" type="button" data-section="room-customization" aria-pressed="false"><i data-lucide="sliders-horizontal"></i><span class="name">Room Customization</span><span class="num">3</span></button>
 <button class="topic" type="button" data-section="scaling-architecture" aria-pressed="false"><i data-lucide="trending-up"></i><span class="name">Scaling &amp; Architecture</span><span class="num">2</span></button>
@@ -304,7 +304,7 @@
 <option value="stun-turn-servers" data-name="STUN &amp; TURN Servers">STUN &amp; TURN Servers (2)</option>
 <option value="configuration" data-name="Configuration">Configuration (2)</option>
 <option value="api-integration" data-name="API &amp; Integration">API &amp; Integration (2)</option>
-<option value="features" data-name="Features">Features (8)</option>
+<option value="features" data-name="Features">Features (9)</option>
 <option value="licensing" data-name="Licensing">Licensing (4)</option>
 <option value="room-customization" data-name="Room Customization">Room Customization (3)</option>
 <option value="scaling-architecture" data-name="Scaling &amp; Architecture">Scaling &amp; Architecture (2)</option>
@@ -316,7 +316,7 @@
     </aside>
     <main class="content">
       <div class="status">
-        <span id="count" role="status" aria-live="polite">Showing 50 results</span>
+        <span id="count" role="status" aria-live="polite">Showing 51 results</span>
         <span class="actions"><button class="link-button" id="expand" type="button">Expand visible</button><button class="link-button" id="collapse" type="button">Collapse visible</button></span>
       </div>
       <div class="active-filters" id="active-filters" aria-live="polite" hidden>
@@ -789,11 +789,36 @@ REMOTE_CONTROL_SERVER_KEY=&lt;contents of id_ed25519.pub&gt;  # PUBLIC key only
 <div class="answer">
 <p>Yes, rebranding is available with a <strong>Regular</strong> or <strong>Extended</strong> license:</p>
 <ul>
-<li><strong>HTML Injection mode:</strong> Customize text and labels via <code>config.js</code></li>
+<li><strong>HTML Injection mode:</strong> Customize text and labels via <code>.env</code> (<code>BRAND_HTML_INJECTION=true</code>)</li>
 <li><strong>Full customization:</strong> Edit frontend files directly (landing page, room pages, Open Graph tags)</li>
 </ul>
 <p>See the rebranding guides for <a href="/mirotalk-p2p/rebranding/">P2P</a> and <a href="/mirotalk-sfu/rebranding/">SFU</a>.</p>
 <div class="answer-foot"><button class="copy" type="button" data-id="can-i-rebrand-mirotalk-with-my-own-logo-and-colors"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
+</details>
+<details class="qa" id="is-mirotalk-white-label-can-i-remove-mirotalk-branding">
+<summary><span class="qwrap"><span class="q" data-text="Is MiroTalk white-label? Can I remove MiroTalk branding?">Is MiroTalk white-label? Can I remove MiroTalk branding?</span><span class="snippet" hidden></span></span></summary>
+<div class="answer">
+<p>Yes. With a <strong>Regular</strong> or <strong>Extended</strong> license, you can white-label MiroTalk and run it under your own name, domain, and brand.</p>
+<p>Branding is configured in <strong><code>.env</code></strong>. <code>config.js</code> (created from <code>config.template.js</code>) reads these variables and supplies the defaults. Always edit <code>.env</code> rather than <code>config.js</code>, so your branding survives updates:</p>
+<pre><code class="language-bash">BRAND_HTML_INJECTION=true
+APP_NAME=&quot;Acme Meetings&quot;
+APP_TITLE=&quot;&lt;h1&gt;Acme Meetings&lt;/h1&gt;Private browser-based video calls.&quot;
+APP_DESCRIPTION=&quot;Start a video call with one click.&quot;
+OG_SITE_NAME=&quot;Acme Meetings&quot;
+OG_IMAGE_URL=https://meet.example.com/images/preview.png
+OG_URL=https://meet.example.com
+SHOW_POWERED_BY=false
+SHOW_SPONSORS=false
+SHOW_FOOTER=false
+</code></pre>
+<ul>
+<li><strong>Text and labels:</strong> landing, new-room, and login/waiting pages (<code>APP_*</code>, <code>NEW_ROOM_*</code>, <code>WHO_ARE_YOU_*</code>, and similar)</li>
+<li><strong>Landing sections:</strong> hide sponsors, powered-by badge, footer, and more with <code>SHOW_*=false</code></li>
+<li><strong>Social previews:</strong> Open Graph tags (<code>OG_*</code>)</li>
+<li><strong>Logos, colors, and layout:</strong> set <code>BRAND_HTML_INJECTION=false</code> and edit the frontend views directly</li>
+</ul>
+<p>See the rebranding guides for <a href="/mirotalk-p2p/rebranding/">P2P</a> and <a href="/mirotalk-sfu/rebranding/">SFU</a>. To keep frontend changes safe across upgrades, see the update guides for <a href="/mirotalk-p2p/updates/">P2P</a> and <a href="/mirotalk-sfu/updates/">SFU</a>.</p>
+<div class="answer-foot"><button class="copy" type="button" data-id="is-mirotalk-white-label-can-i-remove-mirotalk-branding"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
 </details>
 </section>
 <section class="faq-section" id="licensing" data-section="licensing" data-section-title="Licensing">
