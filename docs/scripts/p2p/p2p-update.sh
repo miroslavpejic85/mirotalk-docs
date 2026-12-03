@@ -19,6 +19,7 @@ PROJECT_DIR="/root/mirotalk"
 cd "$PROJECT_DIR" || error "Project directory not found!"
 
 git pull
+./scripts/sync-env.sh
 docker-compose down
 docker-compose pull
 docker image prune -f

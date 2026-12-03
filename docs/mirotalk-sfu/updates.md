@@ -11,6 +11,7 @@ For `Docker`:
 
 cd mirotalksfu
 git pull
+./scripts/sync-env.sh
 docker-compose down
 docker-compose pull
 docker image prune -f
@@ -24,13 +25,37 @@ For `PM2`:
 
 cd mirotalksfu
 git pull
+./scripts/sync-env.sh
 sudo npm ci
 pm2 restart app/src/Server.js
 ```
 
 Save it as `sfuUpdate.sh`, make it executable with `chmod +x sfuUpdate.sh`, and run `./sfuUpdate.sh` (see the [Self-Hosting Guide](self-hosting.md) for the full setup).
 
-After each update, compare your `.env` with the latest [`.env.template`](https://github.com/miroslavpejic85/mirotalksfu/blob/main/.env.template) and add any new variables.
+No fresh install is needed: `.env`, `app/src/config.js` and `docker-compose.yml` are git-ignored, so `git pull` never touches them. Using Dockge or another Docker UI? Run `git pull` and `./scripts/sync-env.sh` in the stack folder, then press **Update**.
+
+## ✅ Keep your settings up to date
+
+[`scripts/sync-env.sh`](https://github.com/miroslavpejic85/mirotalksfu/blob/main/scripts/sync-env.sh) (run by the update scripts above) is the command-line twin of MiroTalk Admin's **Sync env template**:
+
+- **`.env`**: options that are new in [`.env.template`](https://github.com/miroslavpejic85/mirotalksfu/blob/main/.env.template) are appended with their comments and default values. Your existing keys and values are never changed, and a backup is saved first as `.env.bak-<date>`.
+- **`app/src/config.js`**: checked for syntax errors and compared with the new `config.template.js`. If they differ, it shows how to see the differences and how to reset it to the new defaults.
+
+Preview the changes without touching anything:
+
+```bash
+./scripts/sync-env.sh --dry-run
+```
+
+!!! tip "Customize only `.env`"
+    Almost every `config.js` option is read from `.env`. Put all your custom settings in `.env` and leave `config.js` untouched, so updates never need manual fixes. With Docker you can also comment out the `config.js` volume in `docker-compose.yml`, so the image always uses its own up-to-date copy:
+
+    ```yaml
+    # - ./app/src/config.js:/src/app/src/config.js:ro
+    ```
+
+!!! note
+    A new option missing from `.env` simply uses its default, so syncing is only needed when you want to change one.
 
 ## Customized frontend files
 
