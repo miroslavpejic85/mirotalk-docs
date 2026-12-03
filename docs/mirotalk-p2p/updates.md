@@ -53,6 +53,8 @@ Preview the changes without touching anything:
 ./scripts/sync-env.sh --dry-run
 ```
 
+If Node.js is installed, you can also use `npm run sync-env` and `npm run sync-env:dry`.
+
 !!! tip "Customize only `.env`"
     Almost every `config.js` option is read from `.env`. Put all your custom settings in `.env` and leave `config.js` untouched, so updates never need manual fixes. With Docker, keep the `config.js` volume in `docker-compose.yml` commented out (the default), so the image always uses its own up-to-date copy.
 
