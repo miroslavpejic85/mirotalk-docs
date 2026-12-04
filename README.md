@@ -70,6 +70,9 @@ Open up [http://127.0.0.1:8000](http://127.0.0.1:8000/) in your browser.
 
 To host this documentation site on your own server, follow the [MiroTalk DOCS self-hosting guide](./docs/mirotalk-docs/self-hosting.md).
 
+> [!TIP]
+> **Recommended for production: [Netcup Root Server](https://www.netcup.com/en/?ref=309627)**. Dedicated CPU cores, plenty of RAM, and fast storage at the best price-to-performance. It's our top pick for running MiroTalk in production.
+
 ---
 
 ## Credits

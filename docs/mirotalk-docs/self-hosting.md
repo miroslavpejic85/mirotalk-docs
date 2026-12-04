@@ -14,11 +14,13 @@ Explore the sections relevant to your use case and enjoy full control over your 
 
 ## Requirements
 
+!!! tip "Recommended server: Netcup Root Server"
+    For the best price-to-performance, we recommend a **[Netcup Root Server](https://www.netcup.com/en/?ref=309627)**: dedicated CPU cores, plenty of RAM, and fast storage at a great price, ideal for running MiroTalk in production.
+
 - Server Selection:
+    - ⭐ **[Netcup](https://www.netcup.com/en/?ref=309627)** (Root Server) **Recommended**
     - [Hetzner](https://www.hetzner.com/cloud)
-    - [Netcup](https://www.netcup.com/en/?ref=309627) (Root Server)
     - [Hostinger](https://hostinger.com/?REFERRALCODE=MIROTALK)
-    - [Contabo](https://www.dpbolvw.net/click-101027391-14462707)
 - OS: Ubuntu 22.04 LTS.
 - Mandatory [MkDocs](https://www.mkdocs.org/)
 - Domain or Subdomain Name (e.g., `YOUR.DOMAIN.NAME`) with a DNS A record pointing to your server's IPv4 address.

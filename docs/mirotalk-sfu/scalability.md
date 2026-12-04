@@ -569,20 +569,30 @@ A single room is always hosted by one server. Rooms bigger than one server (casc
 
 | Provider | Plan | CPU | RAM | Storage | Traffic | Price/Month |
 |----------|------|-----|-----|---------|---------|-------------|
+| ⭐ **[Netcup](https://www.netcup.com/en/?ref=309627)** (Recommended) | RS 2000 G11 | 8 dedicated vCores | 16 GB | 512 GB SSD | Unlimited | **€17.99** |
 | **[Hetzner](https://hetzner.cloud/)** | CPX41 | 8 vCPU | 16 GB | 320 GB SSD | 20 TB | **€19.99** |
-| **[Netcup](https://www.netcup.com/en/?ref=309627)** | RS 2000 G11 | 8 vCores | 16 GB | 512 GB SSD | Unlimited | **€17.99** |
-| **[Contabo](https://www.dpbolvw.net/click-101027391-14462707)** | VPS 20 | 8 vCores | 24 GB | 200 GB SSD | Unlimited | **€14.00** |
 
 ### Load Balancer Options
 
 | Option | Cost/Month | Notes |
 |--------|------------|-------|
+| ⭐ [Netcup VPS 500 G11](https://www.netcup.com/en/?ref=309627) (Recommended) | €4.88 | 4 vCores, 4GB RAM |
 | Small VPS (Nginx) | €5-10 | 2 vCores, 4GB RAM sufficient |
 | Hetzner LB | €5.39 | Managed, auto-scaling |
-| Netcup VPS 500 G11 | €4.88 | 4 vCores, 4GB RAM |
 
 
 ### Total Cost Examples
+
+![netcup](../images/providers/netcup.png)
+
+**⭐ Recommended Setup [Netcup](https://www.netcup.com/en/?ref=309627):**
+
+-  3× Netcup RS 2000 (€17.99) = €54
+-  1× Netcup VPS 500 (LB) = €4.88
+-  **Total: ~€59/month** for ~2400 users
+-  🏆 **Best Overall:** Netcup - Perfect balance of price, performance, and reliability
+
+---
 
 ![hetzner](../images/providers/hetzner.png)
 
@@ -592,28 +602,6 @@ A single room is always hosted by one server. Rooms bigger than one server (casc
 -  1× Hetzner LB = €5.39
 -  **Total: ~€65/month** for ~2400 users
 -  ⚡ **Best Performance:** Hetzner - Premium network quality, best for production with high traffic
-
----
-
-![netcup](../images/providers/netcup.png)
-
-**Balanced Setup [Netcup](https://www.netcup.com/en/?ref=309627):**
-
--  3× Netcup RS 2000 (€17.99) = €54
--  1× Netcup VPS 500 (LB) = €4.88
--  **Total: ~€59/month** for ~2400 users
--  🏆 **Best Overall:** Netcup - Perfect balance of price, performance, and reliability
-
----
-
-![contabo](../images/providers/contabo.png)
-
-**Budget Setup [Contabo](https://www.dpbolvw.net/click-101027391-14462707):**
-
--  3× Contabo VPS 20 (€14.00) = €42
--  1× Netcup VPS 500 (LB) = €4.88
--  **Total: ~€47/month** for ~2400 users
--  💰 **Lowest Cost:** Contabo - Good for testing or budget-conscious deployments, but slower network
 
 ---
 

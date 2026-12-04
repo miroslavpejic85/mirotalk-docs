@@ -10,11 +10,13 @@ MiroTalk SFU is a scalable WebRTC solution for multi-party calls, using a Select
 
 ## Requirements
 
+!!! tip "Recommended server: Netcup Root Server"
+    For the best price-to-performance, we recommend a **[Netcup Root Server](https://www.netcup.com/en/?ref=309627)**: dedicated CPU cores, plenty of RAM, and fast storage at a great price, ideal for running MiroTalk in production.
+
 - Server Selection:
+    - ⭐ **[Netcup](https://www.netcup.com/en/?ref=309627)** (Root Server) **Recommended**
     - [Hetzner](https://www.hetzner.com/cloud)
-    - [Netcup](https://www.netcup.com/en/?ref=309627) (Root Server)
     - [Hostinger](https://hostinger.com/?REFERRALCODE=MIROTALK)
-    - [Contabo](https://www.dpbolvw.net/click-101027391-14462707)
 - OS: Ubuntu 22.04 LTS.
 - [Node.js](https://nodejs.org/en/) (LTS) and npm
 - [FFmpeg](https://ffmpeg.org/download.html) for optional [RTMP](../mirotalk-sfu/rtmp.md) streaming support.
