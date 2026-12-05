@@ -19,6 +19,16 @@
       "url": "https://buy.stripe.com/aFa3cucfX2dV3wc3Eabsc0b"
     }
   },
+  "lk": {
+    "regular": {
+      "price": "$129",
+      "url": "https://buy.stripe.com/cNi7sK5Rz19Rd6M3Eabsc0o"
+    },
+    "extended": {
+      "price": "$599",
+      "url": "https://buy.stripe.com/3cI8wOfs95q77Msb6Cbsc0p"
+    }
+  },
   "p2p": {
     "regular": {
       "price": "$79",

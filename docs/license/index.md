@@ -93,6 +93,7 @@ Each individual product purchase covers that product under the selected license.
 | --- | ---: | ---: |
 | [MiroTalk ULTIMATE](../sites/ultimate.html) | [{{ pricing.ultimate.regular.price }}]({{ pricing.ultimate.regular.url }}) | [{{ pricing.ultimate.extended.price }}]({{ pricing.ultimate.extended.url }}) |
 | [MiroTalk SFU](../sites/sfu.html) | [{{ pricing.sfu.regular.price }}]({{ pricing.sfu.regular.url }}) | [{{ pricing.sfu.extended.price }}]({{ pricing.sfu.extended.url }}) |
+| [MiroTalk LK](../sites/lk.html) | [{{ pricing.lk.regular.price }}]({{ pricing.lk.regular.url }}) | [{{ pricing.lk.extended.price }}]({{ pricing.lk.extended.url }}) |
 | [MiroTalk P2P](../sites/p2p.html) | [{{ pricing.p2p.regular.price }}]({{ pricing.p2p.regular.url }}) | [{{ pricing.p2p.extended.price }}]({{ pricing.p2p.extended.url }}) |
 | [MiroTalk C2C](../sites/c2c.html) | [{{ pricing.c2c.regular.price }}]({{ pricing.c2c.regular.url }}) | [{{ pricing.c2c.extended.price }}]({{ pricing.c2c.extended.url }}) |
 | [MiroTalk BRO](../sites/bro.html) | [{{ pricing.bro.regular.price }}]({{ pricing.bro.regular.url }}) | [{{ pricing.bro.extended.price }}]({{ pricing.bro.extended.url }}) |

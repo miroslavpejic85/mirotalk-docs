@@ -19,6 +19,7 @@ MiroTalk Cloud is the managed service powered by MiroTalk WEB. Create and manage
 | I want to... | Start with |
 | --- | --- |
 | Run scalable meetings, classes, or webinars | [MiroTalk SFU](../mirotalk-sfu/index.md) |
+| Run simple meetings on LiveKit | [MiroTalk LK](../mirotalk-lk/index.md) |
 | Make private calls or hold small group meetings | [MiroTalk P2P](../mirotalk-p2p/index.md) |
 | Provide focused one-to-one video calls | [MiroTalk C2C](../mirotalk-c2c/index.md) |
 | Run random one-to-one matching chat | [MiroTalk RND](../mirotalk-rnd/index.md) |

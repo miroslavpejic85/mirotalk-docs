@@ -332,6 +332,7 @@
 <p>MiroTalk is an open-source, self-hosted suite of <strong>WebRTC-based</strong> applications for real-time video conferencing, live broadcasting, and communication. It includes multiple products designed for different use cases — from one-on-one calls to large-scale meetings and live streaming.</p>
 <ul>
 <li>🏆 <strong>MiroTalk SFU</strong> — Group video conferencing (large meetings, webinars)</li>
+<li>🎥 <strong>MiroTalk LK</strong> — Simple video meetings powered by LiveKit</li>
 <li>🚀 <strong>MiroTalk P2P</strong> — Peer-to-peer video calls (small groups)</li>
 <li>✨ <strong>MiroTalk C2C</strong> — Client-to-client cam-2-cam communication</li>
 <li>🎲 <strong>MiroTalk RND</strong> — Random one-to-one video matching</li>
@@ -395,6 +396,12 @@
 <td>Selective Forwarding Unit</td>
 </tr>
 <tr>
+<td><strong>LK</strong></td>
+<td>Meetings and webinars on LiveKit</td>
+<td>Groups (scales with LiveKit clusters)</td>
+<td>Selective Forwarding Unit (LiveKit)</td>
+</tr>
+<tr>
 <td><strong>P2P</strong></td>
 <td>Small group calls, embedded apps</td>
 <td>2–4 participants</td>
@@ -434,7 +441,7 @@
 </table></div>
 <p>For large group calls and scalability, choose <strong>SFU</strong>. For lightweight, low-latency small calls, choose <strong>P2P</strong>. For random one-to-one matching, choose <strong>RND</strong>.</p>
 <p>Not sure yet? Use the <a href="/sites/projects/">interactive product chooser</a> or see the <a href="/sites/overview/">ecosystem overview</a>.</p>
-<p>Product pages: <a href="/sites/sfu/">SFU</a>, <a href="/sites/p2p/">P2P</a>, <a href="/sites/c2c/">C2C</a>, <a href="/sites/rnd/">RND</a>, <a href="/sites/bro/">BRO</a>, <a href="/sites/cme/">CME</a>, <a href="/sites/web/">WEB</a>, <a href="/sites/admin/">ADMIN</a>.</p>
+<p>Product pages: <a href="/sites/sfu/">SFU</a>, <a href="/sites/lk/">LK</a>, <a href="/sites/p2p/">P2P</a>, <a href="/sites/c2c/">C2C</a>, <a href="/sites/rnd/">RND</a>, <a href="/sites/bro/">BRO</a>, <a href="/sites/cme/">CME</a>, <a href="/sites/web/">WEB</a>, <a href="/sites/admin/">ADMIN</a>.</p>
 <div class="answer-foot"><button class="copy" type="button" data-id="which-mirotalk-product-should-i-choose"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
 </details>
 <details class="qa" id="how-many-users-can-mirotalk-sfu-handle">
@@ -507,7 +514,7 @@
 <div class="answer">
 <p>Yes. For a clean <strong>Ubuntu 22.04 / 24.04 LTS</strong> server with root access and a domain pointing to its public IPv4, ready-made <strong>install, update and uninstall</strong> scripts are available for:</p>
 <ul>
-<li><strong>MiroTalk:</strong> SFU, P2P, C2C, RND, BRO, WEB, CME</li>
+<li><strong>MiroTalk:</strong> SFU, LK, P2P, C2C, RND, BRO, WEB, CME</li>
 <li><strong>Extras:</strong> Coturn, Whisper, RustDesk</li>
 </ul>
 <p>Example (MiroTalk SFU):</p>
@@ -525,6 +532,7 @@
 <li><strong>OS:</strong> Ubuntu 22.04 LTS (recommended)</li>
 <li><strong>Runtime:</strong> Node.js LTS + npm</li>
 <li><strong>SFU additional:</strong> Ports <code>40000-40100</code> (TCP &amp; UDP) for media traffic</li>
+<li><strong>LK additional:</strong> Node.js 22.18+ or Docker Compose (app, LiveKit, Redis); ports <code>7881/tcp</code> and <code>7882/udp</code> for media traffic</li>
 <li><strong>Reverse proxy:</strong> Nginx or Apache with SSL (Let's Encrypt via Certbot)</li>
 <li><strong>TURN server:</strong> Recommended for production (coturn)</li>
 </ul>
@@ -544,6 +552,10 @@
 <tr>
 <td>SFU</td>
 <td>3010</td>
+</tr>
+<tr>
+<td>LK</td>
+<td>3030</td>
 </tr>
 <tr>
 <td>BRO</td>
@@ -888,6 +900,11 @@ SHOW_FOOTER=false
 <td>SFU</td>
 <td>$99</td>
 <td>$499</td>
+</tr>
+<tr>
+<td>LK</td>
+<td>$129</td>
+<td>$599</td>
 </tr>
 <tr>
 <td>P2P</td>

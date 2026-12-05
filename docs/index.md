@@ -64,6 +64,7 @@ Choose by workflow rather than technical terminology. The [product chooser](./pr
 | Your goal | Recommended product | Try it |
 | :--- | :--- | :--- |
 | Scalable meetings, classes, or webinars | [MiroTalk SFU](./mirotalk-sfu/index.md) | [Live demo](https://sfu.mirotalk.com) |
+| Simple meetings powered by LiveKit | [MiroTalk LK](./mirotalk-lk/index.md) | [Live demo](https://lk.mirotalk.com) |
 | Private calls and small group meetings | [MiroTalk P2P](./mirotalk-p2p/index.md) | [Live demo](https://p2p.mirotalk.com) |
 | Focused one-to-one video calls | [MiroTalk C2C](./mirotalk-c2c/index.md) | [Live demo](https://c2c.mirotalk.com) |
 | Random one-to-one matching | [MiroTalk RND](./mirotalk-rnd/index.md) | [Live demo](https://rnd.mirotalk.com) |

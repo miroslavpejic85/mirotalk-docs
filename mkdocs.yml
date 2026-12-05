@@ -21,6 +21,15 @@ nav:
     - Explore the suite: about/index.md
     - Products:
       - MiroTalk SFU: mirotalk-sfu/index.md
+      - MiroTalk LK:
+        - Overview: mirotalk-lk/index.md
+        - Features: mirotalk-lk/features.md
+        - Host controls & room access: mirotalk-lk/host-controls.md
+        - Recording: mirotalk-lk/recording.md
+        - Live streaming: mirotalk-lk/streaming.md
+        - Live captions: mirotalk-lk/captions.md
+        - FAQ: mirotalk-lk/faq.md
+        - Roadmap: https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/roadmap.md
       - MiroTalk P2P: mirotalk-p2p/index.md
       - MiroTalk C2C: mirotalk-c2c/index.md
       - MiroTalk RND: mirotalk-rnd/index.md
@@ -33,6 +42,7 @@ nav:
     - Quick iframe integration: utility/quick-custom-integration.md
     - REST APIs:
       - SFU REST API: mirotalk-sfu/api.md
+      - LK HTTP API: mirotalk-lk/api.md
       - P2P REST API: mirotalk-p2p/api.md
       - C2C REST API: mirotalk-c2c/api.md
       - BRO REST API: mirotalk-bro/api.md
@@ -54,17 +64,21 @@ nav:
       - CME call links: mirotalk-cme/join-room.md
     - Webhooks:
       - SFU webhooks: mirotalk-sfu/webhook.md
+      - LK webhooks: mirotalk-lk/webhooks.md
       - P2P webhooks: mirotalk-p2p/webhook.md
       - CME webhooks: mirotalk-cme/webhook.md
     - SaaS billing with Stripe: mirotalk-web/stripe.md
     - SFU localization: mirotalk-sfu/i18n.md
     - P2P localization: mirotalk-p2p/i18n.md
     - CME localization: mirotalk-cme/I18n.md
+    - LK architecture and development: https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/development.md
   - Self-host MiroTalk:
     - Self-hosting overview: self-host/index.md
     - Choose an architecture: webrtc/architectures.md
     - Deployment guides:
       - MiroTalk SFU: mirotalk-sfu/self-hosting.md
+      - MiroTalk LK: mirotalk-lk/self-hosting.md
+      - MiroTalk LK production deployment: mirotalk-lk/deployment.md
       - MiroTalk P2P: mirotalk-p2p/self-hosting.md
       - MiroTalk C2C: mirotalk-c2c/self-hosting.md
       - MiroTalk RND: mirotalk-rnd/self-hosting.md
@@ -76,6 +90,7 @@ nav:
       - Deploy with Cloudron: cloudron/cloudron.md
     - Configuration:
       - SFU configuration: mirotalk-sfu/configurations.md
+      - LK configuration: mirotalk-lk/configuration.md
       - P2P configuration: mirotalk-p2p/configurations.md
       - C2C configuration: mirotalk-c2c/configurations.md
       - RND configuration: mirotalk-rnd/configurations.md
@@ -91,6 +106,7 @@ nav:
       - Update P2P: mirotalk-p2p/updates.md
       - Scale SFU: mirotalk-sfu/scalability.md
       - SFU on Kubernetes (k3s): mirotalk-sfu/kubernetes.md
+      - Scale LK: mirotalk-lk/scaling.md
       - SFU call quality with RTCStats: mirotalk-sfu/rtcstats.md
       - Stream with RTMP: mirotalk-sfu/rtmp.md
       - SFU WHIP ingest: mirotalk-sfu/whip.md
@@ -116,6 +132,10 @@ nav:
         - Install SFU: scripts/sfu/sfu-install.sh
         - Uninstall SFU: scripts/sfu/sfu-uninstall.sh
         - Update SFU: scripts/sfu/sfu-update.sh
+      - LK scripts:
+        - Install LK: scripts/lk/lk-install.sh
+        - Uninstall LK: scripts/lk/lk-uninstall.sh
+        - Update LK: scripts/lk/lk-update.sh
       - P2P scripts:
         - Install P2P: scripts/p2p/p2p-install.sh
         - Uninstall P2P: scripts/p2p/p2p-uninstall.sh
@@ -217,8 +237,8 @@ theme:
 
 # Custom styles
 extra_css:
-  - stylesheets/extra.css?v=1.6.00
-  - stylesheets/editorial.css?v=1.6.00
+  - stylesheets/extra.css?v=1.6.10
+  - stylesheets/editorial.css?v=1.6.10
 extra_javascript:
   - javascripts/accessibility.js
   - javascripts/analytics-events.js
@@ -226,7 +246,7 @@ extra_javascript:
 
 # Social / preview card metadata
 extra:
-  docs_version: v1.6.00
+  docs_version: v1.6.10
   links:
     cloud: https://cloud.mirotalk.com
     discord: &discord_url https://discord.gg/rgGYfeYW3N

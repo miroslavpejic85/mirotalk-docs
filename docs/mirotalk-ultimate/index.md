@@ -1,10 +1,10 @@
 ---
 title: MiroTalk Ultimate
-description: Get eight self-hosted WebRTC applications, source code, deployment tooling, integrations, and commercial licensing in the MiroTalk Ultimate bundle.
+description: Get nine self-hosted WebRTC applications, source code, deployment tooling, integrations, and commercial licensing in the MiroTalk Ultimate bundle.
 ---
 
 <header class="ultimate-hero">
-    <span class="ultimate-kicker">Eight applications. One self-hosted suite.</span>
+    <span class="ultimate-kicker">Nine applications. One self-hosted suite.</span>
     <h1>MiroTalk Ultimate</h1>
     <p class="ultimate-lead">Own the complete MiroTalk real-time communication stack. Deploy it on your infrastructure, adapt it to your brand, and choose the application that fits each conversation.</p>
     <div class="ultimate-actions">
@@ -17,7 +17,7 @@ description: Get eight self-hosted WebRTC applications, source code, deployment 
 </header>
 
 <div class="ultimate-proof" aria-label="Bundle highlights">
-    <div><strong>8</strong><span>self-hosted applications</span></div>
+    <div><strong>9</strong><span>self-hosted applications</span></div>
     <div><strong>Source</strong><span>code included</span></div>
     <div><strong>6 months</strong><span>of included support</span></div>
 </div>
@@ -25,7 +25,7 @@ description: Get eight self-hosted WebRTC applications, source code, deployment 
 !!! warning "Confirm purchase terms"
     Prices and included services can change. The checkout and applicable license terms control the purchase. Review the [licensing options](../license/index.md) before buying, especially if end users will pay to access your product.
 
-## One suite, eight focused applications
+## One suite, nine focused applications
 
 Use only what your product needs or combine applications behind a shared domain and operating model. Each application remains independently deployable.
 
@@ -33,6 +33,10 @@ Use only what your product needs or combine applications behind a shared domain 
     <a class="ultimate-app" href="/mirotalk-sfu/">
         <img src="/images/mirotalk/sfu.png" alt="MiroTalk SFU group meeting interface" width="1280" height="720" loading="lazy">
         <span class="ultimate-app-copy"><strong>MiroTalk SFU</strong><small>Scalable meetings, classes, and webinars</small><span>Explore SFU</span></span>
+    </a>
+    <a class="ultimate-app ultimate-app-lk" href="/mirotalk-lk/">
+        <img src="/images/mirotalk/lk.png" alt="MiroTalk LK group meeting interface powered by LiveKit" width="1280" height="720" loading="lazy">
+        <span class="ultimate-app-copy"><strong>MiroTalk LK</strong><small>Group meetings and webinars powered by LiveKit</small><span>Explore LK</span></span>
     </a>
     <a class="ultimate-app ultimate-app-p2p" href="/mirotalk-p2p/">
         <img src="/images/mirotalk/p2p.png" alt="MiroTalk P2P private meeting interface" width="1280" height="720" loading="lazy">
@@ -157,7 +161,7 @@ Do not use a single universal server-size estimate for every deployment. Test th
 
 ## Choose the license for your end product
 
-Both published purchase paths include source code for the eight applications and six months of support. The difference starts with how the resulting end product is offered to its users.
+Both published purchase paths include source code for the nine applications and six months of support. The difference starts with how the resulting end product is offered to its users.
 
 <div class="ultimate-pricing">
     <section class="ultimate-price-card">
@@ -165,7 +169,7 @@ Both published purchase paths include source code for the eight applications and
         <p class="ultimate-price"><strong>{{ pricing.ultimate.regular.price }}</strong><span>one-time purchase</span></p>
         <p>Start here for one eligible end product where end users are not charged to access it.</p>
         <ul>
-            <li>Source code for all eight applications</li>
+            <li>Source code for all nine applications</li>
             <li>Six months of included support</li>
             <li>Self-hosted deployment</li>
         </ul>
@@ -176,7 +180,7 @@ Both published purchase paths include source code for the eight applications and
         <p class="ultimate-price"><strong>{{ pricing.ultimate.extended.price }}</strong><span>one-time purchase</span></p>
         <p>Start here for one eligible end product where end users can be charged to access it.</p>
         <ul>
-            <li>Source code for all eight applications</li>
+            <li>Source code for all nine applications</li>
             <li>Six months of included support</li>
             <li>Eligible paid end-user access</li>
         </ul>
@@ -199,7 +203,7 @@ The published Regular and Extended purchase paths are one-time license purchases
 
 The current offer includes source code and describes customization and rebranding rights. Confirm the permitted use, distribution, and number of end products in the applicable license before purchase.
 
-### Can all eight applications run on one server?
+### Can all nine applications run on one server?
 
 They can share infrastructure in some deployments, commonly using separate subdomains and reverse-proxy routes. Whether one server is appropriate depends on load, media architecture, resilience, storage, and enabled services.
 

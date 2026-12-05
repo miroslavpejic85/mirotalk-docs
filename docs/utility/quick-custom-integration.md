@@ -14,11 +14,14 @@ Choose a MiroTalk project first, then replace the example `src` with its hosted 
 | Project | Starting URL | Typical use |
 | :--- | :--- | :--- |
 | **SFU** | `https://sfu.mirotalk.com/newroom` | Scalable meetings and webinars |
+| **LK** | `https://lk.mirotalk.com/?room=my-room` | Simple meetings powered by LiveKit ¹ |
 | **P2P** | `https://p2p.mirotalk.com/newcall` | Private and small-group calls |
 | **C2C** | `https://c2c.mirotalk.com` | One-to-one calls |
 | **BRO** | `https://bro.mirotalk.com` | One-to-many broadcasts |
 | **CME** | `https://cme.mirotalk.com` | Customer click-to-call |
 | **WEB** | `https://webrtc.mirotalk.com` | Scheduling and room management |
+
+¹ MiroTalk LK only allows iframes from the origins listed in its `EMBED_ALLOWED_ORIGINS`, so embed your own instance after adding your site's origin. See [embedding MiroTalk LK](../mirotalk-lk/deployment.md#embedding-in-other-apps).
 
 !!! tip "Self-hosted instances"
     Replace the hosted URL with your own domain after deploying and configuring the selected project.
@@ -171,6 +174,7 @@ Use query parameters to prefill room and participant settings. The available par
 For production applications, generate meeting URLs on the server when authentication, room ownership, or private credentials are required:
 
 - [MiroTalk SFU REST API](../mirotalk-sfu/api.md)
+- [MiroTalk LK HTTP API](../mirotalk-lk/api.md)
 - [MiroTalk P2P REST API](../mirotalk-p2p/api.md)
 - [MiroTalk C2C REST API](../mirotalk-c2c/api.md)
 - [MiroTalk BRO REST API](../mirotalk-bro/api.md)
@@ -185,6 +189,7 @@ For production applications, generate meeting URLs on the server when authentica
 Use the selected project's complete integration guide for production behavior and supported options:
 
 - [MiroTalk SFU integration](../mirotalk-sfu/integration.md)
+- [MiroTalk LK embedding](../mirotalk-lk/deployment.md#embedding-in-other-apps)
 - [MiroTalk P2P integration](../mirotalk-p2p/integration.md)
 - [MiroTalk C2C integration](../mirotalk-c2c/integration.md)
 - [MiroTalk BRO integration](../mirotalk-bro/integration.md)

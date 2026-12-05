@@ -19,6 +19,7 @@ description: Explore the MiroTalk suite for meetings, private calls, broadcastin
 
 <div class="suite-grid">
 	<a class="suite-product suite-sfu" href="/mirotalk-sfu/"><strong>SFU</strong><span>Group meetings, classes, and webinars</span><small>Explore product</small></a>
+	<a class="suite-product suite-lk" href="/mirotalk-lk/"><strong>LK</strong><span>Simple meetings powered by LiveKit</span><small>Explore product</small></a>
 	<a class="suite-product suite-p2p" href="/mirotalk-p2p/"><strong>P2P</strong><span>Private calls and small-group meetings</span><small>Explore product</small></a>
 	<a class="suite-product suite-c2c" href="/mirotalk-c2c/"><strong>C2C</strong><span>Focused camera-to-camera calls</span><small>Explore product</small></a>
 	<a class="suite-product suite-cme" href="/mirotalk-cme/"><strong>CME</strong><span>Availability and click-to-call workflows</span><small>Explore product</small></a>

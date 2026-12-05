@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const PRODUCT_PATHS = new Set(["sfu", "p2p", "c2c", "bro", "cme", "web", "admin", "ultimate"]);
+  const PRODUCT_PATHS = new Set(["sfu", "lk", "p2p", "c2c", "bro", "cme", "web", "admin", "ultimate"]);
 
   function pageContext() {
     const segments = window.location.pathname.split("/").filter(Boolean);

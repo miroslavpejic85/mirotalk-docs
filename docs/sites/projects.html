@@ -1372,7 +1372,7 @@
             <div class="icon"><i data-lucide="messages-square"></i></div>
             <h3>Communication products</h3>
             <p>Where people actually meet, call, or broadcast.</p>
-            <div class="pills"><span>SFU</span><span>P2P</span><span>C2C</span><span>RND</span><span>CME</span><span>BRO</span></div>
+            <div class="pills"><span>SFU</span><span>LK</span><span>P2P</span><span>C2C</span><span>RND</span><span>CME</span><span>BRO</span></div>
           </article>
           <article class="layer portal">
             <div class="icon"><i data-lucide="calendar-days"></i></div>
@@ -1398,6 +1398,9 @@
           <button class="need" aria-pressed="true" data-project="SFU" data-title="A complete meeting platform"
             data-copy="The safest default for scalable group meetings, webinars, and a Zoom-like experience."
             data-link="../mirotalk-sfu/"><i data-lucide="users"></i><span>Zoom-like group meetings</span></button>
+          <button class="need" aria-pressed="false" data-project="LK" data-title="Simple meetings on LiveKit"
+            data-copy="Clean group meetings with host controls, recording, and live captions on the LiveKit media server."
+            data-link="../mirotalk-lk/"><i data-lucide="video"></i><span>Meetings powered by LiveKit</span></button>
           <button class="need" aria-pressed="false" data-project="P2P" data-title="Small meetings at low cost"
             data-copy="Keep server costs minimal when meetings are small and participant networks are reliable."
             data-link="../mirotalk-p2p/"><i data-lucide="network"></i><span>Cheap, small meetings</span></button>
@@ -1444,7 +1447,9 @@
         <div class="quick reveal">
           <a href="#sfu"><span class="icon"><i data-lucide="users"></i></span><span><strong>Complete video
                 meetings</strong><span>Groups, webinars, and conferences</span></span><span
-              class="project-code">SFU</span></a><a href="#p2p"><span class="icon"><i
+              class="project-code">SFU</span></a><a href="#lk"><span class="icon"><i
+                data-lucide="video"></i></span><span><strong>Meetings on LiveKit</strong><span>Simple meetings,
+                LiveKit media server</span></span><span class="project-code">LK</span></a><a href="#p2p"><span class="icon"><i
                 data-lucide="network"></i></span><span><strong>Small, inexpensive meetings</strong><span>Direct
                 participant connections</span></span><span class="project-code">P2P</span></a><a href="#c2c"><span
               class="icon"><i data-lucide="user-round"></i></span><span><strong>Simple
@@ -1492,6 +1497,27 @@
                   server handles more CPU, memory, and bandwidth.</span></div>
               <div class="actions"><a class="button primary" href="../mirotalk-sfu/">Learn about SFU</a><a
                   class="button" href="https://sfu.mirotalk.com">Live demo <i data-lucide="external-link"></i></a></div>
+            </div>
+          </article>
+          <article class="card reveal" id="lk">
+            <div class="product-image"><img src="../images/mirotalk/lk.png" alt="MiroTalk LK video meeting"
+                loading="lazy"></div>
+            <div class="content">
+              <div class="topline">
+                <div class="name"><strong>LK</strong><span>LiveKit meetings</span></div><span class="badge">Powered by
+                  LiveKit</span>
+              </div>
+              <h3>Simple meetings on LiveKit</h3>
+              <p>Clean group meetings with host controls, recording, and live captions. LiveKit routes the media, on
+                your own server or on LiveKit Cloud.</p>
+              <div class="facts">
+                <div class="fact"><small>Best for</small><strong>Meetings and webinars</strong></div>
+                <div class="fact"><small>Server cost</small><strong>Higher <span class="cost">●●●</span></strong></div>
+              </div>
+              <div class="tradeoff"><i data-lucide="scale"></i><span><strong>Trade-off:</strong> You run a LiveKit
+                  server (or use LiveKit Cloud) next to the app.</span></div>
+              <div class="actions"><a class="button primary" href="../mirotalk-lk/">Learn about LK</a><a
+                  class="button" href="https://lk.mirotalk.com">Live demo</a></div>
             </div>
           </article>
           <article class="card reveal" id="p2p">
@@ -1656,6 +1682,14 @@
                 <td>Media server</td>
                 <td>Higher</td>
                 <td>More infrastructure</td>
+              </tr>
+              <tr>
+                <td>LK</td>
+                <td>LiveKit meetings</td>
+                <td>Small to large</td>
+                <td>LiveKit server</td>
+                <td>Higher</td>
+                <td>Runs LiveKit too</td>
               </tr>
               <tr>
                 <td>P2P</td>

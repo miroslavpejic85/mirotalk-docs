@@ -47,6 +47,12 @@ PRODUCT_LANDING_PAGES = {
         "description": "Add instant self-hosted one-to-one WebRTC calls to your website with shareable links, full source code, REST API, and no recurring platform fees.",
         "previous_url": "mirotalk-cme/",
     },
+    "lk": {
+        "name": "MiroTalk LK",
+        "title": "MiroTalk LK - Self-Hosted LiveKit Video Meetings",
+        "description": "Own a simple, production-ready video meeting platform powered by LiveKit, with host controls, recording, live captions, webhooks, full source code, and Docker deployment.",
+        "previous_url": "mirotalk-lk/",
+    },
     "p2p": {
         "name": "MiroTalk P2P",
         "title": "MiroTalk P2P - Self-Hosted Peer-to-Peer Video Conferencing",
@@ -74,7 +80,7 @@ PRODUCT_LANDING_PAGES = {
     "ultimate": {
         "name": "MiroTalk Ultimate",
         "title": "MiroTalk Ultimate - Complete Self-Hosted WebRTC Platform",
-        "description": "Own eight production-ready MiroTalk WebRTC applications with full source code, self-hosted deployment, lifetime updates, and one-time licensing.",
+        "description": "Own nine production-ready MiroTalk WebRTC applications with full source code, self-hosted deployment, lifetime updates, and one-time licensing.",
         "previous_url": "mirotalk-ultimate/",
     },
     "web": {

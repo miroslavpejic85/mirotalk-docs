@@ -39,6 +39,31 @@ wget -qO sfu-update.sh https://docs.mirotalk.com/scripts/sfu/sfu-update.sh \
 
 ---
 
+## **MiroTalk LK**
+
+```bash
+# Install MiroTalk LK
+wget -qO lk-install.sh https://docs.mirotalk.com/scripts/lk/lk-install.sh \
+  && chmod +x lk-install.sh \
+  && ./lk-install.sh
+```
+```bash
+# Uninstall MiroTalk LK
+wget -qO lk-uninstall.sh https://docs.mirotalk.com/scripts/lk/lk-uninstall.sh \
+  && chmod +x lk-uninstall.sh \
+  && ./lk-uninstall.sh
+```
+```bash
+# Update MiroTalk LK
+wget -qO lk-update.sh https://docs.mirotalk.com/scripts/lk/lk-update.sh \
+  && chmod +x lk-update.sh \
+  && ./lk-update.sh
+```
+
+See the [MiroTalk LK self-hosting guide](../mirotalk-lk/self-hosting.md) for ports, options, and troubleshooting.
+
+---
+
 ## **MiroTalk P2P**
 
 ```bash

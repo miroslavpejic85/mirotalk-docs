@@ -20,6 +20,10 @@ Start with what you want to do, how people participate, and how much infrastruct
         <span class="chooser-code">SFU</span>
         <span class="chooser-copy"><strong>Complete group meetings</strong><small>Classes, webinars, conferences, and room to grow</small></span>
     </a>
+    <a class="chooser-choice choice-lk" href="/mirotalk-lk/">
+        <span class="chooser-code">LK</span>
+        <span class="chooser-copy"><strong>Simple meetings on LiveKit</strong><small>Clean group meetings on the LiveKit media server</small></span>
+    </a>
     <a class="chooser-choice choice-p2p" href="/mirotalk-p2p/">
         <span class="chooser-code">P2P</span>
         <span class="chooser-copy"><strong>Private or small meetings</strong><small>Direct participant connections and lower routine server demand</small></span>
@@ -56,11 +60,11 @@ Do not want to operate the service yourself? [Start with MiroTalk Cloud](../clou
 
 ## Understand the three product layers
 
-MiroTalk products solve related problems, but they are not eight competing versions of the same application.
+MiroTalk products solve related problems, but they are not nine competing versions of the same application.
 
 | Layer | Products | Purpose |
 | --- | --- | --- |
-| **Communication** | SFU, P2P, C2C, RND, CME, BRO | Where people meet, call, or broadcast |
+| **Communication** | SFU, LK, P2P, C2C, RND, CME, BRO | Where people meet, call, or broadcast |
 | **User workspace** | WEB | Accounts, rooms, schedules, and invitations |
 | **Infrastructure administration** | ADMIN | Management of services running on your servers |
 
@@ -81,6 +85,20 @@ Use SFU for group meetings, classes, webinars, conferences, and other workflows 
 [Learn about SFU](../mirotalk-sfu/index.md){ .md-button .md-button--primary }
 [View the SFU product page](../sites/sfu.html){ .md-button }
 [Try the SFU demo](https://sfu.mirotalk.com){ .md-button }
+
+### MiroTalk LK
+
+![MiroTalk LK video meeting interface](../images/mirotalk/lk.png){ .product-shot }
+
+Use LK for simple, production-ready group meetings on the open-source LiveKit media server. A small Node.js app issues access tokens and runs host actions, while LiveKit routes the media. Run LiveKit yourself with Docker Compose, or point the app at LiveKit Cloud.
+
+**Best fit:** clean meetings and webinars with host controls, recording, and live captions.  
+**Infrastructure:** the LiveKit server consumes CPU and bandwidth as usage grows, and scales out with LiveKit clusters.  
+**Main trade-off:** you operate a LiveKit server (or use LiveKit Cloud) next to the app.
+
+[Learn about LK](../mirotalk-lk/index.md){ .md-button .md-button--primary }
+[View the LK product page](../sites/lk.html){ .md-button }
+[Try the LK demo](https://lk.mirotalk.com){ .md-button }
 
 ### MiroTalk P2P
 
@@ -178,6 +196,7 @@ This is relative guidance, not a capacity promise or hosting quote. Actual infra
 | Product | Primary job | Typical participation | Media path | Relative server demand | Main trade-off |
 | --- | --- | --- | --- | --- | --- |
 | **SFU** | Meetings and webinars | Small to larger groups | Through a media server | Higher | More infrastructure to operate |
+| **LK** | Meetings and webinars | Small to larger groups | Through the LiveKit media server | Higher | Runs a LiveKit server next to the app |
 | **P2P** | Private and small meetings | Small groups | Between participants, or TURN when required | Lower | More participants increase device and network load |
 | **C2C** | Camera-to-camera calls | Two people | Between participants, or TURN when required | Lower | Limited to two participants |
 | **RND** | Random one-to-one matching | Two matched people | Between participants, or TURN when required | Lower | Matchmaking flow is not room-oriented |

@@ -35,6 +35,7 @@ MiroTalk has three layers. The communication products carry calls or broadcasts;
 | [RND](../mirotalk-rnd/index.md) | Communication | Random one-to-one matching | Two matched participants per session |
 | [P2P](../mirotalk-p2p/index.md) | Communication | Private small-group meetings | Participants connect in a mesh |
 | [SFU](../mirotalk-sfu/index.md) | Communication | Group meetings, classes, and webinars | A media server forwards participant streams |
+| [LK](../mirotalk-lk/index.md) | Communication | Group meetings and webinars on LiveKit | The LiveKit media server forwards participant streams |
 | [BRO](../mirotalk-bro/index.md) | Communication | One-to-many live broadcasting | One presenter and multiple viewers |
 | [WEB](../mirotalk-web/index.md) | User workspace | Accounts, scheduling, rooms, and invitations | Launches supported communication experiences |
 | [ADMIN](../mirotalk-admin/index.md) | Infrastructure | Configuration, updates, and process management | Operates MiroTalk services on your servers |
@@ -48,6 +49,7 @@ MiroTalk has three layers. The communication products carry calls or broadcasts;
 | **RND** | Direct P2P when possible; TURN relay when required | Signaling, matchmaking queue, and optional relay | Send and receive one peer stream | Matchmaking throughput plus network reachability and TURN bandwidth |
 | **P2P** | Mesh between participants; TURN relay when required | Signaling, room coordination, and optional relay | Send to and receive from every participant | Participant uplink, downlink, and device CPU |
 | **SFU** | Every participant sends to the SFU; the SFU forwards selected streams | Receive, route, and transmit media | Upload one stream and receive selected streams | Server CPU, network throughput, and media quality |
+| **LK** | Every participant sends to the LiveKit SFU, which forwards selected streams with simulcast and adaptive stream | Tokens and host actions in the app; media routing in LiveKit | Upload one stream and receive selected streams | LiveKit server CPU and bandwidth, or LiveKit cluster size |
 | **BRO** | P2P distribution or SFU distribution, depending on configuration | Signaling plus optional relay or media forwarding | Broadcaster uploads; viewers receive | Broadcaster uplink in P2P mode or server resources in SFU mode |
 | **WEB** | Determined by the communication product it launches | Accounts, schedules, invitations, and application data | Browser workspace and meeting launch | Application services plus the selected media architecture |
 | **ADMIN** | Does not carry meeting media | Service configuration and operational control | Browser administration interface | Number of managed services and operational workload |
@@ -89,6 +91,7 @@ WebRTC transport is encrypted in every architecture, but “encrypted in transit
 | **RND** | P2P media is encrypted between matched participants | Matchmaking and runtime protections documented by the project | Matching logic and metadata pass through application services |
 | **P2P** | Mesh media is encrypted between participants | OIDC, host protection, and JWT | Every participant is a media endpoint |
 | **SFU** | DTLS-SRTP protects media between each client and the SFU | OIDC, host protection, and JWT | The self-hosted SFU is inside the media trust boundary so it can forward streams |
+| **LK** | DTLS-SRTP protects media between each client and LiveKit; optional end-to-end encryption per meeting | Host sign-in with passwords or OIDC, room passwords, waiting room, and JWT access tokens | LiveKit is inside the media trust boundary unless end-to-end encryption is on |
 | **BRO** | P2P mode encrypts presenter-viewer paths; SFU mode uses encrypted client-server transports | OIDC and JWT | The trust boundary changes with distribution mode |
 | **WEB** | HTTPS protects portal traffic; meeting media follows the launched product | JWT | WEB is a workspace, not the media engine |
 | **ADMIN** | HTTPS protects dashboard traffic | JWT and administrator authentication | ADMIN has privileged access to managed infrastructure |
@@ -104,31 +107,31 @@ WebRTC transport is encrypted in every architecture, but “encrypted in transit
 
 “Available” means the project documents the capability. Exact behavior and configuration can vary by release.
 
-| Capability | CME | C2C | RND | P2P | SFU | BRO | WEB | ADMIN |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| One-to-one video | Available | Core workflow | Core workflow | Available | Available | Presenter/viewer | Launches meetings | Not applicable |
-| Group meetings | Not its role | Not available | Not available | Core workflow | Core workflow | Not its role | Organizes meetings | Not applicable |
-| One-to-many broadcast | Not its role | Not available | Not available | Not its role | Available | Core workflow | Launches broadcasts | Not applicable |
-| Screen sharing | Available | Available | Not documented here | Available | Available | Broadcaster | Determined by meeting type | Not applicable |
-| Text messaging | Available | Available | Not documented here | Group and private chat | Group and private chat | Viewer messaging | Workspace and meeting dependent | Not applicable |
-| File sharing | Available | Available | Not documented here | Available | Available | Not documented here | Meeting dependent | Not applicable |
-| Recording | Not documented here | Local recording | Not documented here | Local recording | Local and server-side options | Available | Meeting dependent | Not applicable |
-| Moderation and webinar tools | Host controls | Minimal | Match flow controls | Host controls | Lobby, room lock, roles, polls, and breakout rooms | Presenter controls | Organizes access | Not applicable |
-| Scheduling and invitations | Not its role | Not its role | Not its role | Not its role | Not its role | Not its role | Core workflow | Not applicable |
-| Service operations | Not its role | Not its role | Not its role | Not its role | Not its role | Not its role | User administration | Core workflow |
+| Capability | CME | C2C | RND | P2P | SFU | LK | BRO | WEB | ADMIN |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| One-to-one video | Available | Core workflow | Core workflow | Available | Available | Available | Presenter/viewer | Launches meetings | Not applicable |
+| Group meetings | Not its role | Not available | Not available | Core workflow | Core workflow | Core workflow | Not its role | Organizes meetings | Not applicable |
+| One-to-many broadcast | Not its role | Not available | Not available | Not its role | Available | Webinar mode and RTMP streaming | Core workflow | Launches broadcasts | Not applicable |
+| Screen sharing | Available | Available | Not documented here | Available | Available | Available | Broadcaster | Determined by meeting type | Not applicable |
+| Text messaging | Available | Available | Not documented here | Group and private chat | Group and private chat | Group and private chat | Viewer messaging | Workspace and meeting dependent | Not applicable |
+| File sharing | Available | Available | Not documented here | Available | Available | Available | Not documented here | Meeting dependent | Not applicable |
+| Recording | Not documented here | Local recording | Not documented here | Local recording | Local and server-side options | Browser and server-side options | Available | Meeting dependent | Not applicable |
+| Moderation and webinar tools | Host controls | Minimal | Match flow controls | Host controls | Lobby, room lock, roles, polls, and breakout rooms | Waiting room, room passwords, co-hosts, and webinar mode | Presenter controls | Organizes access | Not applicable |
+| Scheduling and invitations | Not its role | Not its role | Not its role | Not its role | Not its role | Calendar invitations | Not its role | Core workflow | Not applicable |
+| Service operations | Not its role | Not its role | Not its role | Not its role | Not its role | Not its role | Not its role | User administration | Core workflow |
 
 ## Integration matrix
 
-| Integration | CME | C2C | RND | P2P | SFU | BRO | WEB | ADMIN |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| REST API | Available | Available | Not documented here | Available | Available | Available | Available | Available |
-| Iframe | Available | Available | Not documented here | Available | Available | Available | Available | Not applicable |
-| Widget | Available | Not documented here | Not documented here | Available | Available | Not documented here | Not documented here | Not applicable |
-| Webhooks | Available | Not documented here | Not documented here | Available | Available | Not documented here | Not documented here | Not documented here |
-| Calendar | Not its role | Not its role | Not its role | Not its role | Not its role | Not its role | Google and Outlook | Not applicable |
-| Observability | Not documented here | Sentry | Not documented here | Sentry | Sentry | Sentry | Sentry | Process monitoring |
-| Collaboration platforms | Not documented here | Mattermost | Not documented here | Slack and Mattermost | Slack, Mattermost, and Discord | Not documented here | Not documented here | Not applicable |
-| Storage and recording services | Not documented here | Local browser storage | Not documented here | Local browser storage | S3-compatible storage and server recording options | Local recording | Meeting dependent | Not applicable |
+| Integration | CME | C2C | RND | P2P | SFU | LK | BRO | WEB | ADMIN |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| REST API | Available | Available | Not documented here | Available | Available | HTTP API | Available | Available | Available |
+| Iframe | Available | Available | Not documented here | Available | Available | Available | Available | Available | Not applicable |
+| Widget | Available | Not documented here | Not documented here | Available | Available | Not documented here | Not documented here | Not documented here | Not applicable |
+| Webhooks | Available | Not documented here | Not documented here | Available | Available | Available | Not documented here | Not documented here | Not documented here |
+| Calendar | Not its role | Not its role | Not its role | Not its role | Not its role | Google, Outlook, and .ics invitations | Not its role | Google and Outlook | Not applicable |
+| Observability | Not documented here | Sentry | Not documented here | Sentry | Sentry | Sentry and Prometheus metrics | Sentry | Sentry | Process monitoring |
+| Collaboration platforms | Not documented here | Mattermost | Not documented here | Slack and Mattermost | Slack, Mattermost, and Discord | Not documented here | Not documented here | Not documented here | Not applicable |
+| Storage and recording services | Not documented here | Local browser storage | Not documented here | Local browser storage | S3-compatible storage and server recording options | S3-compatible storage and server recording | Local recording | Meeting dependent | Not applicable |
 
 [Browse REST APIs](../build/index.md#rest-apis){ .md-button }
 [Browse embedding guides](../build/index.md#embedding){ .md-button }
@@ -142,6 +145,7 @@ WebRTC transport is encrypted in every architecture, but “encrypted in transit
 | **RND** | Node.js; PM2 or Docker | HTTPS, signaling, matchmaking, STUN, and TURN | Matchmaking throughput, protections, and relay capacity |
 | **P2P** | Node.js; PM2 or Docker | HTTPS, signaling, STUN, and TURN | Client bandwidth plus relay capacity |
 | **SFU** | Node.js; PM2 or Docker with media services | Public media ports, HTTPS, and sufficient network throughput | Media-server CPU, bandwidth, recording, and scaling |
+| **LK** | Node.js or Docker Compose with LiveKit and Redis | Public media ports, HTTPS for the app and LiveKit, and optional TURN/TLS | LiveKit CPU and bandwidth, recording and captions workers, and scaling |
 | **BRO** | Node.js; PM2 or Docker | Requirements depend on P2P or SFU mode | Presenter uplink or server-side distribution capacity |
 | **WEB** | Node.js; PM2 or Docker | HTTPS plus email, calendar, and meeting-service connectivity | Accounts, database-backed workflows, invitations, and dependent meeting services |
 | **ADMIN** | Node.js; PM2 or Docker | Secure dashboard access plus SSH or Docker access to managed hosts | Privileged credentials, updates, configuration, and process health |

@@ -15,6 +15,7 @@ ALLOWED_UNLISTED = {
     "sites/c2c.html",
     "sites/cme.html",
     "sites/license.html",
+    "sites/lk.html",
     "sites/p2p.html",
     "sites/projects.html",
     "sites/rnd.html",

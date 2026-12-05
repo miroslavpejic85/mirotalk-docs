@@ -20,6 +20,7 @@ Add browser-based video communication to a website, application, support workflo
 ## REST APIs
 
 - [MiroTalk SFU REST API](../mirotalk-sfu/api.md)
+- [MiroTalk LK HTTP API](../mirotalk-lk/api.md)
 - [MiroTalk P2P REST API](../mirotalk-p2p/api.md)
 - [MiroTalk C2C REST API](../mirotalk-c2c/api.md)
 - [MiroTalk BRO REST API](../mirotalk-bro/api.md)
@@ -31,6 +32,7 @@ API behavior differs by product. Use the guide and deployed Swagger documentatio
 ## Embedding
 
 - [SFU integration](../mirotalk-sfu/integration.md)
+- [LK embedding](../mirotalk-lk/deployment.md#embedding-in-other-apps)
 - [P2P integration](../mirotalk-p2p/integration.md)
 - [C2C integration](../mirotalk-c2c/integration.md)
 - [RND integration](../mirotalk-rnd/integration.md)
@@ -48,7 +50,7 @@ API behavior differs by product. Use the guide and deployed Swagger documentatio
 
 ## Webhooks
 
-Webhook documentation is currently available for [MiroTalk SFU](../mirotalk-sfu/webhook.md), [MiroTalk P2P](../mirotalk-p2p/webhook.md), and [MiroTalk CME](../mirotalk-cme/webhook.md).
+Webhook documentation is currently available for [MiroTalk SFU](../mirotalk-sfu/webhook.md), [MiroTalk LK](../mirotalk-lk/webhooks.md), [MiroTalk P2P](../mirotalk-p2p/webhook.md), and [MiroTalk CME](../mirotalk-cme/webhook.md).
 
 ## Building a commercial product?
 

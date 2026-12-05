@@ -112,6 +112,7 @@ Need more than a quick answer? These guides cover the details.
     MiroTalk is an open-source, self-hosted suite of **WebRTC-based** applications for real-time video conferencing, live broadcasting, and communication. It includes multiple products designed for different use cases — from one-on-one calls to large-scale meetings and live streaming.
 
     - 🏆 **MiroTalk SFU** — Group video conferencing (large meetings, webinars)
+    - 🎥 **MiroTalk LK** — Simple video meetings powered by LiveKit
     - 🚀 **MiroTalk P2P** — Peer-to-peer video calls (small groups)
     - ✨ **MiroTalk C2C** — Client-to-client cam-2-cam communication
     - 🎲 **MiroTalk RND** — Random one-to-one video matching
@@ -152,6 +153,7 @@ Need more than a quick answer? These guides cover the details.
     | Product | Best For | Max Users | Architecture |
     |---------|----------|-----------|--------------|
     | **SFU** | Large meetings, webinars, conferences | 50–1000+ (with scaling) | Selective Forwarding Unit |
+    | **LK** | Meetings and webinars on LiveKit | Groups (scales with LiveKit clusters) | Selective Forwarding Unit (LiveKit) |
     | **P2P** | Small group calls, embedded apps | 2–4 participants | Peer-to-Peer (Mesh) |
     | **C2C** | Private cam-2-cam, direct messaging | 2 participants | Peer-to-Peer (Mesh) |
     | **RND** | Random one-to-one video chat with new people | 2 participants x Match | Peer-to-Peer (Mesh) |
@@ -163,7 +165,7 @@ Need more than a quick answer? These guides cover the details.
 
     Not sure yet? Use the [interactive product chooser](../sites/projects.html) or see the [ecosystem overview](../sites/overview.html).
 
-    Product pages: [SFU](../sites/sfu.html), [P2P](../sites/p2p.html), [C2C](../sites/c2c.html), [RND](../sites/rnd.html), [BRO](../sites/bro.html), [CME](../sites/cme.html), [WEB](../sites/web.html), [ADMIN](../sites/admin.html).
+    Product pages: [SFU](../sites/sfu.html), [LK](../sites/lk.html), [P2P](../sites/p2p.html), [C2C](../sites/c2c.html), [RND](../sites/rnd.html), [BRO](../sites/bro.html), [CME](../sites/cme.html), [WEB](../sites/web.html), [ADMIN](../sites/admin.html).
 
 ??? question "How many users can MiroTalk SFU handle?"
 
@@ -224,7 +226,7 @@ Need more than a quick answer? These guides cover the details.
 
     Yes. For a clean **Ubuntu 22.04 / 24.04 LTS** server with root access and a domain pointing to its public IPv4, ready-made **install, update and uninstall** scripts are available for:
 
-    - **MiroTalk:** SFU, P2P, C2C, RND, BRO, WEB, CME
+    - **MiroTalk:** SFU, LK, P2P, C2C, RND, BRO, WEB, CME
     - **Extras:** Coturn, Whisper, RustDesk
 
     Example (MiroTalk SFU):
@@ -242,6 +244,7 @@ Need more than a quick answer? These guides cover the details.
     - **OS:** Ubuntu 22.04 LTS (recommended)
     - **Runtime:** Node.js LTS + npm
     - **SFU additional:** Ports `40000-40100` (TCP & UDP) for media traffic
+    - **LK additional:** Node.js 22.18+ or Docker Compose (app, LiveKit, Redis); ports `7881/tcp` and `7882/udp` for media traffic
     - **Reverse proxy:** Nginx or Apache with SSL (Let's Encrypt via Certbot)
     - **TURN server:** Recommended for production (coturn)
 
@@ -251,6 +254,7 @@ Need more than a quick answer? These guides cover the details.
     |---------|------|
     | P2P     | 3000 |
     | SFU     | 3010 |
+    | LK      | 3030 |
     | BRO     | 3016 |
     | C2C     | 8080 |
     | RND     | 4010 |
@@ -528,6 +532,7 @@ Need more than a quick answer? These guides cover the details.
     |---------|---------|----------|
     | ULTIMATE Bundle | $299 | $1499 |
     | SFU | $99 | $499 |
+    | LK | $129 | $599 |
     | P2P | $79 | $499 |
     | C2C | $69 | $249 |
     | RND | $29 | $149 |
