@@ -98,7 +98,7 @@ Use LK for simple, production-ready group meetings on the open-source LiveKit me
 
 [Learn about LK](../mirotalk-lk/index.md){ .md-button .md-button--primary }
 [View the LK product page](../sites/lk.html){ .md-button }
-[Try the LK demo](https://lk.mirotalk.com){ .md-button }
+[Try the LK demo](https://lk.miro.talk){ .md-button }
 
 ### MiroTalk P2P
 

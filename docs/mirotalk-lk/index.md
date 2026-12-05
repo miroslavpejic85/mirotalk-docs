@@ -7,7 +7,7 @@ description: Explore MiroTalk LK, simple self-hosted WebRTC video meetings power
 
 Simple, production-ready WebRTC video meetings powered by [LiveKit](https://livekit.io). Self-host it with Docker, or point it at LiveKit Cloud. LK suits teams that want a clean meeting experience on a proven open-source media server, with the controls hosts expect.
 
-[Try the live demo](https://lk.mirotalk.com){ .md-button .md-button--primary }
+[Try the live demo](https://lk.miro.talk){ .md-button .md-button--primary }
 [Self-host MiroTalk LK](self-hosting.md){ .md-button }
 [View product page](../sites/lk.html){ .md-button }
 

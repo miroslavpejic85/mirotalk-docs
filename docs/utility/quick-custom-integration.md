@@ -14,7 +14,7 @@ Choose a MiroTalk project first, then replace the example `src` with its hosted 
 | Project | Starting URL | Typical use |
 | :--- | :--- | :--- |
 | **SFU** | `https://sfu.mirotalk.com/newroom` | Scalable meetings and webinars |
-| **LK** | `https://lk.mirotalk.com/?room=my-room` | Simple meetings powered by LiveKit ¹ |
+| **LK** | `https://lk.miro.talk/?room=my-room` | Simple meetings powered by LiveKit ¹ |
 | **P2P** | `https://p2p.mirotalk.com/newcall` | Private and small-group calls |
 | **C2C** | `https://c2c.mirotalk.com` | One-to-one calls |
 | **BRO** | `https://bro.mirotalk.com` | One-to-many broadcasts |
