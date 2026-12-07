@@ -4,9 +4,9 @@
 
 <h1 align="center">MiroTalk Documentation - Open Source Self-Hosted WebRTC Platform</h1>
 
-<h3 align="center">
-Complete documentation for MiroTalk WebRTC video conferencing, peer-to-peer calling, live broadcasting, click-to-call, video SaaS, APIs, integrations, deployment, and administration.
-</h3>
+<p align="center">
+<strong>Complete documentation for MiroTalk WebRTC video conferencing, peer-to-peer calling, live broadcasting, click-to-call, video SaaS, APIs, integrations, deployment, and administration.</strong>
+</p>
 
 <br />
 
