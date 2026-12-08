@@ -17,6 +17,13 @@ All settings are environment variables, read from `.env` in the project root. [`
 | `APP_BIND_ADDRESS` | `127.0.0.1`        | Address `docker-compose.yml` publishes the app's port on; `0.0.0.0` to reach it from other machines without the proxy                                                          |
 | `COMPOSE_PROFILES` | –                  | Optional services a plain `docker compose up -d` starts, comma-separated: `recording`, `captions`, `whisper` (see [Self-hosting](self-hosting.md#recording-and-live-captions)) |
 
+## Home page
+
+| Variable          | Default | Description                                                                                                                                                                                          |
+| ----------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `LANDING_ENABLED` | `false` | `true` shows a home page at `/` (Start a meeting, Join by name or invite link, features, FAQ); invite links (`/?room=...`) still open the lobby, and leaving a meeting goes back to the home page |
+| `LANDING_SNOW`    | `true`  | Snow on the home page and a Santa hat on its logo from December 1 to January 6 (off when the system asks for reduced motion); `false` turns both off                                           |
+
 ## LiveKit (required)
 
 | Variable                                 | Default                  | Description                                                                                                         |
