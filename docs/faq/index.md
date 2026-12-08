@@ -144,6 +144,8 @@ Need more than a quick answer? These guides cover the details.
     - [MiroTalk vs Jitsi Meet](../sites/mirotalk-vs-jitsi.html)
     - [MiroTalk vs Whereby Embedded](../sites/mirotalk-vs-whereby.html)
 
+    Looking for a self-hosted Jitsi Meet alternative? **MiroTalk LK** offers a similar meeting experience on [LiveKit](https://livekit.io): one Docker Compose stack (app, LiveKit, Redis) with recording, live streaming, captions, and host controls built in. See [MiroTalk LK](../mirotalk-lk/index.md).
+
 ---
 
 ## Products
@@ -153,7 +155,7 @@ Need more than a quick answer? These guides cover the details.
     | Product | Best For | Max Users | Architecture |
     |---------|----------|-----------|--------------|
     | **SFU** | Large meetings, webinars, conferences | 50–1000+ (with scaling) | Selective Forwarding Unit |
-    | **LK** | Meetings and webinars on LiveKit | Groups (scales with LiveKit clusters) | Selective Forwarding Unit (LiveKit) |
+    | **LK** | Meetings and webinars on LiveKit (self-hosted or LiveKit Cloud) | Up to 100 per room by default (more with LiveKit clusters) | Selective Forwarding Unit (LiveKit) |
     | **P2P** | Small group calls, embedded apps | 2–4 participants | Peer-to-Peer (Mesh) |
     | **C2C** | Private cam-2-cam, direct messaging | 2 participants | Peer-to-Peer (Mesh) |
     | **RND** | Random one-to-one video chat with new people | 2 participants x Match | Peer-to-Peer (Mesh) |
@@ -161,7 +163,7 @@ Need more than a quick answer? These guides cover the details.
     | **CME** | Instant 1:1 video calls, support, consultations | 2 participants x Call | Peer-to-Peer (Mesh) |
     | **WEB** | Meeting scheduling and management | N/A (scheduler) | Web-based |
 
-    For large group calls and scalability, choose **SFU**. For lightweight, low-latency small calls, choose **P2P**. For random one-to-one matching, choose **RND**.
+    For large group calls and scalability, choose **SFU**. For group meetings on a LiveKit media server (your own or LiveKit Cloud), choose **LK**. For lightweight, low-latency small calls, choose **P2P**. For random one-to-one matching, choose **RND**.
 
     Not sure yet? Use the [interactive product chooser](../sites/projects.html) or see the [ecosystem overview](../sites/overview.html).
 
@@ -183,6 +185,22 @@ Need more than a quick answer? These guides cover the details.
     - Multiple SFU servers behind a load balancer (Nginx/HAProxy)
     - Uses consistent hashing on room parameters for sticky sessions
     - Example: 3 servers × 800 users = 2400+ total users
+
+??? question "What is MiroTalk LK, and how is it different from MiroTalk SFU?"
+
+    Both are group meeting apps that route media through a **Selective Forwarding Unit**. The difference is the media server behind them and how you run it:
+
+    | | **MiroTalk SFU** | **MiroTalk LK** |
+    |---|---|---|
+    | Media server | [mediasoup](https://mediasoup.org), built into the Node.js app | [LiveKit](https://livekit.io), run next to the app or as LiveKit Cloud |
+    | Deployment | One Node.js app or Docker container | Docker Compose: app, LiveKit, and Redis (plus optional Egress and captions) |
+    | Media ports | `40000-40100` TCP & UDP | `7881/tcp` and `7882/udp` |
+    | Scaling | Workers per CPU core, servers behind a load balancer with room hashing | Stateless app instances sharing Redis, LiveKit clusters and regions |
+    | Extras | WHIP ingest and publish, RTMP, SIP phone, RustDesk remote control, REST API | Server or in-browser recording, RTMP streaming, live captions, optional end-to-end encryption, single sign-on for hosts |
+
+    Choose **LK** if you already run (or prefer) LiveKit, want to use LiveKit Cloud, or want a focused meeting app with host controls, a waiting room, webinar mode, recording, and captions. Choose **SFU** for the widest feature set in a single self-contained app.
+
+    See the [MiroTalk LK docs](../mirotalk-lk/index.md), the [LK FAQ](../mirotalk-lk/faq.md), and the [LK product page](../sites/lk.html).
 
 ??? question "Can MiroTalk BRO handle large-scale broadcasts?"
 
@@ -271,6 +289,8 @@ Need more than a quick answer? These guides cover the details.
 
     Refer to the [Docker Compose](../utility/docker-compose.md) utility page for details.
 
+    **MiroTalk LK** ships its own `docker-compose.yml` that runs the app, LiveKit, and Redis together. Optional services (recording with LiveKit Egress, live captions, self-hosted Whisper) are turned on with `COMPOSE_PROFILES` in `.env`. See the [LK self-hosting](../mirotalk-lk/self-hosting.md) and [production deployment](../mirotalk-lk/deployment.md) guides.
+
 ??? question "Can I deploy MiroTalk on Cloudron?"
 
     Yes. MiroTalk supports **Cloudron** for one-click deployment with automatic updates, backups, and integrated user management. See the [Cloudron](../cloudron/cloudron.md) guide for setup instructions.
@@ -286,6 +306,8 @@ Need more than a quick answer? These guides cover the details.
 
     Each product's self-hosting guide includes sample Nginx configuration.
 
+    **MiroTalk LK** needs two hostnames behind the proxy: one for the app (`https://meet.example.com`) and one for LiveKit signalling (`wss://livekit.example.com`). Media still goes straight to LiveKit on `7881/tcp` and `7882/udp`, not through the proxy. See [LK manual setup (Nginx)](../mirotalk-lk/self-hosting.md#4-nginx-and-lets-encrypt).
+
 ---
 
 ## STUN & TURN Servers
@@ -296,6 +318,8 @@ Need more than a quick answer? These guides cover the details.
     - **TURN** (Traversal Using Relays Around NAT): Acts as an intermediary to relay media traffic when a direct connection fails (e.g., behind restrictive firewalls or symmetric NATs).
 
     For production deployments, a **TURN server** is recommended to ensure connectivity for all users. See the [STUN & TURN](../coturn/stun-turn.md) guide for more details.
+
+    **MiroTalk LK** does not need coturn: LiveKit falls back to TCP and has a built-in TURN server, including TURN over TLS on port `443` for networks that only allow HTTPS. See [LK restrictive networks](../mirotalk-lk/deployment.md#restrictive-networks-turntls-optional).
 
 ??? question "How do I set up a TURN server with coturn?"
 
@@ -324,6 +348,8 @@ Need more than a quick answer? These guides cover the details.
 
     Refer to each product's [configurations](../mirotalk-sfu/configurations.md) page for available options.
 
+    **MiroTalk LK** is configured only through **`.env`** (there is no `config.js`); the LiveKit server has its own `livekit.yaml`. After editing `.env`, run `docker compose up -d` so the containers pick up the change. See the [LK configuration](../mirotalk-lk/configuration.md) reference.
+
 ??? question "What are the critical SFU configuration settings?"
 
     Key `.env` settings for MiroTalk SFU:
@@ -343,13 +369,28 @@ Need more than a quick answer? These guides cover the details.
     - Port `3010/TCP` (HTTP/signaling)
     - Ports `40000-40100` (TCP & UDP, RTC media)
 
+??? question "What are the critical LK configuration settings?"
+
+    Key `.env` settings for MiroTalk LK:
+
+    ```bash
+    LIVEKIT_URL=wss://livekit.example.com
+    LIVEKIT_API_KEY=your_key
+    LIVEKIT_API_SECRET=your_secret_at_least_32_chars
+    LIVEKIT_NODE_IP=Your_Server_Public_IPv4
+    SESSION_SECRET=another_secret_at_least_32_chars
+    HOST_USERS=alice:StrongPassword   # optional: only these hosts can start meetings
+    ```
+
+    `LIVEKIT_NODE_IP` must be the server's **public** IPv4, never a Docker or LAN address. Open `80/tcp`, `443/tcp`, `7881/tcp`, and `7882/udp`, and keep `3030`, `6379`, and `7880` closed to the internet. With LiveKit Cloud, set only the `LIVEKIT_*` values from your project. See the [LK configuration](../mirotalk-lk/configuration.md) reference.
+
 ---
 
 ## API & Integration
 
 ??? question "Does MiroTalk have a REST API?"
 
-    Yes. All MiroTalk products expose a **REST API** with endpoints such as:
+    Yes. Most MiroTalk products expose a **REST API** with endpoints such as:
 
     - `/api/v1/stats` — Get active rooms and user count
     - `/api/v1/meetings` — List active meetings
@@ -357,6 +398,8 @@ Need more than a quick answer? These guides cover the details.
     - Swagger docs at `/api/v1/docs`
 
     Authentication uses an `API_KEY_SECRET` header. Code examples are provided in JavaScript, PHP, Python, and Bash.
+
+    **MiroTalk LK** has its own HTTP API: `POST /api/token` issues LiveKit access tokens, and `/api/host/*` endpoints run host actions (mute, remove, lock, waiting room, webinar mode, recording, live streaming, captions). Host endpoints are authorized with the caller's LiveKit token and role. See the [LK HTTP API](../mirotalk-lk/api.md).
 
 ??? question "How can I embed MiroTalk in my website?"
 
@@ -380,6 +423,8 @@ Need more than a quick answer? These guides cover the details.
 
     See each product's [integration](../mirotalk-sfu/integration.md) page for details.
 
+    **MiroTalk LK** only allows embedding from origins you list in `EMBED_ALLOWED_ORIGINS` (for example `https://app.example.com`). Then embed `https://meet.example.com/?room=my-room` with the same `allow` attributes. See [LK embedding in other apps](../mirotalk-lk/deployment.md#embedding-in-other-apps).
+
 ---
 
 ## Features
@@ -394,6 +439,17 @@ Need more than a quick answer? These guides cover the details.
     Both require **FFmpeg**. See the [RTMP](../mirotalk-sfu/rtmp.md) guide for setup.
 
     For sub-second latency to WHIP-ready platforms and media servers, use [WHIP publish](../mirotalk-sfu/whip-publish.md) instead: it needs no RTMP server and no FFmpeg.
+
+    **MiroTalk LK** streams to YouTube, Twitch, Facebook, or any RTMP/RTMPS server through **LiveKit Egress**: a host or co-host starts the stream from the meeting, with no extra RTMP server. See [LK live streaming](../mirotalk-lk/streaming.md).
+
+??? question "Can MiroTalk record meetings and show live captions?"
+
+    Yes, in **MiroTalk LK**:
+
+    - **Recording:** the host or a co-host records **on the server** (LiveKit Egress, `RECORDING_ENABLED=true`) or **in their browser** (no setup). Files are saved to `./recordings` or to S3-compatible storage. See [LK recording](../mirotalk-lk/recording.md).
+    - **Live captions:** speech-to-text with self-hosted **Whisper**, **OpenAI**, or **Deepgram**, turned on by the host during the meeting. See [LK live captions](../mirotalk-lk/captions.md).
+
+    Recording on the server, live streaming, and captions are unavailable when a meeting uses end-to-end encryption.
 
 ??? question "Can I stream OBS, FFmpeg, or GStreamer into a MiroTalk SFU room?"
 
@@ -460,6 +516,8 @@ Need more than a quick answer? These guides cover the details.
 
     See the host protection guides for [P2P](../mirotalk-p2p/host-protection.md) and [SFU](../mirotalk-sfu/host-protection.md).
 
+    **MiroTalk LK** uses **host sign-in** instead: only users in `HOST_USERS` and/or users signed in with **single sign-on (OpenID Connect)** can start meetings, while guests join from the invite link without an account. Combine it with room passwords, a waiting room, and optional end-to-end encryption. See [LK host controls & room access](../mirotalk-lk/host-controls.md).
+
 ??? question "Does MiroTalk support Webhooks?"
 
     Yes. MiroTalk can send HTTP POST notifications to a configured endpoint on events such as:
@@ -468,6 +526,8 @@ Need more than a quick answer? These guides cover the details.
     - `disconnect` — A user leaves a room
 
     The payload includes event type and relevant data in JSON format. See the webhook guides for [P2P](../mirotalk-p2p/webhook.md) and [SFU](../mirotalk-sfu/webhook.md).
+
+    **MiroTalk LK** sends `room.started`, `room.ended`, `recording.finished`, and `stream.finished` to the URLs in `WEBHOOK_URLS`, signed with HMAC-SHA256 when `WEBHOOK_SECRET` is set. See [LK webhooks](../mirotalk-lk/webhooks.md).
 
 ??? question "Can I rebrand MiroTalk with my own logo and colors?"
 
@@ -562,6 +622,8 @@ Need more than a quick answer? These guides cover the details.
 
     See the join room guides for [SFU](../mirotalk-sfu/join-room.md) for details.
 
+    In **MiroTalk LK**, the host sets a password in the lobby (under **Security options**) when starting the meeting, or with **Room access** during it. The host can also turn on a **waiting room**. See [LK host & room passwords](../mirotalk-lk/host-controls.md#host-room-passwords).
+
 ??? question "Can I set a session duration limit for rooms?"
 
     Yes. Use the `duration` URL parameter when joining a room:
@@ -574,6 +636,8 @@ Need more than a quick answer? These guides cover the details.
     - Set to `unlimited` for no time limit
 
     When the duration expires, the session ends automatically. Available in both [SFU](../mirotalk-sfu/join-room.md) and [P2P](../mirotalk-p2p/join-room.md).
+
+    **MiroTalk LK** sets one server-wide limit with `MAX_MEETING_MINUTES` in `.env`. Everyone is warned 5 minutes and 1 minute before the end. See [LK meeting time limit](../mirotalk-lk/host-controls.md#meeting-time-limit-optional).
 
 ??? question "What URL parameters can I use to customize room join links?"
 
@@ -646,6 +710,16 @@ Need more than a quick answer? These guides cover the details.
 
     Ensure your firewall allows the full range on both TCP and UDP.
 
+??? question "How does MiroTalk LK scale?"
+
+    One server is enough by default (`SCALING_MODE=standalone`). When it is not, each part of MiroTalk LK scales on its own:
+
+    - **App instances:** set `SCALING_MODE=distributed` and `REDIS_URL`, then run any number of instances behind any load balancer. Shared state lives in Redis, so **no sticky sessions** are needed.
+    - **LiveKit:** add nodes to a LiveKit cluster, optionally in several regions, or use LiveKit Cloud.
+    - **Recording and captions:** run LiveKit Egress and captions workers on their own machines, with recordings in S3.
+
+    Media never passes through the app, so meetings in progress continue while app instances restart. Up to 100 participants per meeting by default (`room.max_participants` in `livekit.yaml`); use webinar mode for larger audiences. See the [LK scaling](../mirotalk-lk/scaling.md) guide.
+
 ---
 
 ## Updates & Maintenance
@@ -699,11 +773,12 @@ Need more than a quick answer? These guides cover the details.
 
 ??? question "Does MiroTalk support multiple languages?"
 
-    Yes. The in-room UI of **MiroTalk SFU** and **MiroTalk P2P** can be shown in many languages, and **MiroTalk CME** has its own built-in translations.
+    Yes. The in-room UI of **MiroTalk SFU**, **MiroTalk LK**, and **MiroTalk P2P** can be shown in many languages, and **MiroTalk CME** has its own built-in translations.
 
     | Product | Native languages | Where translations live |
     |---------|------------------|-------------------------|
     | **SFU** | 28 | `public/lang/` |
+    | **LK** | 19 | Built in, picked from the browser language |
     | **P2P** | 27 | `public/lang/` |
     | **CME** | 13 | `app/locales/` |
 
@@ -725,6 +800,8 @@ Need more than a quick answer? These guides cover the details.
     To add a language, copy `en.json` to `<code>.json`, translate the values, and register it in `LANG_DISPLAY`. Run `npm run lang` to keep the files in sync after UI changes.
 
     **MiroTalk CME** detects the browser language automatically, remembers it in `localStorage`, and lets users switch language from the settings panel.
+
+    **MiroTalk LK** picks one of its 19 languages from the browser, including Arabic with a right-to-left layout. See [LK languages](../mirotalk-lk/features.md#languages).
 
     See the [SFU](../mirotalk-sfu/i18n.md), [P2P](../mirotalk-p2p/i18n.md), and [CME](../mirotalk-cme/I18n.md) i18n guides for details.
 
@@ -795,7 +872,7 @@ Need more than a quick answer? These guides cover the details.
     1. **Browser permissions:** Ensure the browser has granted camera and microphone access.
     2. **HTTPS:** WebRTC requires a secure context (`https://` or `localhost`). Make sure your server has a valid SSL certificate.
     3. **TURN server:** If connections fail behind firewalls or NATs, configure a TURN server (coturn recommended).
-    4. **Firewall rules:** Ensure the required ports are open (signaling port + media port range for SFU).
+    4. **Firewall rules:** Ensure the required ports are open (signaling port + media port range for SFU, `7881/tcp` and `7882/udp` for LK).
     5. **Browser compatibility:** Use a modern browser (Chrome, Firefox, Edge, Safari).
 
 ??? question "In MiroTalk SFU I see only one side of the video call (or no video) when running with Docker or a reverse proxy. How do I fix it?"
@@ -810,6 +887,8 @@ Need more than a quick answer? These guides cover the details.
     6. **TURN:** Not required for SFU to work. Add [coturn](../coturn/installation.md) only for users behind restrictive firewalls.
 
     See the [SFU self-hosting](../mirotalk-sfu/self-hosting.md#using-docker) guide for full Docker examples.
+
+    In **MiroTalk LK** the cause is the same: set `LIVEKIT_NODE_IP` to the server's **public** IPv4 and open `7881/tcp` and `7882/udp` in both the host and cloud provider firewalls. See the [LK troubleshooting](../mirotalk-lk/faq.md#troubleshooting) answers.
 
 ??? question "Why do I see a Connection lost message during a meeting, and will it reconnect?"
 
@@ -861,7 +940,7 @@ Need more than a quick answer? These guides cover the details.
     docker-compose up -d
     ```
 
-    **Scripts:** Use the provided update scripts (e.g., `sfu-update.sh`, `p2p-update.sh`).
+    **Scripts:** Use the provided update scripts (e.g., `sfu-update.sh`, `lk-update.sh`, `p2p-update.sh`).
 
     **MiroTalk ADMIN:** Use the centralized dashboard to update all instances at once.
 

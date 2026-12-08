@@ -18,7 +18,7 @@ description: Compare building WebRTC from zero with adopting MiroTalk applicatio
 | Engineering area | Build from zero | Start with MiroTalk |
 | --- | --- | --- |
 | Browser media experience | Design and implement call controls, device handling, room states, and collaboration features | Begin with a working product interface and adapt supported behavior |
-| Media topology | Select and implement mesh, SFU, or broadcasting architecture | Choose among focused P2P, SFU, one-to-one, and broadcast applications |
+| Media topology | Select and implement mesh, SFU, or broadcasting architecture | Choose among focused P2P, SFU, LiveKit, one-to-one, and broadcast applications |
 | Application workflows | Build meetings, direct calls, click-to-call, broadcasting, scheduling, and administration | Select the MiroTalk application designed for the workflow |
 | Product integration | Create room APIs, embedding, direct joins, and event integration | Use documented REST APIs, iframes, direct links, widgets, and webhooks where supported |
 | Deployment | Define runtime, proxy, TLS, process, and update procedures | Start with product-specific self-hosting and operations guides |
@@ -31,6 +31,7 @@ MiroTalk reduces the surface your team must create from an empty repository; it 
 MiroTalk is not one universal meeting application presented as every solution. The suite separates distinct communication models:
 
 - **SFU** for server-routed group meetings and webinars;
+- **LK** for group meetings and webinars on the LiveKit media server, self-hosted or LiveKit Cloud;
 - **P2P** for private mesh calls and smaller groups;
 - **C2C** for focused one-to-one video rooms;
 - **BRO** for broadcaster-and-viewer workflows;

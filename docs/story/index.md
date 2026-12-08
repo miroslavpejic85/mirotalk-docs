@@ -4,7 +4,7 @@ description: How a 2020 side project grew into an open-source family of WebRTC c
 ---
 
 <header class="editorial-hero story-hero">
-	<span class="editorial-kicker">From one question to seven applications</span>
+	<span class="editorial-kicker">From one question to nine applications</span>
 	<h1>The story behind MiroTalk</h1>
 	<p>MiroTalk began in 2020 with a simple question: could real-time communication be open, inspectable, and deployable on infrastructure chosen by its users?</p>
 	<div class="editorial-actions">
@@ -70,8 +70,10 @@ What started as a solo experiment during lockdown developed into several product
 Today the suite covers:
 
 - Group meetings through [MiroTalk SFU](../mirotalk-sfu/index.md)
+- Group meetings on LiveKit through [MiroTalk LK](../mirotalk-lk/index.md)
 - Private and small-group calls through [MiroTalk P2P](../mirotalk-p2p/index.md)
 - Focused one-to-one calls through [MiroTalk C2C](../mirotalk-c2c/index.md)
+- Random one-to-one video matching through [MiroTalk RND](../mirotalk-rnd/index.md)
 - One-to-many broadcasts through [MiroTalk BRO](../mirotalk-bro/index.md)
 - Click-to-call workflows through [MiroTalk CME](../mirotalk-cme/index.md)
 - Accounts, rooms, and scheduling through [MiroTalk WEB](../mirotalk-web/index.md)

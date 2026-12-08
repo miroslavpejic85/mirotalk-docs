@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare MiroTalk vs Jitsi Meet for self-hosting, source code, deployment, customization, APIs, branding, architecture, and commercial use.">
+  <meta name="description" content="Compare MiroTalk vs Jitsi Meet for self-hosting, source code, deployment, customization, APIs, branding, architecture, and commercial use, including MiroTalk LK on LiveKit.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MiroTalk">
   <meta property="og:title" content="MiroTalk vs Jitsi Meet: Self-Hosted Video Comparison">
@@ -28,12 +28,12 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "MiroTalk vs Jitsi Meet: Self-Hosted Video Comparison",
-    "description": "Compare MiroTalk and Jitsi Meet for self-hosting, source access, deployment, customization, APIs, branding, architecture, and commercial use.",
+    "description": "Compare MiroTalk and Jitsi Meet for self-hosting, source access, deployment, customization, APIs, branding, architecture, and commercial use, including MiroTalk LK on LiveKit.",
     "url": "https://docs.mirotalk.com/sites/mirotalk-vs-jitsi.html",
     "image": "https://docs.mirotalk.com/images/mirotalk-preview.png",
     "author": { "@type": "Organization", "name": "MiroTalk" },
     "publisher": { "@type": "Organization", "name": "MiroTalk", "url": "https://mirotalk.com/" },
-    "dateModified": "2026-09-04"
+    "dateModified": "2026-12-08"
   }
   </script>
   <title>MiroTalk vs Jitsi Meet: Self-Hosted Video Comparison</title>
@@ -54,14 +54,14 @@
           <div>
             <span class="eyebrow">Open-source alternatives compared</span>
             <h1>MiroTalk vs <span>Jitsi Meet</span></h1>
-            <p class="lead">Both platforms can be self-hosted and customized. MiroTalk is the stronger fit for builders who want a choice of focused communication products and a direct commercial licensing path. Jitsi is a strong fit for teams that want its established conferencing stack and ecosystem.</p>
-            <div class="actions"><a class="button primary" href="../license/">Explore MiroTalk licensing <i data-lucide="arrow-right"></i></a><a class="button" href="https://sfu.mirotalk.com">Try MiroTalk SFU <i data-lucide="external-link"></i></a></div>
+            <p class="lead">Both platforms can be self-hosted and customized. MiroTalk is the stronger fit for builders who want a choice of focused communication products and a direct commercial licensing path, and MiroTalk LK brings a Jitsi-style meeting app to the LiveKit media server. Jitsi is a strong fit for teams that want its established conferencing stack and ecosystem.</p>
+            <div class="actions"><a class="button primary" href="../license/">Explore MiroTalk licensing <i data-lucide="arrow-right"></i></a><a class="button" href="https://lk.miro.talk">Try MiroTalk LK <i data-lucide="external-link"></i></a><a class="button" href="https://sfu.mirotalk.com">Try MiroTalk SFU <i data-lucide="external-link"></i></a></div>
           </div>
           <aside class="verdict">
             <span class="verdict-label">Verdict</span>
             <h2>Choose MiroTalk for product flexibility.</h2>
             <p>MiroTalk avoids forcing every workflow into one meeting application.</p>
-            <ul class="verdict-list"><li>Seven focused, independently deployable products</li><li>P2P, SFU, broadcast, click-to-call, and workspace options</li><li>Open-source and commercial licensing paths</li><li>REST APIs and iframe integration documented per product</li></ul>
+            <ul class="verdict-list"><li>Nine focused, independently deployable products</li><li>MiroTalk LK: meetings on LiveKit in one Docker Compose stack</li><li>P2P, SFU, broadcast, click-to-call, and workspace options</li><li>Open-source and commercial licensing paths</li><li>REST APIs and iframe integration documented per product</li></ul>
           </aside>
         </div>
       </div>
@@ -75,10 +75,13 @@
           <table><thead><tr><th>Criterion</th><th>MiroTalk</th><th>Jitsi Meet</th></tr></thead><tbody>
             <tr><td>Self-hosting</td><td class="winner"><span class="yes">Yes.</span> Product-specific guides for Node.js, PM2, Docker, STUN, and TURN.</td><td><span class="yes">Yes.</span> Established Linux and container deployment documentation.</td></tr>
             <tr><td>Source access</td><td class="winner">Full application source under the applicable open-source or commercial terms.</td><td>100% open-source conferencing stack.</td></tr>
-            <tr><td>Product scope</td><td class="winner">Seven focused applications for meetings, P2P rooms, one-to-one calls, click-to-call, broadcasting, scheduling, and administration.</td><td>One primary meeting experience supported by multiple infrastructure components.</td></tr>
-            <tr><td>Media choices</td><td class="winner">Separate P2P, SFU, and broadcast products let architecture follow the workload.</td><td>SFU-centered group conferencing through Jitsi Videobridge.</td></tr>
+            <tr><td>Product scope</td><td class="winner">Nine focused applications for meetings (mediasoup or LiveKit), P2P rooms, one-to-one calls, random matching, click-to-call, broadcasting, scheduling, and administration.</td><td>One primary meeting experience supported by multiple infrastructure components.</td></tr>
+            <tr><td>Media choices</td><td class="winner">Separate P2P, SFU (mediasoup), LiveKit (LK), and broadcast products let architecture follow the workload.</td><td>SFU-centered group conferencing through Jitsi Videobridge.</td></tr>
+            <tr><td>Meeting stack</td><td class="winner">MiroTalk LK runs a small Node.js app, LiveKit, and Redis from one Docker Compose file, with LiveKit's built-in TURN/TLS. Or point it at LiveKit Cloud.</td><td>Jitsi Meet web, Prosody, Jicofo, and Jitsi Videobridge, plus Jibri for recording and Jigasi for SIP or transcription.</td></tr>
+            <tr><td>Recording, streaming, captions</td><td class="winner">MiroTalk LK: server recording through LiveKit Egress or in the host's browser, local or S3 storage, RTMP streaming, and live captions with Whisper, OpenAI, or Deepgram.</td><td>Recording and streaming through Jibri; transcription through Jigasi with a speech-to-text provider.</td></tr>
+            <tr><td>Scaling</td><td class="winner">MiroTalk LK: stateless app instances sharing Redis (no sticky sessions), LiveKit clusters and regions, and dedicated Egress and captions workers.</td><td>Multiple Videobridges per shard and multiple shards behind a load balancer.</td></tr>
             <tr><td>Integration</td><td class="winner">Product-specific REST APIs, direct-join URLs, webhooks, widgets, and iframe guides.</td><td>Iframe API, SDK options, and a broad developer ecosystem.</td></tr>
-            <tr><td>Managed option</td><td>MiroTalk Cloud for accounts, scheduling, and supported meeting experiences.</td><td>Public meet.jit.si and commercial Jitsi as a Service from 8x8.</td></tr>
+            <tr><td>Managed option</td><td>MiroTalk Cloud for accounts, scheduling, and supported meeting experiences. MiroTalk LK can also use LiveKit Cloud for media.</td><td>Public meet.jit.si and commercial Jitsi as a Service from 8x8.</td></tr>
             <tr><td>Commercial path</td><td class="winner">Published Regular and Extended product licenses for eligible private and monetized end products.</td><td class="tradeoff">Open-source deployment or managed JaaS; commercial requirements depend on the chosen components and service.</td></tr>
             <tr><td>Best fit</td><td class="winner">Builders seeking a focused codebase, product choice, rebranding path, and direct purchase options.</td><td>Teams experienced with Jitsi or requiring its ecosystem, community, and established stack.</td></tr>
           </tbody></table>
@@ -91,7 +94,9 @@
       <div class="shell">
         <div class="section-head"><span class="eyebrow">Why builders choose MiroTalk</span><h2>Start closer to the product you intend to ship.</h2><p>A smaller, purpose-built application can reduce the amount of unrelated behavior your team must understand and change.</p></div>
         <div class="feature-grid">
-          <article class="feature"><span class="feature-icon"><i data-lucide="route"></i></span><div><h3>Architecture by use case</h3><p>Choose direct P2P for private small rooms, SFU for group meetings, or BRO for presenter-to-audience delivery.</p></div></article>
+          <article class="feature"><span class="feature-icon"><i data-lucide="route"></i></span><div><h3>Architecture by use case</h3><p>Choose direct P2P for private small rooms, SFU or LK for group meetings, or BRO for presenter-to-audience delivery.</p></div></article>
+          <article class="feature"><span class="feature-icon"><i data-lucide="video"></i></span><div><h3>Jitsi-style meetings on LiveKit</h3><p>MiroTalk LK pairs a clean meeting app with the LiveKit SFU: host controls, waiting room, webinar mode, optional end-to-end encryption, and single sign-on for hosts.</p></div></article>
+          <article class="feature"><span class="feature-icon"><i data-lucide="circle-dot"></i></span><div><h3>Recording without extra servers</h3><p>LK records on the server with LiveKit Egress or directly in the host's browser, streams over RTMP, and adds live captions from the same Compose stack.</p></div></article>
           <article class="feature"><span class="feature-icon"><i data-lucide="boxes"></i></span><div><h3>Focused application surfaces</h3><p>C2C and CME avoid carrying the full surface area of a group conferencing system into narrow workflows.</p></div></article>
           <article class="feature"><span class="feature-icon"><i data-lucide="badge-dollar-sign"></i></span><div><h3>Clear purchase journey</h3><p>Compare published product listings and choose Regular or Extended terms according to the intended end product.</p></div></article>
           <article class="feature"><span class="feature-icon"><i data-lucide="wrench"></i></span><div><h3>Operational choice</h3><p>Self-host the individual service you need, add WEB for scheduling, or use ADMIN to operate multiple installations.</p></div></article>
@@ -102,7 +107,7 @@
     <section class="table-section">
       <div class="shell">
         <div class="section-head"><span class="eyebrow">Honest guidance</span><h2>Which platform should you choose?</h2></div>
-        <div class="honest-grid"><article class="honest"><h3>Choose MiroTalk when...</h3><p>You want multiple purpose-built WebRTC products, a direct commercial license for eligible private use, documented per-product integration, or the ability to select P2P, SFU, and broadcast architectures independently.</p></article><article class="honest other"><h3>Choose Jitsi Meet when...</h3><p>Your team already understands the Jitsi stack, values its long-established community, needs a Jitsi-specific integration, or wants to use the public service or JaaS rather than evaluate another ecosystem.</p></article></div>
+        <div class="honest-grid"><article class="honest"><h3>Choose MiroTalk when...</h3><p>You want multiple purpose-built WebRTC products, a direct commercial license for eligible private use, documented per-product integration, the ability to select P2P, SFU, and broadcast architectures independently, or a meeting app built on LiveKit (MiroTalk LK).</p></article><article class="honest other"><h3>Choose Jitsi Meet when...</h3><p>Your team already understands the Jitsi stack, values its long-established community, needs a Jitsi-specific integration, or wants to use the public service or JaaS rather than evaluate another ecosystem.</p></article></div>
       </div>
     </section>
 
@@ -110,16 +115,18 @@
       <div class="shell faq">
         <div class="section-head"><span class="eyebrow">Frequently asked</span><h2>MiroTalk vs Jitsi questions</h2></div>
         <details><summary>Is MiroTalk a Jitsi alternative?</summary><p>Yes. Both support browser-based WebRTC communication and self-hosting. MiroTalk differs by offering separate products for group meetings, P2P rooms, two-person calls, click-to-call, broadcasting, scheduling, and infrastructure administration.</p></details>
+        <details><summary>Which MiroTalk product is closest to Jitsi Meet?</summary><p>MiroTalk LK. Like Jitsi Meet, it is a group meeting app with host controls, a waiting room, webinar mode, recording, live streaming, captions, and optional end-to-end encryption. It runs on LiveKit instead of Jitsi Videobridge, so the whole stack is the app, LiveKit, and Redis. MiroTalk SFU is the alternative when you prefer a single self-contained app built on mediasoup.</p></details>
+        <details><summary>Do I need Jibri-style servers to record with MiroTalk?</summary><p>No dedicated recording servers are needed to start. MiroTalk LK records in the host's browser with no setup, or on the server with LiveKit Egress, which runs in the same Docker Compose stack and can move to its own machines when you scale.</p></details>
         <details><summary>Which is easier to customize?</summary><p>That depends on your team and workflow. MiroTalk's focused repositories may be easier when your use case closely matches one product. Jitsi has an established developer ecosystem but its complete deployment spans several components.</p></details>
         <details><summary>Can I white-label MiroTalk?</summary><p>MiroTalk publishes commercial licensing options that include rebranding for eligible end products. Review the official licensing page and controlling marketplace terms before changing branding or distributing a product.</p></details>
         <details><summary>Is self-hosting free?</summary><p>Source availability does not eliminate infrastructure costs. Both platforms require servers, networking, TLS, monitoring, upgrades, and often TURN capacity. SFU workloads also consume media-server CPU and bandwidth.</p></details>
       </div>
     </section>
 
-    <section class="sources"><div class="shell source-box"><h2>Methodology and official sources</h2><p>Reviewed 4 September 2026. This comparison uses public product, source, deployment, and licensing documentation. It does not replace either project's license terms.</p><div class="source-links"><a href="../overview/">MiroTalk architectures</a><a href="../license/">MiroTalk licensing</a><a href="https://github.com/jitsi/jitsi-meet">Jitsi source</a><a href="https://jitsi.org/jitsi-meet/">Jitsi Meet</a><a href="https://jitsi.github.io/handbook/docs/devops-guide/">Jitsi self-hosting</a><a href="https://jaas.8x8.vc/">Jitsi as a Service</a></div></div></section>
-    <section class="cta"><div class="shell cta-panel"><div><h2>See which MiroTalk product fits.</h2><p>Compare group meetings, private P2P calls, broadcasting, click-to-call, scheduling, and infrastructure management before choosing a license.</p></div><a class="button" href="../sites/projects.html">Open the product chooser <i data-lucide="arrow-right"></i></a></div></section>
+    <section class="sources"><div class="shell source-box"><h2>Methodology and official sources</h2><p>Reviewed 8 December 2026. This comparison uses public product, source, deployment, and licensing documentation. It does not replace either project's license terms.</p><div class="source-links"><a href="../overview/">MiroTalk architectures</a><a href="../license/">MiroTalk licensing</a><a href="../mirotalk-lk/">MiroTalk LK docs</a><a href="https://livekit.io">LiveKit</a><a href="https://github.com/jitsi/jitsi-meet">Jitsi source</a><a href="https://jitsi.org/jitsi-meet/">Jitsi Meet</a><a href="https://jitsi.github.io/handbook/docs/devops-guide/">Jitsi self-hosting</a><a href="https://github.com/jitsi/jibri">Jibri</a><a href="https://jaas.8x8.vc/">Jitsi as a Service</a></div></div></section>
+    <section class="cta"><div class="shell cta-panel"><div><h2>See which MiroTalk product fits.</h2><p>Compare group meetings on mediasoup or LiveKit, private P2P calls, broadcasting, click-to-call, scheduling, and infrastructure management before choosing a license.</p></div><a class="button" href="../sites/projects.html">Open the product chooser <i data-lucide="arrow-right"></i></a></div></section>
   </main>
-  <footer><div class="shell footer"><span>© 2026 MiroTalk. Comparison reviewed 4 September 2026.</span><div><a href="compare.html">All comparisons</a><a href="../projects/">Products</a><a href="../license/">Licensing</a><a href="mailto:miroslav.pejic.85@gmail.com">Contact</a></div></div></footer>
+  <footer><div class="shell footer"><span>© 2026 MiroTalk. Comparison reviewed 8 December 2026.</span><div><a href="compare.html">All comparisons</a><a href="../projects/">Products</a><a href="../license/">Licensing</a><a href="mailto:miroslav.pejic.85@gmail.com">Contact</a></div></div></footer>
   <script>addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); document.querySelector('#theme').addEventListener('click', () => window.MiroTalkTheme.toggle()); });</script>
 </body>
 </html>
