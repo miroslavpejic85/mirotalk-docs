@@ -423,7 +423,7 @@ Need more than a quick answer? These guides cover the details.
 
     See each product's [integration](../mirotalk-sfu/integration.md) page for details.
 
-    **MiroTalk LK** only allows embedding from origins you list in `EMBED_ALLOWED_ORIGINS` (for example `https://app.example.com`). Then embed `https://meet.example.com/?room=my-room` with the same `allow` attributes. See [LK embedding in other apps](../mirotalk-lk/deployment.md#embedding-in-other-apps).
+    **MiroTalk LK** only allows embedding from origins you list in `EMBED_ALLOWED_ORIGINS` (for example `https://app.example.com`). Then embed `https://meet.example.com/?room=my-room` with the same `allow` attributes. See [LK embedding in other apps](../mirotalk-lk/integration.md).
 
 ---
 

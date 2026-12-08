@@ -60,7 +60,7 @@ Yes, with `MAX_MEETING_MINUTES` (see [Meeting time limit](host-controls.md#meeti
 
 ### Can I embed meetings in my own website or app?
 
-Yes, in an `<iframe>`: allow your site's origin with `EMBED_ALLOWED_ORIGINS` (see [Embedding in other apps](deployment.md#embedding-in-other-apps)).
+Yes, in an `<iframe>`: allow your site's origin with `EMBED_ALLOWED_ORIGINS` (see [Integration](integration.md#iframe)). For a "Need help?" button that starts a call with your team, add the [support widget](integration.md#support-widget).
 
 ## Self-hosting
 

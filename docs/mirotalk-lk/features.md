@@ -35,6 +35,7 @@ description: Explore MiroTalk LK features: HD video, screen sharing, whiteboard,
 - 📡 Live streaming (optional): the host streams the meeting to YouTube, Twitch, Facebook or any RTMP / RTMPS server through LiveKit Egress, alongside a recording or not; everyone sees a LIVE badge, see [Live streaming](streaming.md)
 - 🖍️ Whiteboard: the host opens a shared [Excalidraw](https://excalidraw.com) board for everyone, which takes the stage's place with the videos beside it. Everyone draws shapes, arrows, text, freehand and images and sees each other's pointers, and can export it as PNG / SVG. It's synced over LiveKit (no extra server) and people who join later get the whole board; anyone can hide it for themselves, see [Whiteboard](host-controls.md#whiteboard)
 - 💬 Live captions (optional): a LiveKit Agents worker transcribes everyone with **self-hosted Whisper** or a cloud service (OpenAI, Deepgram) and shows captions with the speaker's name
+- 🛟 Support widget for your website (`/widget.js`): a "Need help?" card whose Audio call, Video call and Join buttons start a call with your team, inside the widget or in a new tab, and can show whether someone is online, see [Support widget](integration.md#support-widget)
 - 🔔 Webhooks (optional): signed `room.started`, `room.ended`, `recording.finished` and `stream.finished` events to integrate with other systems
 - 🟢 Active speaker highlight, mute indicators, connection quality, reconnect status
 - 🤫 "You're muted" reminder when you talk with your microphone muted

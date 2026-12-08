@@ -21,7 +21,7 @@ Choose a MiroTalk project first, then replace the example `src` with its hosted 
 | **CME** | `https://cme.mirotalk.com` | Customer click-to-call |
 | **WEB** | `https://webrtc.mirotalk.com` | Scheduling and room management |
 
-¹ MiroTalk LK only allows iframes from the origins listed in its `EMBED_ALLOWED_ORIGINS`, so embed your own instance after adding your site's origin. See [embedding MiroTalk LK](../mirotalk-lk/deployment.md#embedding-in-other-apps).
+¹ MiroTalk LK only allows iframes from the origins listed in its `EMBED_ALLOWED_ORIGINS`, so embed your own instance after adding your site's origin. See [embedding MiroTalk LK](../mirotalk-lk/integration.md).
 
 !!! tip "Self-hosted instances"
     Replace the hosted URL with your own domain after deploying and configuring the selected project.
@@ -189,7 +189,7 @@ For production applications, generate meeting URLs on the server when authentica
 Use the selected project's complete integration guide for production behavior and supported options:
 
 - [MiroTalk SFU integration](../mirotalk-sfu/integration.md)
-- [MiroTalk LK embedding](../mirotalk-lk/deployment.md#embedding-in-other-apps)
+- [MiroTalk LK integration](../mirotalk-lk/integration.md)
 - [MiroTalk P2P integration](../mirotalk-p2p/integration.md)
 - [MiroTalk C2C integration](../mirotalk-c2c/integration.md)
 - [MiroTalk BRO integration](../mirotalk-bro/integration.md)

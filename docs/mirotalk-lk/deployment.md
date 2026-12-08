@@ -123,23 +123,7 @@ The name and icon of the [installable app](features.md#installable-app-pwa) come
 
 ## Embedding in other apps
 
-By default only this site can show the app in an `<iframe>`. To put meetings into another web app, allow that app's origin (exact `scheme://host[:port]`, comma-separated, `https://` in production):
-
-```bash
-EMBED_ALLOWED_ORIGINS=https://app.example.com,https://crm.example.com
-```
-
-The origins are added to the Content-Security-Policy's `frame-ancestors`. `X-Frame-Options` is left out because it can't list origins. In the other app, let the iframe use the camera, microphone and screen sharing:
-
-```html
-<iframe
-    src="https://meet.example.com/?room=team-sync"
-    allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-write"
-    style="width: 100%; height: 720px; border: 0"
-></iframe>
-```
-
-Guests can join as usual. Host sign-in (`HOST_USERS` / OIDC) uses a `SameSite=Lax` cookie, which browsers don't send inside an iframe on another site, and most sign-in providers can't be shown in an iframe. So meetings that need a signed-in host should be started outside the iframe.
+To show meetings in another web app's `<iframe>`, list its origin in `EMBED_ALLOWED_ORIGINS` (e.g. `https://app.example.com`, `https://` in production). The iframe snippet, links that prefill the lobby and the support widget for your website are in [Integration](integration.md).
 
 ## Restrictive networks (TURN/TLS, optional)
 

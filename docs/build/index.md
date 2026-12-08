@@ -32,7 +32,7 @@ API behavior differs by product. Use the guide and deployed Swagger documentatio
 ## Embedding
 
 - [SFU integration](../mirotalk-sfu/integration.md)
-- [LK embedding](../mirotalk-lk/deployment.md#embedding-in-other-apps)
+- [LK integration](../mirotalk-lk/integration.md)
 - [P2P integration](../mirotalk-p2p/integration.md)
 - [C2C integration](../mirotalk-c2c/integration.md)
 - [RND integration](../mirotalk-rnd/integration.md)

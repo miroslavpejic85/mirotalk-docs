@@ -43,6 +43,7 @@ A small Node.js server issues LiveKit access tokens and runs host actions. Audio
 - Live captions with self-hosted Whisper, OpenAI, or Deepgram
 - Virtual backgrounds and AI noise suppression in the browser
 - Responsive UI in 19 languages, installable as an app (PWA)
+- A support widget for your website: visitors call your team in one click
 
 [See all features](features.md){ .md-button }
 
@@ -85,7 +86,8 @@ Open `http://localhost:3030`, then open the invite link in another tab or browse
 | --- | --- |
 | Request tokens and run host actions programmatically | [HTTP API](api.md) |
 | Receive room, recording, and stream events | [Webhooks](webhooks.md) |
-| Embed meetings in another application | [Embedding in other apps](deployment.md#embedding-in-other-apps) |
+| Embed meetings in another application | [Integration](integration.md) |
+| Add a support widget that starts a call with your team | [Support widget](integration.md#support-widget) |
 | Understand the code and customize it | [Development](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/development.md) |
 
 ## Self-host and operate
