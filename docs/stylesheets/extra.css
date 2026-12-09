@@ -702,6 +702,10 @@
   --chooser-accent: #7559a8;
 }
 
+.choice-desktop .chooser-code {
+  font-size: 0.52rem;
+}
+
 [data-md-color-scheme="slate"] .chooser-choice {
   --chooser-accent: #55c6dd;
 }

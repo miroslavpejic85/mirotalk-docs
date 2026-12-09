@@ -37,6 +37,7 @@ nav:
       - MiroTalk CME: mirotalk-cme/index.md
       - MiroTalk WEB: mirotalk-web/index.md
       - MiroTalk Admin: mirotalk-admin/index.md
+      - MiroTalk Desktop: mirotalk-desktop/index.md
   - Build with MiroTalk:
     - Developer overview: build/index.md
     - Quick iframe integration: utility/quick-custom-integration.md
@@ -238,8 +239,8 @@ theme:
 
 # Custom styles
 extra_css:
-  - stylesheets/extra.css?v=1.6.12
-  - stylesheets/editorial.css?v=1.6.12
+  - stylesheets/extra.css?v=1.6.13
+  - stylesheets/editorial.css?v=1.6.13
 extra_javascript:
   - javascripts/accessibility.js
   - javascripts/analytics-events.js
@@ -247,7 +248,7 @@ extra_javascript:
 
 # Social / preview card metadata
 extra:
-  docs_version: v1.6.12
+  docs_version: v1.6.13
   links:
     cloud: https://cloud.mirotalk.com
     discord: &discord_url https://discord.gg/rgGYfeYW3N

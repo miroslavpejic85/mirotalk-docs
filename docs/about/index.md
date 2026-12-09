@@ -26,6 +26,7 @@ description: Explore the MiroTalk suite for meetings, private calls, broadcastin
 	<a class="suite-product suite-bro" href="/mirotalk-bro/"><strong>BRO</strong><span>One-to-many live broadcasting</span><small>Explore product</small></a>
 	<a class="suite-product suite-web" href="/mirotalk-web/"><strong>WEB</strong><span>Accounts, rooms, schedules, and invitations</span><small>Explore product</small></a>
 	<a class="suite-product suite-admin" href="/mirotalk-admin/"><strong>ADMIN</strong><span>Configuration, updates, and service operations</span><small>Explore product</small></a>
+	<a class="suite-product suite-desktop" href="/mirotalk-desktop/"><strong>DESKTOP</strong><span>Tray app to create and join meetings</span><small>Explore product</small></a>
 </div>
 
 The [product chooser](../projects/index.md) recommends a starting point by workflow. The [architecture comparison](../overview/index.md) explains media paths, security boundaries, integrations, and operating trade-offs.

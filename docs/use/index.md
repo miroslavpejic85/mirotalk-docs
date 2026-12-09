@@ -27,6 +27,7 @@ MiroTalk Cloud is the managed service powered by MiroTalk WEB. Create and manage
 | Add click-to-call customer support | [MiroTalk CME](../mirotalk-cme/index.md) |
 | Schedule meetings and manage rooms | [MiroTalk WEB](../mirotalk-web/index.md) |
 | Manage self-hosted MiroTalk services | [MiroTalk Admin](../mirotalk-admin/index.md) |
+| Start or join meetings from the desktop tray | [MiroTalk Desktop](../mirotalk-desktop/index.md) |
 
 [Compare all MiroTalk products](../projects/index.md){ .md-button .md-button--primary }
 

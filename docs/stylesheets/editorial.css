@@ -324,6 +324,10 @@
   --suite-accent: #7559a8;
 }
 
+.suite-desktop strong {
+  font-size: 0.54rem;
+}
+
 [data-md-color-scheme="slate"] .suite-product {
   --suite-accent: #55c6dd;
 }

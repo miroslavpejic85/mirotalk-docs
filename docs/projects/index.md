@@ -52,6 +52,10 @@ Start with what you want to do, how people participate, and how much infrastruct
         <span class="chooser-code">ADMIN</span>
         <span class="chooser-copy"><strong>Manage installations</strong><small>Configure and operate services on your servers</small></span>
     </a>
+    <a class="chooser-choice choice-desktop" href="/mirotalk-desktop/">
+        <span class="chooser-code">DESKTOP</span>
+        <span class="chooser-copy"><strong>Meet from the tray</strong><small>Create and join meetings on your servers in one click</small></span>
+    </a>
 </div>
 
 Do not want to operate the service yourself? [Start with MiroTalk Cloud](../cloud/index.md), the managed service powered by MiroTalk WEB.
@@ -67,8 +71,9 @@ MiroTalk products solve related problems, but they are not nine competing versio
 | **Communication** | SFU, LK, P2P, C2C, RND, CME, BRO | Where people meet, call, or broadcast |
 | **User workspace** | WEB | Accounts, rooms, schedules, and invitations |
 | **Infrastructure administration** | ADMIN | Management of services running on your servers |
+| **Desktop client** | DESKTOP | One-click access to meetings on your servers |
 
-Choose the communication experience first. Add WEB or ADMIN only when you need the workflow around it.
+Choose the communication experience first. Add WEB, ADMIN, or DESKTOP only when you need the workflow around it.
 
 ## Communication products
 
@@ -189,6 +194,15 @@ ADMIN helps operators configure and manage MiroTalk services running on their se
 [Learn about ADMIN](../mirotalk-admin/index.md){ .md-button }
 [View ADMIN on GitHub](https://github.com/miroslavpejic85/mirotalk-admin){ .md-button }
 
+### MiroTalk DESKTOP brings meetings to the tray
+
+![MiroTalk DESKTOP tray popup with services, quick links, and recent meetings](../images/mirotalk/desktop.png){ .product-shot }
+
+DESKTOP is a tiny tray app for Windows, macOS, and Linux. It creates, joins, and rejoins meetings on your SFU, LK, P2P, C2C, BRO, CME, and WEB servers in one click. Meetings open in the browser; it is a launcher, not a media engine.
+
+[Learn about DESKTOP](../mirotalk-desktop/index.md){ .md-button }
+[Download DESKTOP](https://github.com/miroslavpejic85/mirotalk-desktop/releases/latest){ .md-button }
+
 ## Compare products
 
 This is relative guidance, not a capacity promise or hosting quote. Actual infrastructure depends on concurrent users, media quality, traffic, region, network conditions, and TURN relaying.
@@ -204,6 +218,7 @@ This is relative guidance, not a capacity promise or hosting quote. Actual infra
 | **BRO** | One-to-many broadcast | Presenter and viewers | P2P or SFU | Variable | Audience size changes infrastructure needs |
 | **WEB** | Meeting workspace | Any supported workflow | Not a media engine | Additional application services | Requires a communication product |
 | **ADMIN** | Infrastructure management | Multiple services | Not a media engine | Additional application service | Not required for simple deployments |
+| **DESKTOP** | Desktop meeting launcher | Any supported product | Not a media engine | None (runs on your computer) | Meetings still open in the browser |
 
 !!! note "TURN can change P2P costs"
 

@@ -226,6 +226,17 @@ Need more than a quick answer? These guides cover the details.
 
     See the [MiroTalk ADMIN](../sites/admin.html) page for details.
 
+??? question "Is there a MiroTalk desktop app?"
+
+    Yes. [MiroTalk Desktop](../mirotalk-desktop/index.md) is a tiny open-source tray app for **Windows**, **macOS**, and **Linux**. It lets you:
+
+    - Create, join, and rejoin meetings on your **SFU**, **LK**, **P2P**, **C2C**, **BRO**, **CME**, and **WEB** servers in one click
+    - Add as many self-hosted servers as you like and see whether they are online
+    - See who is online on **CME** and call them directly
+    - Use a global shortcut (`Ctrl/⌘+Shift+M`) and launch at login
+
+    Meetings open in your browser. Desktop does not replace any MiroTalk server. Download it from [GitHub Releases](https://github.com/miroslavpejic85/mirotalk-desktop/releases/latest).
+
 ---
 
 ## Self-Hosting & Deployment

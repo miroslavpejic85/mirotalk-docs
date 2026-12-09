@@ -72,6 +72,7 @@ Choose by workflow rather than technical terminology. The [product chooser](./pr
 | Click-to-call customer support | [MiroTalk CME](./mirotalk-cme/index.md) | [Live demo](https://cme.mirotalk.com) |
 | Scheduling, invitations, and room management | [MiroTalk WEB](./mirotalk-web/index.md) | [Live demo](https://webrtc.mirotalk.com) |
 | Server and configuration management | [MiroTalk Admin](./mirotalk-admin/index.md) | [View on GitHub](https://github.com/miroslavpejic85/mirotalk-admin) |
+| One-click meetings from the desktop tray | [MiroTalk Desktop](./mirotalk-desktop/index.md) | [Download](https://github.com/miroslavpejic85/mirotalk-desktop/releases/latest) |
 
 [Compare every product](./projects/index.md){ .md-button .md-button--primary }
 [Explore MiroTalk Ultimate](./mirotalk-ultimate/index.md){ .md-button }
