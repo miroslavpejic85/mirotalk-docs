@@ -5,7 +5,7 @@ description: Install MiroTalk LK on Ubuntu with one script or manually, with Liv
 
 # Self-host MiroTalk LK
 
-![MiroTalk LK video meeting](../images/mirotalk/lk.png)
+![MiroTalk LK video meeting](../images/mirotalk-lk/self-hosting.png)
 
 Run MiroTalk LK on your own Ubuntu server: the app, LiveKit and Redis in Docker Compose, with Nginx and a free Let's Encrypt certificate in front. The [automated setup](#automated-setup) does all of it with one script; the [manual setup](#manual-setup-nginx) shows every step.
 
