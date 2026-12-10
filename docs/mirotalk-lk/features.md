@@ -25,6 +25,7 @@ description: Explore MiroTalk LK features: HD video, screen sharing, whiteboard,
 - 🎉 Emoji reactions that float over the meeting with the sender's name
 - 🪟 Picture-in-picture: the meeting pops out into a small floating window when you switch tabs (Document Picture-in-Picture), or with the PiP button
 - 📲 Installable app (PWA): install it on desktop or a phone from the browser for its own window and a dock / home screen icon, without an app store, see [Installable app](#installable-app-pwa)
+- 🎨 Your own branding when self-hosting: name, lobby tagline and logo from `.env` (`BRAND_NAME`, `BRAND_TAGLINE`, `BRAND_LOGO`), see [Branding](deployment.md#branding)
 - 🚪 Waiting room: guests ask to join and the host lets them in or turns them away (from a pop-up or the People panel)
 - 🎙️ Webinar mode (optional, per meeting): people who join watch, chat and raise their hand as view-only attendees while hosts and invited speakers are on stage; hosts bring attendees on stage or move them back to the audience, see [Webinar mode](host-controls.md#webinar-mode)
 - 🛡️ Moderation: the host can have people join muted or with their camera off, and let only hosts share their screen, chat, send private messages, draw on shared screens or draw on the whiteboard

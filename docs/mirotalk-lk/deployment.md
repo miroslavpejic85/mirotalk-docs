@@ -101,6 +101,28 @@ STATS_ID=<website id from Umami>
 
 The script is added to every page and its origin is allowed in the Content-Security-Policy (`script-src` and `connect-src`). Query strings and hashes are excluded (`data-exclude-search`, `data-exclude-hash`), so room names are never sent to the analytics server.
 
+## Branding
+
+A self-hosted instance can carry your own name, tagline and logo instead of MiroTalk LK's, set in `.env` with no changes to the source:
+
+```bash
+BRAND_NAME=Acme Meet
+BRAND_TAGLINE=Video meetings for the Acme team
+BRAND_LOGO=/brand/logo.svg
+```
+
+- `BRAND_NAME` replaces the name in the lobby, the browser tab (`<room> · Acme Meet` in a meeting), the offline page, the [installable app](features.md#installable-app-pwa) and the header and footer of the optional [home page](configuration.md#home-page) (whose tab reads `Acme Meet - <tagline>`). It's also the default `OG_SITE_NAME` and `OG_TITLE` of the [link previews](#link-previews).
+- `BRAND_TAGLINE` replaces the lobby's tagline in every language. Set it empty (`BRAND_TAGLINE=`) to leave the tagline out; leave it unset to keep the translated one.
+- `BRAND_LOGO` is the logo in the lobby and on the home page, the favicon and the installed app's icon. It's a path on this server (the Content-Security-Policy only allows the app's own images): an SVG, or a square PNG of at least 512×512. With Docker, put it in a `brand` folder next to `docker-compose.yml` and uncomment its volume, which mounts it at `/app/public/brand`:
+
+```yaml
+volumes:
+    - ./recordings:/app/recordings
+    - ./brand:/app/public/brand:ro
+```
+
+Each setting can be used alone; without any, nothing changes. Only what names the site changes: the home page's texts about the software it runs on (self-hosting, FAQ) and the footer's copyright, license and source link stay.
+
 ## Link previews
 
 Shared meeting links show a preview card (title, description and image) in chat apps and social networks, from Open Graph and Twitter Card tags added to the page. They are on by default with the MiroTalk LK texts and [`public/images/og-image.jpg`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/public/images/og-image.jpg). To rebrand a self-hosted instance:
@@ -119,7 +141,7 @@ OG_TWITTER_SITE=@acme
 
 Crawlers need absolute URLs: without `OG_URL` they're built from the address the page was requested on (set `TRUST_PROXY=true` behind a reverse proxy so it's `https://`). The preview always points to the home page, so room names in shared links are never included. Use an image of about 1200×630 (or 2:1). Set `OG_ENABLED=false` to leave the tags out.
 
-The name and icon of the [installable app](features.md#installable-app-pwa) come from [`public/manifest.webmanifest`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/public/manifest.webmanifest) and the PNG icons in [`public/images/brand`](https://github.com/miroslavpejic85/mirotalk-lk/tree/main/public/images/brand) (192×192 and 512×512, a 512×512 _maskable_ one with the logo inside the centre 80%, and a 180×180 `apple-touch-icon.png` for iOS). To rebrand them, mount your own files over those (and change `apple-mobile-web-app-title` in `public/index.html`).
+The name and icon of the [installable app](features.md#installable-app-pwa) follow `BRAND_NAME` and `BRAND_LOGO` (see [Branding](#branding)). By default they come from [`public/manifest.webmanifest`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/public/manifest.webmanifest) and the PNG icons in [`public/images/brand`](https://github.com/miroslavpejic85/mirotalk-lk/tree/main/public/images/brand) (192×192 and 512×512, a 512×512 _maskable_ one with the logo inside the centre 80%, and a 180×180 `apple-touch-icon.png` for iOS); for sized and maskable icons of your own, mount your files over those instead.
 
 ## Embedding in other apps
 

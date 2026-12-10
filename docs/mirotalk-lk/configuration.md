@@ -155,13 +155,21 @@ All settings are environment variables, read from `.env` in the project root. [`
 | `STATS_ENABLED`          | `false` | Add a web analytics script ([Umami](https://umami.is) or compatible), see [Analytics](deployment.md#analytics) |
 | `STATS_SRC` / `STATS_ID` | –       | Tracker script URL and website ID (`data-website-id`)                                                          |
 
+## Branding
+
+| Variable        | Default            | Description                                                                                                                                  |
+| --------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BRAND_NAME`    | MiroTalk LK        | Your app's name in the lobby, the home page, the browser tab, the offline page and the installed app, see [Branding](deployment.md#branding) |
+| `BRAND_TAGLINE` | translated tagline | The lobby's tagline, in every language; set it empty to leave it out                                                                         |
+| `BRAND_LOGO`    | MiroTalk LK logo   | Path on this server of your logo (SVG, or a square PNG of at least 512×512): lobby and home page logo, favicon and app icon                  |
+
 ## Link previews
 
 | Variable                                       | Default                | Description                                                                                         |
 | ---------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------- |
 | `OG_ENABLED`                                   | `true`                 | Add link preview tags (Open Graph / Twitter Card), see [Link previews](deployment.md#link-previews) |
 | `OG_URL`                                       | request address        | Public URL of the app, used for absolute preview URLs                                               |
-| `OG_SITE_NAME` / `OG_TITLE` / `OG_DESCRIPTION` | MiroTalk LK texts      | Site name, title and description shown in link previews                                             |
+| `OG_SITE_NAME` / `OG_TITLE` / `OG_DESCRIPTION` | MiroTalk LK texts      | Site name, title and description shown in link previews (name and title default to `BRAND_NAME`)    |
 | `OG_IMAGE` / `OG_IMAGE_ALT`                    | `/images/og-image.jpg` | Preview image (path on this server or http(s) URL) and its alt text                                 |
 | `OG_TWITTER_SITE`                              | –                      | X (Twitter) `@handle` of the site (`twitter:site`)                                                  |
 
