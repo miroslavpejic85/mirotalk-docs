@@ -9,7 +9,10 @@ from pathlib import Path
 
 SITE_DIR = Path("site")
 SITE_URL = "https://docs.mirotalk.com/"
-EXEMPT_PAGES = {Path("license/licensing-options/index.html")}
+EXEMPT_PAGES = {
+    Path("license/licensing-options/index.html"),
+    Path("mirotalk-lk/faq/index.html"),
+}
 LANDING_PAGE_META = {
     "og:title",
     "og:description",
@@ -148,7 +151,7 @@ def main() -> int:
 
     print(
         f"Metadata valid for {checked} generated pages; "
-        f"{len(EXEMPT_PAGES)} legacy redirect is exempt."
+        f"{len(EXEMPT_PAGES)} legacy redirects are exempt."
     )
     return 0
 

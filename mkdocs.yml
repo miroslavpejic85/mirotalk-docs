@@ -21,15 +21,7 @@ nav:
     - Explore the suite: about/index.md
     - Products:
       - MiroTalk SFU: mirotalk-sfu/index.md
-      - MiroTalk LK:
-        - Overview: mirotalk-lk/index.md
-        - Features: mirotalk-lk/features.md
-        - Host controls & room access: mirotalk-lk/host-controls.md
-        - Recording: mirotalk-lk/recording.md
-        - Live streaming: mirotalk-lk/streaming.md
-        - Live captions: mirotalk-lk/captions.md
-        - FAQ: mirotalk-lk/faq.md
-        - Roadmap: https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/roadmap.md
+      - MiroTalk LK: mirotalk-lk/index.md
       - MiroTalk P2P: mirotalk-p2p/index.md
       - MiroTalk C2C: mirotalk-c2c/index.md
       - MiroTalk RND: mirotalk-rnd/index.md
@@ -74,6 +66,7 @@ nav:
     - P2P localization: mirotalk-p2p/i18n.md
     - CME localization: mirotalk-cme/I18n.md
     - LK architecture and development: https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/development.md
+    - LK roadmap: https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/roadmap.md
   - Self-host MiroTalk:
     - Self-hosting overview: self-host/index.md
     - Choose an architecture: webrtc/architectures.md
@@ -103,12 +96,17 @@ nav:
     - Security and operations:
       - SFU host protection: mirotalk-sfu/host-protection.md
       - P2P host protection: mirotalk-p2p/host-protection.md
+      - LK host controls & room access: mirotalk-lk/host-controls.md
       - SFU SIP phone (experimental): mirotalk-sfu/sip.md
       - Update SFU: mirotalk-sfu/updates.md
       - Update P2P: mirotalk-p2p/updates.md
       - Scale SFU: mirotalk-sfu/scalability.md
       - SFU on Kubernetes (k3s): mirotalk-sfu/kubernetes.md
       - Scale LK: mirotalk-lk/scaling.md
+      - LK features: mirotalk-lk/features.md
+      - LK recording: mirotalk-lk/recording.md
+      - LK live streaming: mirotalk-lk/streaming.md
+      - LK live captions: mirotalk-lk/captions.md
       - SFU call quality with RTCStats: mirotalk-sfu/rtcstats.md
       - Stream with RTMP: mirotalk-sfu/rtmp.md
       - SFU WHIP ingest: mirotalk-sfu/whip.md
@@ -239,8 +237,8 @@ theme:
 
 # Custom styles
 extra_css:
-  - stylesheets/extra.css?v=1.6.13
-  - stylesheets/editorial.css?v=1.6.13
+  - stylesheets/extra.css?v=1.6.14
+  - stylesheets/editorial.css?v=1.6.14
 extra_javascript:
   - javascripts/accessibility.js
   - javascripts/analytics-events.js
@@ -248,7 +246,7 @@ extra_javascript:
 
 # Social / preview card metadata
 extra:
-  docs_version: v1.6.13
+  docs_version: v1.6.14
   links:
     cloud: https://cloud.mirotalk.com
     discord: &discord_url https://discord.gg/rgGYfeYW3N

@@ -200,7 +200,19 @@ Need more than a quick answer? These guides cover the details.
 
     Choose **LK** if you already run (or prefer) LiveKit, want to use LiveKit Cloud, or want a focused meeting app with host controls, a waiting room, webinar mode, recording, and captions. Choose **SFU** for the widest feature set in a single self-contained app.
 
-    See the [MiroTalk LK docs](../mirotalk-lk/index.md), the [LK FAQ](../mirotalk-lk/faq.md), and the [LK product page](../sites/lk.html).
+    See the [MiroTalk LK docs](../mirotalk-lk/index.md) and the [LK product page](../sites/lk.html).
+
+??? question "Do MiroTalk LK participants need to install anything or create an account?"
+
+    No. Everyone joins from the browser with the invite link (`/?room=my-room`). The app can optionally be [installed as a PWA](../mirotalk-lk/features.md#installable-app-pwa) for its own window and icon. Only hosts may need to sign in, and only if [host sign-in](../mirotalk-lk/host-controls.md#host-sign-in-optional) is turned on.
+
+??? question "Which browsers does MiroTalk LK support?"
+
+    Current versions of Chrome, Edge, Firefox, and Safari, on desktop and mobile. A few extras depend on the browser: [picture-in-picture](../mirotalk-lk/features.md#picture-in-picture) needs Document Picture-in-Picture (not in Firefox or Safari), and [in-browser recording](../mirotalk-lk/recording.md#in-the-hosts-browser) produces WebM in Chrome, Edge, and Firefox and MP4 in Safari.
+
+??? question "How many people can join a MiroTalk LK meeting?"
+
+    Up to 100 by default (`room.max_participants` in [`livekit.yaml`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/livekit.yaml)), view-only [webinar](../mirotalk-lk/host-controls.md#webinar-mode) attendees included. In practice the limit is your server's CPU and bandwidth. For bigger meetings, use webinar mode so only the people on stage send video, or see [LK scaling](../mirotalk-lk/scaling.md).
 
 ??? question "Can MiroTalk BRO handle large-scale broadcasts?"
 
@@ -290,6 +302,16 @@ Need more than a quick answer? These guides cover the details.
     | CME     | 8000 |
     | WEB     | 9000 |
 
+    **MiroTalk LK** on a server needs Ubuntu 22.04 or 24.04 with at least 2 vCPUs, 2 GB RAM, and 20 GB disk, plus two DNS records: one for the app (`https://meet.example.com`) and one for LiveKit signalling (`wss://livekit.example.com`, set in `LIVEKIT_URL`). The [install script](../mirotalk-lk/self-hosting.md#automated-setup) sets up Docker, Nginx, and Let's Encrypt for you. See [LK requirements and ports](../mirotalk-lk/self-hosting.md#requirements).
+
+??? question "Can MiroTalk LK use LiveKit Cloud instead of my own LiveKit server?"
+
+    Yes. Skip the LiveKit container and set `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` from your [LiveKit Cloud](https://cloud.livekit.io) project. See [Try MiroTalk LK locally](../mirotalk-lk/self-hosting.md#try-it-locally).
+
+??? question "Can I run MiroTalk LK without Docker?"
+
+    The app itself runs on Node.js 22.18 or later (`npm install && npm start`), but it needs a LiveKit server (your own or LiveKit Cloud). Docker Compose is the supported way to run the app, LiveKit, Redis, and the optional services together. See [Development](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/development.md).
+
 ??? question "How do I deploy MiroTalk with Docker Compose?"
 
     Each MiroTalk product provides a `docker-compose.yml` template. For SFU, note that `network_mode: 'host'` is required for optimal WebRTC performance. Pull the pre-built images from Docker Hub, configure your `.env` file, and run:
@@ -330,7 +352,7 @@ Need more than a quick answer? These guides cover the details.
 
     For production deployments, a **TURN server** is recommended to ensure connectivity for all users. See the [STUN & TURN](../coturn/stun-turn.md) guide for more details.
 
-    **MiroTalk LK** does not need coturn: LiveKit falls back to TCP and has a built-in TURN server, including TURN over TLS on port `443` for networks that only allow HTTPS. See [LK restrictive networks](../mirotalk-lk/deployment.md#restrictive-networks-turntls-optional).
+    **MiroTalk LK** does not need coturn: LiveKit falls back to TCP and has a built-in TURN server, including TURN over TLS on port `443` for networks that only allow HTTPS. In the lobby, **Test your connection** shows whether media goes over UDP, TCP, or a TURN relay. See [LK restrictive networks](../mirotalk-lk/deployment.md#restrictive-networks-turntls-optional).
 
 ??? question "How do I set up a TURN server with coturn?"
 
@@ -434,7 +456,7 @@ Need more than a quick answer? These guides cover the details.
 
     See each product's [integration](../mirotalk-sfu/integration.md) page for details.
 
-    **MiroTalk LK** only allows embedding from origins you list in `EMBED_ALLOWED_ORIGINS` (for example `https://app.example.com`). Then embed `https://meet.example.com/?room=my-room` with the same `allow` attributes. See [LK embedding in other apps](../mirotalk-lk/integration.md).
+    **MiroTalk LK** only allows embedding from origins you list in `EMBED_ALLOWED_ORIGINS` (for example `https://app.example.com`). Then embed `https://meet.example.com/?room=my-room` with the same `allow` attributes. See [LK embedding in other apps](../mirotalk-lk/integration.md). For a "Need help?" button that starts a call with your team, add the [LK support widget](../mirotalk-lk/integration.md#support-widget).
 
 ---
 
@@ -457,7 +479,7 @@ Need more than a quick answer? These guides cover the details.
 
     Yes, in **MiroTalk LK**:
 
-    - **Recording:** the host or a co-host records **on the server** (LiveKit Egress, `RECORDING_ENABLED=true`) or **in their browser** (no setup). Files are saved to `./recordings` or to S3-compatible storage. See [LK recording](../mirotalk-lk/recording.md).
+    - **Recording:** the host or a co-host records **on the server** (LiveKit Egress, `RECORDING_ENABLED=true`) or **in their browser** (no setup). Server recordings and uploaded in-browser recordings are saved to `./recordings` (`/root/mirotalk-lk/recordings` with the install script) or to S3-compatible storage when `S3_BUCKET` is set. In-browser recordings kept _On this device_ are downloaded by the host and never uploaded. See [LK recording](../mirotalk-lk/recording.md).
     - **Live captions:** speech-to-text with self-hosted **Whisper**, **OpenAI**, or **Deepgram**, turned on by the host during the meeting. See [LK live captions](../mirotalk-lk/captions.md).
 
     Recording on the server, live streaming, and captions are unavailable when a meeting uses end-to-end encryption.
@@ -634,6 +656,14 @@ Need more than a quick answer? These guides cover the details.
     See the join room guides for [SFU](../mirotalk-sfu/join-room.md) for details.
 
     In **MiroTalk LK**, the host sets a password in the lobby (under **Security options**) when starting the meeting, or with **Room access** during it. The host can also turn on a **waiting room**. See [LK host & room passwords](../mirotalk-lk/host-controls.md#host-room-passwords).
+
+??? question "Who is the host in a MiroTalk LK meeting?"
+
+    The first person to join an empty room. The host can make others co-host or hand the host role over. On a public server, turn on [host sign-in](../mirotalk-lk/host-controls.md#host-sign-in-optional) (`HOST_USERS` and/or single sign-on) so only your hosts can start meetings. See [LK host controls & room access](../mirotalk-lk/host-controls.md).
+
+??? question "Can I schedule a MiroTalk LK meeting in advance?"
+
+    Yes. _Schedule for later_ in the lobby creates the link, a calendar invitation (`.ics`, Google Calendar, or Outlook), and a QR code without joining. Rooms aren't reserved: whoever joins first becomes the host, unless host sign-in is on.
 
 ??? question "Can I set a session duration limit for rooms?"
 
@@ -874,6 +904,22 @@ Need more than a quick answer? These guides cover the details.
 
     See the [Coturn Security Configuration Guide](https://www.enablesecurity.com/blog/coturn-security-configuration-guide/) for in-depth recommendations.
 
+??? question "How do I keep uninvited people out of a MiroTalk LK meeting?"
+
+    Use [host sign-in](../mirotalk-lk/host-controls.md#host-sign-in-optional) so only your hosts can start meetings, then a [room password](../mirotalk-lk/host-controls.md#host-room-passwords) and/or the [waiting room](../mirotalk-lk/host-controls.md#waiting-room) for each meeting. Removed participants can rejoin an unlocked room, so lock it or use the waiting room to keep them out.
+
+??? question "Are MiroTalk LK meetings end-to-end encrypted?"
+
+    They can be. Media is always encrypted in transit (WebRTC with DTLS-SRTP, signalling over `wss://`) and, by default, decrypted by your LiveKit server, as with most meeting apps. Turn on **End-to-end encryption** in the lobby when starting a meeting and everyone's browser encrypts the audio, video, chat, files, and whiteboard with a key that is only in the invite link (`#key=...`), which never reaches the server. Recording on the server, live streaming, and captions are then unavailable. See [LK end-to-end encryption](../mirotalk-lk/host-controls.md#end-to-end-encryption-optional).
+
+??? question "What does the MiroTalk LK server store?"
+
+    Very little. Chat, files, the whiteboard, and captions go between the participants' browsers over LiveKit and are gone when the meeting ends. Private notes and uploaded background images stay in your browser. The server keeps only what you turn on: recordings, plus the host accounts and settings in `.env`.
+
+??? question "Does MiroTalk LK send any data outside my server?"
+
+    Only if you set it up: a cloud speech-to-text provider for captions, S3 storage, live streams, webhooks, Sentry-compatible error tracking, or analytics. Clients load the background and noise suppression models from `https://cdn.longpipe.dev` when those effects are turned on (see [LK virtual backgrounds & noise suppression](../mirotalk-lk/features.md#virtual-backgrounds-noise-suppression)).
+
 ---
 
 ## Troubleshooting
@@ -899,7 +945,19 @@ Need more than a quick answer? These guides cover the details.
 
     See the [SFU self-hosting](../mirotalk-sfu/self-hosting.md#using-docker) guide for full Docker examples.
 
-    In **MiroTalk LK** the cause is the same: set `LIVEKIT_NODE_IP` to the server's **public** IPv4 and open `7881/tcp` and `7882/udp` in both the host and cloud provider firewalls. See the [LK troubleshooting](../mirotalk-lk/faq.md#troubleshooting) answers.
+    In **MiroTalk LK** the cause is the same: set `LIVEKIT_NODE_IP` to the server's **public** IPv4 and open `7881/tcp` and `7882/udp` in both the host and cloud provider firewalls. See [LK troubleshooting](../mirotalk-lk/self-hosting.md#troubleshooting).
+
+??? question "MiroTalk LK shows Could not connect or is stuck on joining. What should I check?"
+
+    Check that `https://<LiveKit domain>` answers `OK`, that `LIVEKIT_URL` is `wss://<LiveKit domain>`, and that the reverse proxy passes WebSocket `Upgrade` / `Connection` headers for it. See [LK troubleshooting](../mirotalk-lk/self-hosting.md#troubleshooting).
+
+??? question "Live captions in MiroTalk LK don't appear or lag behind. What can I do?"
+
+    Self-hosted Whisper needs CPU. On a slow machine, use a smaller model (`STT_MODEL=Systran/faster-whisper-base` or `-tiny`) and/or `WHISPER_INTERIM_S=0`, or switch to a cloud provider (`STT_PROVIDER=openai` or `deepgram`). See [LK live captions](../mirotalk-lk/captions.md).
+
+??? question "Where are the MiroTalk LK logs?"
+
+    Run `docker compose logs -f app livekit` in the project folder. `GET /healthz` checks the app and `GET /readyz` checks the app and LiveKit (see [LK monitoring](../mirotalk-lk/deployment.md#monitoring)).
 
 ??? question "Why do I see a Connection lost message during a meeting, and will it reconnect?"
 
@@ -954,6 +1012,8 @@ Need more than a quick answer? These guides cover the details.
     **Scripts:** Use the provided update scripts (e.g., `sfu-update.sh`, `lk-update.sh`, `p2p-update.sh`).
 
     **MiroTalk ADMIN:** Use the centralized dashboard to update all instances at once.
+
+    **MiroTalk LK:** run [`lk-update.sh`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/scripts/lk-update.sh) as root (see [LK update and uninstall](../mirotalk-lk/self-hosting.md#update-and-uninstall)). It pulls the latest code, lists new settings from `.env.example`, rebuilds and restarts the containers, and waits until the app is healthy. Your `.env`, `docker-compose.override.yml`, recordings, and `COMPOSE_PROFILES` are kept.
 
     Updating restarts the server, so participants in active meetings are briefly disconnected and then reconnect automatically. Update outside meeting hours when possible.
 

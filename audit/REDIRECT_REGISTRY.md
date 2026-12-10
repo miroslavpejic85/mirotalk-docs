@@ -5,6 +5,7 @@ Every changed public URL must be recorded here before implementation. Redirects 
 | Old URL | New URL | Status | Implementation | Removal date | Verification |
 | --- | --- | --- | --- | --- | --- |
 | `/license/licensing-options/` | `/license/` | Ready for production Nginx install | Exact-match `301` rules in `deploy/nginx/redirects.conf`; client-side HTML fallback retained until live verification | Not scheduled | Nginx 1.18 syntax and local responses verified for both slash forms and query preservation; live endpoint remains `200` until the include is installed and Nginx is reloaded |
+| `/mirotalk-lk/faq/` | `/faq/` | Ready for production Nginx install | Exact-match `301` rules in `deploy/nginx/redirects.conf`; client-side HTML fallback in `docs/mirotalk-lk/faq/index.html` until live verification | Not scheduled | Build and local redirect verification required |
 | `/sites/admin.html` | `/sites/admin/` | Ready for production Nginx install | Scoped regex `301` rule in `deploy/nginx/redirects.conf` | Not scheduled | Build and local redirect verification required |
 | `/sites/bro.html` | `/sites/bro/` | Ready for production Nginx install | Scoped regex `301` rule in `deploy/nginx/redirects.conf` | Not scheduled | Build and local redirect verification required |
 | `/sites/c2c.html` | `/sites/c2c/` | Ready for production Nginx install | Scoped regex `301` rule in `deploy/nginx/redirects.conf` | Not scheduled | Build and local redirect verification required |

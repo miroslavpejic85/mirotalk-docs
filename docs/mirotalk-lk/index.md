@@ -47,39 +47,6 @@ A small Node.js server issues LiveKit access tokens and runs host actions. Audio
 
 [See all features](features.md){ .md-button }
 
-## Quick start
-
-Requirements: Node.js 22.18 or later and Docker (for a local LiveKit server).
-
-```bash
-git clone https://github.com/miroslavpejic85/mirotalk-lk.git
-cd mirotalk-lk
-npm install
-cp .env.example .env
-
-# terminal 1 – LiveKit dev server (devkey / secret)
-npm run livekit:dev
-
-# terminal 2 – app
-npm run dev
-```
-
-Open `http://localhost:3030`, then open the invite link in another tab or browser.
-
-!!! tip "Using LiveKit Cloud?"
-
-    Skip the LiveKit server and set `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` from your [LiveKit Cloud](https://cloud.livekit.io) project settings.
-
-## Use and manage meetings
-
-| Goal | Documentation |
-| --- | --- |
-| Explore everything participants can do | [Features](features.md) |
-| Configure hosts, moderation, passwords, waiting room, webinars, and sign-in | [Host controls & room access](host-controls.md) |
-| Record meetings | [Recording](recording.md) |
-| Stream meetings over RTMP | [Live streaming](streaming.md) |
-| Show live captions | [Live captions](captions.md) |
-
 ## Build with LK
 
 | Goal | Documentation |
@@ -89,26 +56,27 @@ Open `http://localhost:3030`, then open the invite link in another tab or browse
 | Embed meetings in another application | [Integration](integration.md) |
 | Add a support widget that starts a call with your team | [Support widget](integration.md#support-widget) |
 | Understand the code and customize it | [Development](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/development.md) |
+| Follow what is planned next | [Roadmap](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/roadmap.md) |
 
 ## Self-host and operate
 
 | Stage | Documentation |
 | --- | --- |
+| Try it locally, or with LiveKit Cloud | [Try it locally](self-hosting.md#try-it-locally) |
 | Install on Ubuntu with one script, or manually | [Self-hosting guide](self-hosting.md) |
 | Run in production with Docker Compose, HTTPS, and TURN/TLS | [Production deployment](deployment.md) |
 | Configure every environment variable | [Configuration reference](configuration.md) |
+| Configure hosts, moderation, passwords, waiting room, webinars, and sign-in | [Host controls & room access](host-controls.md) |
+| Record meetings | [Recording](recording.md) |
+| Stream meetings over RTMP | [Live streaming](streaming.md) |
+| Show live captions | [Live captions](captions.md) |
 | Grow beyond one server | [Horizontal scaling](scaling.md) |
 | Install, update, or uninstall from docs.mirotalk.com | [Automated installation scripts](../scripts/about.md) |
+| Fix common problems | [Troubleshooting](self-hosting.md#troubleshooting) and the [FAQ](../faq/index.md) |
 
 !!! note "Open the media ports"
 
     Media does not pass through the reverse proxy: browsers connect to the server's public IP on `7881/tcp` and `7882/udp`. Open those ports in the server firewall and in your cloud provider's security group.
-
-## Help and roadmap
-
-- [FAQ and troubleshooting](faq.md)
-- [Roadmap](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/roadmap.md)
-- [Source code on GitHub](https://github.com/miroslavpejic85/mirotalk-lk)
 
 ## Licensing and support
 

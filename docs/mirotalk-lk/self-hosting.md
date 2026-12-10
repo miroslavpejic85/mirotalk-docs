@@ -5,11 +5,34 @@ description: Install MiroTalk LK on Ubuntu with one script or manually, with Liv
 
 # Self-host MiroTalk LK
 
-![Self-host MiroTalk LK with one script: the install script running in a terminal](../images/mirotalk-lk/feature-self-hosting.webp)
+![MiroTalk LK video meeting](../images/mirotalk/lk.png)
 
 Run MiroTalk LK on your own Ubuntu server: the app, LiveKit and Redis in Docker Compose, with Nginx and a free Let's Encrypt certificate in front. The [automated setup](#automated-setup) does all of it with one script; the [manual setup](#manual-setup-nginx) shows every step.
 
 > Prefer Caddy, or need TURN over TLS on port 443 for strict corporate networks? See [Production deployment](deployment.md).
+
+## Try it locally
+
+Requirements: Node.js 22.18 or later and Docker (for a local LiveKit server).
+
+```bash
+git clone https://github.com/miroslavpejic85/mirotalk-lk.git
+cd mirotalk-lk
+npm install
+cp .env.example .env
+
+# terminal 1 – LiveKit dev server (devkey / secret)
+npm run livekit:dev
+
+# terminal 2 – app
+npm run dev
+```
+
+Open `http://localhost:3030`, then open the invite link in another tab or browser.
+
+!!! tip "Using LiveKit Cloud?"
+
+    Skip the LiveKit server and set `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` from your [LiveKit Cloud](https://cloud.livekit.io) project settings.
 
 ## Requirements
 
