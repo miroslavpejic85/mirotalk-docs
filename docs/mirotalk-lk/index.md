@@ -11,7 +11,7 @@ Simple, production-ready WebRTC video meetings powered by [LiveKit](https://live
 [Self-host MiroTalk LK](self-hosting.md){ .md-button }
 [View product page](../sites/lk.html){ .md-button }
 
-![MiroTalk LK video meeting in grid view](../images/mirotalk-lk/meeting-grid.webp){ .product-shot }
+![MiroTalk LK video meeting interface](../images/mirotalk/lk.png){ .product-shot }
 
 ## How LK works
 
