@@ -13,10 +13,19 @@ When `SAAS=true`, **demo and admin accounts are always exempt** from payment che
 
 ## 🧩 How it works
 
-1. A logged-in user without an active subscription is redirected to **`/pricing`**.
+1. A logged-in user without an active subscription is redirected to **`/pricing`**, which shows their account status and
+   the remaining steps. A visitor who picks a plan before having an account keeps that plan through sign-up, email
+   confirmation (which signs them in, even on another device) and sign-in, and lands on `/pricing?plan=...` with it
+   preselected.
 2. They choose a plan and are sent to **Stripe Checkout**.
-3. After payment they return to the app, the subscription is activated, and they land directly in the dashboard (`/client`).
+3. After payment they return to the app, the subscription is activated, and they land directly in the dashboard (`/client`),
+   where a one-time welcome confirms the active plan and offers to create their first room.
 4. Renewals and cancellations are kept in sync through **Stripe webhooks**.
+
+Signed-in users who open the home page (`/`) are sent straight to `/client` (and from there to `/pricing` if they have no
+active plan); `/?signup=1` still shows the sign-up form so a demo visitor can create their own account.
+
+With `SAAS=true`, the home page signup buttons read **Get started** instead of **Start free**, because there is no free tier.
 
 The pricing page reads the amount and currency from the configured Stripe Price objects. Active customers see their
 current plan instead of another purchase prompt, and duplicate subscriptions are rejected server-side.
@@ -39,6 +48,21 @@ billing portal remains limited to payment methods, invoices, and cancellation; p
 - The dashboard page `GET /client` → redirects to `/pricing` if no active subscription.
 - Protected APIs return **HTTP 403**: room create/update/delete, room invitations, recurring invitations, SFU token generation, and SMS.
 - Login, account, billing, and the pricing/checkout flow remain accessible.
+
+### Conversion funnel (Umami events)
+
+When Umami analytics is enabled (`UMAMI_ENABLED`), the sign-up and purchase steps are tracked as custom events, so you can
+see where visitors drop off. Events carry only the plan name and simple flags, never personal data.
+
+| Step                   | Event                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| Pricing page opened    | `pricing-viewed` (`visitor`, `plan`, `hasActivePlan`)                                     |
+| Plan picked signed out | `checkout-account-required` (`plan`, `demo`)                                              |
+| Sign-up                | `signup-submitted`, `signup-confirmation-sent`, `signup-completed`, `signup-email-exists` |
+| Confirmation email     | `signup-confirmation-resent`, `email-confirmation` (`status`, `plan`)                     |
+| Sign-in                | `signin-completed`, `signin-failed`, `demo-started`                                       |
+| Checkout               | `checkout-started` (`plan`), `checkout-canceled` (`plan`), `checkout-activation-delayed`  |
+| Paid                   | `plan-activated` (`plan`)                                                                 |
 
 ### Activation is webhook-independent
 
@@ -63,7 +87,6 @@ Set `SAAS_ADMIN_EMAIL_NOTIFICATIONS=true`, `ADMIN_EMAIL`, and SMTP settings (`EM
   changing to the configured Annual price. Routine renewals, status changes, and scheduled cancellations do not
   send upgrade emails. The app and webhook share a notification key, so they do not send duplicate upgrade emails.
 
-
 Emails include customer, plan, dates, and a Stripe link; test-mode messages are labeled. Lifetime purchases and
 customer cancellation emails aren't included; the existing activation email is unchanged. Duplicate webhook events
 are suppressed, and SMTP failures can be retried by Stripe. Delivery isn't exactly-once if the app crashes while
@@ -85,10 +108,18 @@ STRIPE_YEARLY_PRICE_ID=price_...   # Price ID of the $79/year recurring price
 STRIPE_LIFETIME_PRICE_ID=price_... # Price ID of the $199 one-time price
 STRIPE_PROMO_ACTIVE=false          # Show a promotion badge on the pricing page
 STRIPE_PROMO_TEXT=Save 20%         # Text displayed inside the promotion badge
+STRIPE_ALLOW_PROMOTION_CODES=true  # Show the "Add promotion code" field in Stripe Checkout (default: true)
+STRIPE_TAX_ID_COLLECTION=false     # Collect billing address + business tax ID (VAT) in Checkout (default: false)
 ```
 
+Promotion codes are created in Stripe Dashboard → Product catalog → Coupons; Checkout validates them, and the app needs no
+extra setup. With `STRIPE_TAX_ID_COLLECTION=true`, Checkout requires a billing address and lets business customers add a
+tax ID; Stripe then updates the customer's name and address from the Checkout details.
+
 The regular comparison prices are configured in `SAAS.promo.regularPrices` in `backend/config.js`. They are display
-only; the active Stripe Price IDs remain the source of truth for the promotional amounts charged at checkout.
+only; the active Stripe Price IDs remain the source of truth for the promotional amounts charged at checkout. A regular
+price is shown (struck through) only when it is higher than the live Stripe price, and the promotion badge is hidden when
+regular prices are configured but none of them is higher, so the page never advertises a saving that does not exist.
 
 > ⚠️ Only `STRIPE_PUBLISHABLE_KEY`, the price IDs, and promotion settings are exposed to the frontend. The **secret key** and **webhook secret** are read server-side only and are never sent to the browser.
 
