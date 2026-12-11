@@ -40,6 +40,7 @@ description: Explore MiroTalk LK features: HD video, screen sharing, whiteboard,
 - 🛟 Support widget for your website (`/widget.js`): a "Need help?" card whose Audio call, Video call and Join buttons start a call with your team, inside the widget or in a new tab, and can show whether someone is online, see [Support widget](integration.md#support-widget)
 - 🔔 Webhooks (optional): signed `room.started`, `room.ended`, `recording.finished` and `stream.finished` events to integrate with other systems
 - 🟢 Active speaker highlight, mute indicators, connection quality, reconnect status
+- **More → Stats** shows what your browser sends from your microphone and camera and receives from each participant. Use it during a call to check bitrate, codec, packet loss and video frame dimensions. Values refresh every two seconds while the panel is open. An unavailable value means the browser has no measurement yet. Press **Esc** to close the panel and stop sampling.
 - 🤫 "You're muted" reminder when you talk with your microphone muted
 - 🌍 19 languages (English, Spanish, Brazilian Portuguese, French, German, Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Arabic with a right-to-left layout, Hindi, Bengali, Indonesian, Vietnamese, Simplified Chinese, Japanese, Korean), picked from the browser or chosen in the lobby / Settings
 - 🔄 Switch camera on phones and tablets: one button (in the lobby and during the meeting) flips between the front and back camera
