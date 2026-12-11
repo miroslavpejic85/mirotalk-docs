@@ -10,9 +10,10 @@ Live captions are optional and use a [LiveKit Agents](https://docs.livekit.io/ag
 - The host or a co-host turns captions on with the **Captions** (CC) button. The app dispatches the agent to that meeting only, so nothing is transcribed until someone asks for it. Everyone is told that captions are on (also people who join later), and the button appears for them too.
 - Anyone can **hide or show** captions for themselves with the button (remembered in the browser). The host's button also offers **Turn off for everyone**, which removes the agent. The agent also leaves once everyone else has left.
 - Finished lines are also read out by screen readers (a polite live region), without the partial text.
+- During the meeting, choose **More → Download transcript** to save a UTF-8 text file with speaker names and finished lines. The action appears after your browser receives its first finished line. Your transcript starts when you join, includes lines received while you hide captions, and stays available if the host turns captions off. Download it before leaving the meeting.
 - The agent isn't a person: it gets no video tile and doesn't appear in the People panel, the participant count or the chat recipients. Captions are only accepted from the agent (participants can't set the attribute that identifies it).
 - Captions aren't offered in an [end-to-end encrypted](host-controls.md#end-to-end-encryption-optional) meeting: the agent couldn't decrypt anyone's microphone.
-- Nothing is stored: captions only exist in the browsers while the meeting runs. Audio goes to the speech-to-text service you choose, so with a cloud provider let participants know where consent is required.
+- MiroTalk keeps the transcript in browser memory and clears it when you leave. Downloaded files remain on the device where they were saved. Audio goes to the speech-to-text service you choose, so with a cloud provider let participants know where consent is required.
 
 **Speech-to-text** – set `STT_PROVIDER`:
 
