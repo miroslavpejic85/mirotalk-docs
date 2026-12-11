@@ -54,6 +54,7 @@ A small Node.js server issues LiveKit access tokens and runs host actions. Audio
 | Request tokens and run host actions programmatically | [HTTP API](api.md) |
 | Receive room, recording, and stream events | [Webhooks](webhooks.md) |
 | Embed meetings in another application | [Integration](integration.md) |
+| Control an embedded meeting from your page (join, leave, mute, events) | [Embed API](integration.md#embed-api) |
 | Add a support widget that starts a call with your team | [Support widget](integration.md#support-widget) |
 | Understand the code and customize it | [Development](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/development.md) |
 | Follow what is planned next | [Roadmap](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/roadmap.md) |

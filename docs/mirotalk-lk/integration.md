@@ -1,11 +1,11 @@
 ---
 title: MiroTalk LK Integration
-description: Embed MiroTalk LK meetings in your website or app with an iframe, prefill the lobby from a link, or add a support widget that starts a call with your team.
+description: Embed MiroTalk LK meetings in your website or app with an iframe, control them with the postMessage Embed API, prefill the lobby from a link, or add a support widget that starts a call with your team.
 ---
 
 # MiroTalk LK integration
 
-Put MiroTalk LK meetings into your own website or web app: in an [iframe](#iframe), from [links that prefill the lobby](#lobby-links), or with a [support widget](#support-widget) that starts a call with your team.
+Put MiroTalk LK meetings into your own website or web app: in an [iframe](#iframe) that your page can control with the [Embed API](#embed-api), from [links that prefill the lobby](#lobby-links), or with a [support widget](#support-widget) that starts a call with your team.
 
 ## Iframe
 
@@ -26,6 +26,53 @@ The origins are added to the Content-Security-Policy's `frame-ancestors`. `X-Fra
 ```
 
 Guests can join as usual. Host sign-in (`HOST_USERS` / OIDC) uses a `SameSite=Lax` cookie, which browsers don't send inside an iframe on another site, and most sign-in providers can't be shown in an iframe. So meetings that need a signed-in host should be started outside the iframe.
+
+## Embed API
+
+A page showing the meeting in an iframe can control it with [`postMessage`](https://developer.mozilla.org/docs/Web/API/Window/postMessage): join, leave, turn the microphone and camera on or off, and hear what happens in the meeting. Only the sites that may show the app in an iframe (`EMBED_ALLOWED_ORIGINS`, or the app's own) can use it.
+
+Commands, posted to the iframe:
+
+| Command                                          | What it does                                                                                    |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `{ type: 'mirotalk:join' }`                      | Joins from the lobby, like its Join button (passwords, the waiting room and host sign-in apply) |
+| `{ type: 'mirotalk:leave' }`                     | Leaves the meeting. Always answered with `mirotalk:left`, also when not in it                   |
+| `{ type: 'mirotalk:set-microphone', on: false }` | Turns your microphone off (`on: true`: on) in the meeting, like its button                      |
+| `{ type: 'mirotalk:set-camera', on: false }`     | Turns your camera off (`on: true`: on) in the meeting, like its button                          |
+
+Events, posted to your page:
+
+| Event                         | Fields                                                          | When                                                   |
+| ----------------------------- | --------------------------------------------------------------- | ------------------------------------------------------ |
+| `mirotalk:ready`              |                                                                 | The app has loaded and takes commands                  |
+| `mirotalk:joined`             | `room`, `identity`, `name`, `participants` (`identity`, `name`) | You joined; `participants` were already in the meeting |
+| `mirotalk:left`               |                                                                 | You left, were removed, or the meeting ended           |
+| `mirotalk:participant-joined` | `identity`, `name`                                              | Someone joined                                         |
+| `mirotalk:participant-left`   | `identity`, `name`                                              | Someone left                                           |
+| `mirotalk:media-changed`      | `microphone`, `camera`, `screen` (`true` or `false`)            | Your microphone, camera or screen share went on or off |
+
+```html
+<iframe
+    id="meeting"
+    src="https://meet.example.com/?room=team-sync&name=Alex"
+    allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-write"
+></iframe>
+<button id="mute">Mute</button>
+<script>
+    const ORIGIN = 'https://meet.example.com';
+    const meeting = document.getElementById('meeting');
+    const send = (command) => meeting.contentWindow.postMessage(command, ORIGIN);
+
+    window.addEventListener('message', (e) => {
+        if (e.source !== meeting.contentWindow || e.origin !== ORIGIN) return;
+        if (e.data.type === 'mirotalk:ready') send({ type: 'mirotalk:join' });
+        if (e.data.type === 'mirotalk:participant-joined') console.log(`${e.data.name} joined`);
+    });
+    document.getElementById('mute').onclick = () => send({ type: 'mirotalk:set-microphone', on: false });
+</script>
+```
+
+Post commands to the meeting's origin, and check `e.source` and `e.origin` on events, so only your iframe is listened to. Joining with a command, like `join=1` in the [link](#lobby-links), waits until the iframe is on screen, so the browser asks for the camera and microphone when people can see why. Screen sharing can't be started by a command: browsers only allow it from a click in the meeting. A ready-to-try page is in the repository: [`examples/embed.html`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/examples/embed.html), with the steps to run it on `localhost` at its top.
 
 ## Lobby links
 
