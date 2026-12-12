@@ -42,7 +42,8 @@ PROJECT_DIR="${PROJECT_DIR:-/root/$PROJECT_NAME}"
 NGINX_SITE="/etc/nginx/sites-available/$PROJECT_NAME"
 NGINX_SITE_ENABLED="/etc/nginx/sites-enabled/$PROJECT_NAME"
 CONTAINERS=(mirotalk-lk mirotalk-lk-livekit mirotalk-lk-redis mirotalk-lk-egress mirotalk-lk-agent mirotalk-lk-whisper mirotalk-lk-whisper-model)
-BUILT_IMAGES=(mirotalk-lk:latest mirotalk-lk-agent:latest)
+# mirotalk-lk:latest and mirotalk-lk-agent:latest are the names used before the images were on Docker Hub.
+BUILT_IMAGES=(mirotalk/lk:latest mirotalk/lk-agent:latest mirotalk-lk:latest mirotalk-lk-agent:latest)
 
 if [[ ${EUID} -ne 0 ]]; then
     error "This script should be run as root."

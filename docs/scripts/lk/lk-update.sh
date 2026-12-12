@@ -58,6 +58,8 @@ info "Rebuilding images..."
 docker compose build --pull
 info "Restarting containers..."
 docker compose up -d --remove-orphans
+# The images' names before they were on Docker Hub (now mirotalk/lk and mirotalk/lk-agent), unused after an update.
+docker rmi mirotalk-lk:latest mirotalk-lk-agent:latest >/dev/null 2>&1 || true
 docker image prune -f
 
 info "Waiting for the app to become healthy..."
