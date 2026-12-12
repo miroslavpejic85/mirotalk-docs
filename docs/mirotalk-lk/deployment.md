@@ -25,6 +25,12 @@ description: Deploy MiroTalk LK to production with Docker Compose, HTTPS, firewa
     ```bash
     docker compose up -d --build
     ```
+    This builds the images from your checkout. To use the prebuilt images from Docker Hub instead ([`mirotalk/lk`](https://hub.docker.com/r/mirotalk/lk) and, for live captions, [`mirotalk/lk-agent`](https://hub.docker.com/r/mirotalk/lk-agent), for `amd64` and `arm64`), pull them and start without `--build`:
+    ```bash
+    docker compose pull
+    docker compose up -d
+    ```
+    `:latest` follows `main`; each release is also tagged with its version (e.g. `mirotalk/lk:1.5.0` or `mirotalk/lk:1.5`). Keep the checkout on the same version as the images, since `docker-compose.yml`, `livekit.yaml` and `.env` come from it.
 5. Put HTTPS in front (required for camera/mic/screen access). See [Caddyfile.example](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/Caddyfile.example) for an automatic-TLS reverse proxy.
 6. Open firewall ports: `80/tcp`, `443/tcp`, `7881/tcp` (ICE/TCP) and `7882/udp` (WebRTC media). Keep `3030`, `6379` and `7880` closed to the internet (Caddy proxies them). `docker-compose.yml` publishes the app on `127.0.0.1` only (`APP_BIND_ADDRESS`), since ports Docker publishes bypass host firewalls such as ufw.
 7. Optional: set `HOST_USERS` and/or single sign-on (`OIDC_*`) so only your hosts can start meetings (see [Host sign-in](host-controls.md#host-sign-in-optional)).
