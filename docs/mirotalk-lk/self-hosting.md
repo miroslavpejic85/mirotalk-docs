@@ -32,7 +32,15 @@ Open `http://localhost:3030`, then open the invite link in another tab or browse
 
 !!! tip "Using LiveKit Cloud?"
 
-    Skip the LiveKit server and set `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` from your [LiveKit Cloud](https://cloud.livekit.io) project settings.
+    Skip the LiveKit server and set `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` from your [LiveKit Cloud](https://cloud.livekit.io) project settings. Or skip the checkout too, and run only the prebuilt app image:
+
+    ```bash
+    docker run -d --name mirotalk-lk -p 3030:3030 \
+        -e LIVEKIT_URL=wss://<your-project>.livekit.cloud \
+        -e LIVEKIT_API_KEY=<your key> \
+        -e LIVEKIT_API_SECRET=<your secret> \
+        mirotalk/lk:latest
+    ```
 
 ## Requirements
 

@@ -7,7 +7,7 @@ description: Add live captions to MiroTalk LK meetings with a LiveKit Agents wor
 
 Live captions are optional and use a [LiveKit Agents](https://docs.livekit.io/agents/) worker ([`agent/`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/agent/main.py), Python). It joins a meeting, transcribes everyone's microphone and sends the text to the browsers, which show it over the video with the speaker's name.
 
-- The host or a co-host turns captions on with the **Captions** (CC) button. The app dispatches the agent to that meeting only, so nothing is transcribed until someone asks for it. Everyone is told that captions are on (also people who join later), and the button appears for them too.
+- The host or a co-host turns captions on with the **Captions** (CC) button. The app dispatches the agent to that meeting only, so nothing is transcribed until someone asks for it. Everyone is told that captions are on and that anyone in the meeting can download a transcript (also people who join later), and the button appears for them too.
 - Anyone can **hide or show** captions for themselves with the button (remembered in the browser). The host's button also offers **Turn off for everyone**, which removes the agent. The agent also leaves once everyone else has left.
 - Finished lines are also read out by screen readers (a polite live region), without the partial text.
 - During the meeting, choose **More → Download transcript** to save a UTF-8 text file with speaker names and finished lines. The action appears after your browser receives its first finished line. Your transcript starts when you join, includes lines received while you hide captions, and stays available if the host turns captions off. Download it before leaving the meeting.
