@@ -182,4 +182,4 @@ How it works: with `TURN_DOMAIN` set, LiveKit gives each participant short-lived
 
 **Networks that only allow HTTPS** need TURN over TLS on port `443`, which Nginx already uses. Run coturn on a server or IP address of its own with `tls-listening-port=443` (see [Install Coturn](../coturn/installation.md)) and set `TURN_TLS_PORT=443`.
 
-To see what a network allows, open the lobby there and click **Test your connection**: it shows whether media goes direct over UDP, over TCP or through the TURN relay and, when nothing else gets through, whether TURN is set up and reachable.
+To see what a network allows, open the lobby there and click **Test your connection**: it shows whether media goes direct over UDP, over TCP or through the TURN relay, and whether the relay is reachable from there: it is tried whenever the server has one, even when it isn't needed, so a broken TURN setup shows up before someone behind a strict firewall needs it.
