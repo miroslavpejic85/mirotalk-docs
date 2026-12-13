@@ -266,7 +266,7 @@
       <p class="lead">Quick answers about MiroTalk products, self-hosting, licensing, and troubleshooting.</p>
       <div class="searchbox">
         <i data-lucide="search"></i>
-        <input class="search" id="search" type="search" placeholder="Search 70 questions..." aria-label="Search questions" autocomplete="off">
+        <input class="search" id="search" type="search" placeholder="Search 76 questions..." aria-label="Search questions" autocomplete="off">
         <button class="clear" id="clear" type="button" aria-label="Clear search"><i data-lucide="x"></i></button>
       </div>
       <p class="kbd-hint">Tip: press <kbd>/</kbd> to jump to search and <kbd>Esc</kbd> to clear it quickly.</p>
@@ -291,7 +291,7 @@
 <button class="topic" type="button" data-section="features" aria-pressed="false"><i data-lucide="sparkles"></i><span class="name">Features</span><span class="num">10</span></button>
 <button class="topic" type="button" data-section="licensing" aria-pressed="false"><i data-lucide="key-round"></i><span class="name">Licensing</span><span class="num">4</span></button>
 <button class="topic" type="button" data-section="room-customization" aria-pressed="false"><i data-lucide="sliders-horizontal"></i><span class="name">Room Customization</span><span class="num">5</span></button>
-<button class="topic" type="button" data-section="scaling-architecture" aria-pressed="false"><i data-lucide="trending-up"></i><span class="name">Scaling &amp; Architecture</span><span class="num">3</span></button>
+<button class="topic" type="button" data-section="scaling-architecture" aria-pressed="false"><i data-lucide="trending-up"></i><span class="name">Scaling &amp; Architecture</span><span class="num">9</span></button>
 <button class="topic" type="button" data-section="updates-maintenance" aria-pressed="false"><i data-lucide="refresh-cw"></i><span class="name">Updates &amp; Maintenance</span><span class="num">2</span></button>
 <button class="topic" type="button" data-section="internationalization" aria-pressed="false"><i data-lucide="languages"></i><span class="name">Internationalization</span><span class="num">1</span></button>
 <button class="topic" type="button" data-section="database-email" aria-pressed="false"><i data-lucide="database"></i><span class="name">Database &amp; Email</span><span class="num">2</span></button>
@@ -307,7 +307,7 @@
 <option value="features" data-name="Features">Features (10)</option>
 <option value="licensing" data-name="Licensing">Licensing (4)</option>
 <option value="room-customization" data-name="Room Customization">Room Customization (5)</option>
-<option value="scaling-architecture" data-name="Scaling &amp; Architecture">Scaling &amp; Architecture (3)</option>
+<option value="scaling-architecture" data-name="Scaling &amp; Architecture">Scaling &amp; Architecture (9)</option>
 <option value="updates-maintenance" data-name="Updates &amp; Maintenance">Updates &amp; Maintenance (2)</option>
 <option value="internationalization" data-name="Internationalization">Internationalization (1)</option>
 <option value="database-email" data-name="Database &amp; Email">Database &amp; Email (2)</option>
@@ -316,7 +316,7 @@
     </aside>
     <main class="content">
       <div class="status">
-        <span id="count" role="status" aria-live="polite">Showing 70 results</span>
+        <span id="count" role="status" aria-live="polite">Showing 76 results</span>
         <span class="actions"><button class="link-button" id="expand" type="button">Expand visible</button><button class="link-button" id="collapse" type="button">Collapse visible</button></span>
       </div>
       <div class="active-filters" id="active-filters" aria-live="polite" hidden>
@@ -711,7 +711,7 @@
 <li><strong>TURN</strong> (Traversal Using Relays Around NAT): Acts as an intermediary to relay media traffic when a direct connection fails (e.g., behind restrictive firewalls or symmetric NATs).</li>
 </ul>
 <p>For production deployments, a <strong>TURN server</strong> is recommended to ensure connectivity for all users. See the <a href="/coturn/stun-turn/">STUN &amp; TURN</a> guide for more details.</p>
-<p><strong>MiroTalk LK</strong> does not need coturn: LiveKit falls back to TCP and has a built-in TURN server, including TURN over TLS on port <code>443</code> for networks that only allow HTTPS. In the lobby, <strong>Test your connection</strong> shows whether media goes over UDP, TCP, or a TURN relay. See <a href="/mirotalk-lk/deployment/#restrictive-networks-turntls-optional">LK restrictive networks</a>.</p>
+<p><strong>MiroTalk LK</strong> falls back to TCP when UDP is blocked, which covers most networks. For networks that block both, it runs coturn too (the optional <code>turn</code> profile, or a coturn you already run), and LiveKit hands out short-lived credentials for it. In the lobby, <strong>Test your connection</strong> shows whether media goes over UDP, TCP, or a TURN relay. See <a href="/mirotalk-lk/deployment/#turn">LK TURN relay</a>.</p>
 <div class="answer-foot"><button class="copy" type="button" data-id="what-are-stun-and-turn-servers-and-why-do-i-need-them"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
 </details>
 <details class="qa" id="how-do-i-set-up-a-turn-server-with-coturn">
@@ -1241,6 +1241,109 @@ SFU_MAX_PORT=49999
 </ul>
 <p>Media never passes through the app, so meetings in progress continue while app instances restart. Up to 100 participants per meeting by default (<code>room.max_participants</code> in <code>livekit.yaml</code>); use webinar mode for larger audiences. See the <a href="/mirotalk-lk/scaling/">LK scaling</a> guide.</p>
 <div class="answer-foot"><button class="copy" type="button" data-id="how-does-mirotalk-lk-scale"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
+</details>
+<details class="qa" id="how-many-participants-can-mirotalk-lk-handle">
+<summary><span class="qwrap"><span class="q" data-text="How many participants can MiroTalk LK handle?">How many participants can MiroTalk LK handle?</span><span class="snippet" hidden></span></span></summary>
+<div class="answer">
+<p>It depends on the server's CPU and bandwidth and on the kind of meeting, so there is no fixed number. LiveKit's <a href="https://docs.livekit.io/transport/self-hosting/benchmark/" target="_blank" rel="noopener noreferrer">own benchmarks</a> on a 16-core server, for a <strong>single room</strong>, give a rough idea:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Participants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Video meeting, everyone publishing 720p</td>
+<td>~150</td>
+</tr>
+<tr>
+<td>Audio-only room, ~10 speakers</td>
+<td>~3,000</td>
+</tr>
+<tr>
+<td>Livestream, 1 publisher</td>
+<td>~3,000 watchers</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are indicative: your own hardware, network, and video quality change them, so load-test with <code>lk load-test</code> before a big event.</p>
+<ul>
+<li><strong>Per-room cap:</strong> <code>room.max_participants</code> in <code>livekit.yaml</code> (<code>100</code> by default) limits one meeting; raise it if your server can take it.</li>
+<li><strong>Many meetings:</strong> a room lives on a single LiveKit node, so more nodes mean more meetings at the same time, not bigger ones.</li>
+<li><strong>Larger audiences:</strong> use webinar mode, where most people only watch.</li>
+</ul>
+<p>See the <a href="/mirotalk-lk/scaling/">LK scaling</a> guide.</p>
+<div class="answer-foot"><button class="copy" type="button" data-id="how-many-participants-can-mirotalk-lk-handle"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
+</details>
+<details class="qa" id="how-many-participants-can-mirotalk-p2p-handle">
+<summary><span class="qwrap"><span class="q" data-text="How many participants can MiroTalk P2P handle?">How many participants can MiroTalk P2P handle?</span><span class="snippet" hidden></span></span></summary>
+<div class="answer">
+<p>MiroTalk P2P uses a <strong>mesh</strong>: every participant sends their audio and video directly to every other participant. With N people, each browser uploads N-1 streams, so the limit is each participant's <strong>upload bandwidth and CPU</strong>, not the server.</p>
+<ul>
+<li><strong>2–4 participants:</strong> the recommended range, with the best quality and lowest latency.</li>
+<li><strong>5–8 participants:</strong> works on good connections and devices, with lower video quality.</li>
+<li><strong>More than that:</strong> use <a href="/mirotalk-sfu/">MiroTalk SFU</a> or <a href="/mirotalk-lk/">MiroTalk LK</a>, where each participant uploads only once.</li>
+</ul>
+<p>The server only handles signaling, so one P2P server can host many small rooms at the same time. Participants behind strict NATs relay through your <a href="/coturn/stun-turn/">TURN server</a>, which then carries their media.</p>
+<div class="answer-foot"><button class="copy" type="button" data-id="how-many-participants-can-mirotalk-p2p-handle"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
+</details>
+<details class="qa" id="how-many-participants-can-mirotalk-c2c-handle">
+<summary><span class="qwrap"><span class="q" data-text="How many participants can MiroTalk C2C handle?">How many participants can MiroTalk C2C handle?</span><span class="snippet" hidden></span></span></summary>
+<div class="answer">
+<p><strong>Two per room.</strong> C2C is built for private camera-to-camera calls, so each room is a single one-to-one call over a direct P2P connection. The server only handles signaling, so it can host many such calls at the same time; calls relayed through <a href="/coturn/stun-turn/">TURN</a> use your TURN server's bandwidth.</p>
+<div class="answer-foot"><button class="copy" type="button" data-id="how-many-participants-can-mirotalk-c2c-handle"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
+</details>
+<details class="qa" id="how-many-viewers-can-mirotalk-bro-handle">
+<summary><span class="qwrap"><span class="q" data-text="How many viewers can MiroTalk BRO handle?">How many viewers can MiroTalk BRO handle?</span><span class="snippet" hidden></span></span></summary>
+<div class="answer">
+<p>It depends on the broadcasting mode:</p>
+<ul>
+<li><strong>P2P (default):</strong> the broadcaster sends a separate stream to every viewer, so the audience is limited by the broadcaster's <strong>upload bandwidth</strong>. Best for small audiences.</li>
+<li><strong>SFU:</strong> the broadcaster uploads once and a built-in mediasoup server forwards the stream to viewers. Suited to <strong>100+ viewers</strong>, depending on the server's CPU, bandwidth, and <code>MEDIASOUP_RTC_MIN_PORT</code>-<code>MEDIASOUP_RTC_MAX_PORT</code> range.</li>
+</ul>
+<p>See <a href="/mirotalk-bro/self-hosting/">BRO self-hosting</a> to switch modes.</p>
+<div class="answer-foot"><button class="copy" type="button" data-id="how-many-viewers-can-mirotalk-bro-handle"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
+</details>
+<details class="qa" id="how-many-users-can-mirotalk-rnd-handle">
+<summary><span class="qwrap"><span class="q" data-text="How many users can MiroTalk RND handle?">How many users can MiroTalk RND handle?</span><span class="snippet" hidden></span></span></summary>
+<div class="answer">
+<p>Each call is <strong>one-to-one</strong> (2 participants over P2P), and the server matches users. Per instance, the defaults are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAX_ACTIVE_USERS</code></td>
+<td><code>200</code></td>
+<td>Concurrent connected users</td>
+</tr>
+<tr>
+<td><code>MAX_QUEUE_USERS</code></td>
+<td><code>200</code></td>
+<td>Users waiting to be matched</td>
+</tr>
+<tr>
+<td><code>MAX_CONNECTIONS_PER_IP</code></td>
+<td><code>5</code></td>
+<td>Parallel connections from one IP</td>
+</tr>
+</tbody>
+</table></div>
+<p>Raise them if your server can take it, or run several instances sharing <code>REDIS_URL</code> to match users across instances. See <a href="/mirotalk-rnd/configurations/">RND configuration</a>.</p>
+<div class="answer-foot"><button class="copy" type="button" data-id="how-many-users-can-mirotalk-rnd-handle"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
+</details>
+<details class="qa" id="how-many-participants-can-mirotalk-cme-handle">
+<summary><span class="qwrap"><span class="q" data-text="How many participants can MiroTalk CME handle?">How many participants can MiroTalk CME handle?</span><span class="snippet" hidden></span></span></summary>
+<div class="answer">
+<p>Each call is <strong>one-to-one</strong> (2 participants), with media sent directly between the two browsers over P2P (or relayed through <a href="/coturn/stun-turn/">TURN</a> when needed). The server only tracks who is online and handles signaling, so it can run many calls at the same time. See the <a href="/mirotalk-cme/">MiroTalk CME docs</a>.</p>
+<div class="answer-foot"><button class="copy" type="button" data-id="how-many-participants-can-mirotalk-cme-handle"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
 </details>
 </section>
 <section class="faq-section" id="updates-maintenance" data-section="updates-maintenance" data-section-title="Updates &amp; Maintenance">

@@ -779,6 +779,45 @@ Need more than a quick answer? These guides cover the details.
 
     See the [LK scaling](../mirotalk-lk/scaling.md) guide.
 
+??? question "How many participants can MiroTalk P2P handle?"
+
+    MiroTalk P2P uses a **mesh**: every participant sends their audio and video directly to every other participant. With N people, each browser uploads N-1 streams, so the limit is each participant's **upload bandwidth and CPU**, not the server.
+
+    - **2–4 participants:** the recommended range, with the best quality and lowest latency.
+    - **5–8 participants:** works on good connections and devices, with lower video quality.
+    - **More than that:** use [MiroTalk SFU](../mirotalk-sfu/index.md) or [MiroTalk LK](../mirotalk-lk/index.md), where each participant uploads only once.
+
+    The server only handles signaling, so one P2P server can host many small rooms at the same time. Participants behind strict NATs relay through your [TURN server](../coturn/stun-turn.md), which then carries their media.
+
+??? question "How many participants can MiroTalk C2C handle?"
+
+    **Two per room.** C2C is built for private camera-to-camera calls, so each room is a single one-to-one call over a direct P2P connection. The server only handles signaling, so it can host many such calls at the same time; calls relayed through [TURN](../coturn/stun-turn.md) use your TURN server's bandwidth.
+
+??? question "How many viewers can MiroTalk BRO handle?"
+
+    It depends on the broadcasting mode:
+
+    - **P2P (default):** the broadcaster sends a separate stream to every viewer, so the audience is limited by the broadcaster's **upload bandwidth**. Best for small audiences.
+    - **SFU:** the broadcaster uploads once and a built-in mediasoup server forwards the stream to viewers. Suited to **100+ viewers**, depending on the server's CPU, bandwidth, and `MEDIASOUP_RTC_MIN_PORT`-`MEDIASOUP_RTC_MAX_PORT` range.
+
+    See [BRO self-hosting](../mirotalk-bro/self-hosting.md) to switch modes.
+
+??? question "How many users can MiroTalk RND handle?"
+
+    Each call is **one-to-one** (2 participants over P2P), and the server matches users. Per instance, the defaults are:
+
+    | Variable                 | Default | Meaning                                |
+    | ------------------------ | ------- | -------------------------------------- |
+    | `MAX_ACTIVE_USERS`       | `200`   | Concurrent connected users             |
+    | `MAX_QUEUE_USERS`        | `200`   | Users waiting to be matched            |
+    | `MAX_CONNECTIONS_PER_IP` | `5`     | Parallel connections from one IP       |
+
+    Raise them if your server can take it, or run several instances sharing `REDIS_URL` to match users across instances. See [RND configuration](../mirotalk-rnd/configurations.md).
+
+??? question "How many participants can MiroTalk CME handle?"
+
+    Each call is **one-to-one** (2 participants), with media sent directly between the two browsers over P2P (or relayed through [TURN](../coturn/stun-turn.md) when needed). The server only tracks who is online and handles signaling, so it can run many calls at the same time. See the [MiroTalk CME docs](../mirotalk-cme/index.md).
+
 ---
 
 ## Updates & Maintenance
