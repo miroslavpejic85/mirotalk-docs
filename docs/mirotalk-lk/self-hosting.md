@@ -9,7 +9,7 @@ description: Install MiroTalk LK on Ubuntu with one script or manually, with Liv
 
 Run MiroTalk LK on your own Ubuntu server: the app, LiveKit and Redis in Docker Compose, with Nginx and a free Let's Encrypt certificate in front. The [automated setup](#automated-setup) does all of it with one script; the [manual setup](#manual-setup-nginx) shows every step.
 
-> Prefer Caddy, or need TURN over TLS on port 443 for strict corporate networks? See [Production deployment](deployment.md).
+> Need a TURN relay for strict corporate networks? The install script can set up coturn too: see [TURN relay](deployment.md#turn).
 
 ## Try it locally
 
@@ -62,6 +62,8 @@ Open `http://localhost:3030`, then open the invite link in another tab or browse
 | `443`  | TCP      | yes                  | HTTPS: the app and LiveKit signalling (through Nginx)     |
 | `7881` | TCP      | yes                  | WebRTC media over TCP (fallback for networks without UDP) |
 | `7882` | UDP      | yes                  | WebRTC media (all calls, multiplexed on one port)         |
+| `3478` | UDP, TCP | with TURN            | TURN relay (coturn), for networks that block 7881 / 7882  |
+| `5349` | TCP      | with TURN            | TURN over TLS (coturn)                                    |
 | `3030` | TCP      | **no**               | The app, reached by Nginx on `127.0.0.1`                  |
 | `7880` | TCP      | **no**               | LiveKit API/WebSocket, reached by Nginx on `127.0.0.1`    |
 | `6379` | TCP      | **no**               | Redis, only on the Docker network                         |
@@ -97,16 +99,17 @@ The scripts live in [`scripts/`](https://github.com/miroslavpejic85/mirotalk-lk/
 
 ### What the install script does
 
-1. Checks the OS, CPU, RAM and disk, finds the server's public IP and verifies that both domains point to it.
+1. Checks the OS, CPU, RAM and disk, finds the server's public IP and verifies that the domains point to it.
 2. Installs Docker Engine with the Compose plugin (from Docker's repository), Git, Nginx and Certbot.
 3. Clones the repository to `/root/mirotalk-lk` and creates `.env` from `.env.example` with production settings:
     - `NODE_ENV=production`, `TRUST_PROXY=loopback, uniquelocal` (only the local Nginx is trusted), `OG_URL=https://<app domain>`
     - `LIVEKIT_URL=wss://<LiveKit domain>` and `LIVEKIT_NODE_IP=<public IP>`
     - a newly generated `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` and `SESSION_SECRET`
     - with host sign-in (the default), `HOST_USERS=admin:<generated password>`, so only you can start meetings (guests still join with the invite link)
+    - with the TURN relay, `TURN_DOMAIN`, a generated `TURN_SECRET` and `COMPOSE_PROFILES=turn`
 4. Writes `docker-compose.override.yml`, which publishes LiveKit's `7880` on `127.0.0.1` only (Docker's published ports bypass ufw, so it can't rely on the firewall), then builds and starts the containers and waits for `/healthz`.
-5. Gets one Let's Encrypt certificate for both domains (webroot, renewed automatically by Certbot's timer, which reloads Nginx) and writes the Nginx site `/etc/nginx/sites-available/mirotalk-lk`.
-6. If ufw is active, allows `80/tcp`, `443/tcp`, `7881/tcp` and `7882/udp`.
+5. Gets one Let's Encrypt certificate for both domains (webroot, renewed automatically by Certbot's timer, which reloads Nginx) and writes the Nginx site `/etc/nginx/sites-available/mirotalk-lk`. With the TURN relay, also a certificate for the TURN domain, which coturn reads (Certbot restarts coturn when it renews it).
+6. If ufw is active, allows `80/tcp`, `443/tcp`, `7881/tcp` and `7882/udp`, and with the TURN relay `3478/udp`, `3478/tcp` and `5349/tcp` (see [TURN relay](deployment.md#turn)).
 
 At the end it prints your URL, the host sign-in and the LiveKit credentials. They are all kept in `/root/mirotalk-lk/.env`.
 
@@ -123,6 +126,8 @@ DOMAIN=meet.example.com LIVEKIT_DOMAIN=livekit.example.com HOST_SIGN_IN=y ./lk-i
 | `DOMAIN`            | prompted                      | App domain                                                                             |
 | `LIVEKIT_DOMAIN`    | prompted (`livekit.<DOMAIN>`) | LiveKit signalling domain                                                              |
 | `HOST_SIGN_IN`      | prompted (`y`)                | `y`: create a host account (`HOST_USERS`); `n`: anyone with the URL can start meetings |
+| `TURN`              | prompted (`n`)                | `y`: run a TURN relay (coturn) for networks that block WebRTC's ports                  |
+| `TURN_DOMAIN`       | prompted (`turn.<DOMAIN>`)    | TURN relay domain (with `TURN=y`)                                                      |
 | `LETSENCRYPT_EMAIL` | `admin@<DOMAIN>`              | Email for Let's Encrypt expiry notices                                                 |
 | `SERVER_IP`         | detected                      | The server's public IPv4 (`LIVEKIT_NODE_IP`)                                           |
 | `SKIP_DNS_CHECK`    | `false`                       | `true` when the domains don't resolve to the server directly (e.g. behind a CDN)       |
@@ -361,7 +366,7 @@ Terminate HTTPS at your proxy and forward plain HTTP to the containers:
 - In `.env`: `LIVEKIT_URL=wss://<LiveKit domain>`, `LIVEKIT_NODE_IP=<public IPv4>` and `TRUST_PROXY` set to the proxy's addresses (e.g. `loopback, uniquelocal`, or its IP).
 - Keep `7881/tcp` and `7882/udp` open and **not** proxied: media goes straight to `LIVEKIT_NODE_IP`.
 
-For Caddy there's a ready-made [Caddyfile.example](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/Caddyfile.example).
+For a plain Nginx there's a ready-made [nginx.conf.example](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/nginx.conf.example).
 
 ## Recording and live captions
 
@@ -398,6 +403,6 @@ docker compose up -d
 - **Logs**: `cd /root/mirotalk-lk && docker compose logs -f app livekit`.
 - **"Could not connect" / stuck on joining**: check that `https://<LiveKit domain>` answers `OK`, that `LIVEKIT_URL` is `wss://<LiveKit domain>` and that the Nginx site for it has the WebSocket `Upgrade`/`Connection` headers.
 - **Black or one-way video, no audio**: `LIVEKIT_NODE_IP` must be the server's **public** IPv4 (never a Docker or LAN address), and `7881/tcp` + `7882/udp` must be open in the host firewall **and** your cloud provider's firewall.
-- **Check a network**: in the lobby, **Test your connection** shows whether media goes over UDP, TCP or a TURN relay. Networks that only allow HTTPS need TURN over TLS on port 443: see [Restrictive networks](deployment.md#restrictive-networks-turntls-optional). That setup uses its own Layer-4 Caddy on ports 80/443, so stop Nginx first.
+- **Check a network**: in the lobby, **Test your connection** shows whether media goes over UDP, TCP or a TURN relay. Networks that block those ports need a TURN relay: see [TURN relay](deployment.md#turn).
 - **Certificate**: `certbot certificates` lists it with its expiry date; `certbot renew --dry-run` tests the renewal.
 - **Health**: `curl http://127.0.0.1:3030/healthz` (app) and `curl http://127.0.0.1:3030/readyz` (app and LiveKit). See [Monitoring](deployment.md#monitoring).

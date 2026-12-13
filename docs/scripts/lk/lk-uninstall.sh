@@ -41,7 +41,7 @@ PROJECT_NAME="mirotalk-lk"
 PROJECT_DIR="${PROJECT_DIR:-/root/$PROJECT_NAME}"
 NGINX_SITE="/etc/nginx/sites-available/$PROJECT_NAME"
 NGINX_SITE_ENABLED="/etc/nginx/sites-enabled/$PROJECT_NAME"
-CONTAINERS=(mirotalk-lk mirotalk-lk-livekit mirotalk-lk-redis mirotalk-lk-egress mirotalk-lk-agent mirotalk-lk-whisper mirotalk-lk-whisper-model)
+CONTAINERS=(mirotalk-lk mirotalk-lk-livekit mirotalk-lk-redis mirotalk-lk-egress mirotalk-lk-agent mirotalk-lk-whisper mirotalk-lk-whisper-model mirotalk-lk-coturn)
 # mirotalk-lk:latest and mirotalk-lk-agent:latest are the names used before the images were on Docker Hub.
 BUILT_IMAGES=(mirotalk/lk:latest mirotalk/lk-agent:latest mirotalk-lk:latest mirotalk-lk-agent:latest)
 
@@ -68,6 +68,12 @@ if [[ -z "$DOMAIN" ]]; then
     DOMAIN=$(ask "Remove SSL certificates for the app domain (empty to keep them)")
 fi
 
+# The TURN relay's own certificate, if lk-install.sh set one up.
+TURN_DOMAIN="${TURN_DOMAIN:-}"
+if [[ -z "$TURN_DOMAIN" && -f "$PROJECT_DIR/.env" ]]; then
+    TURN_DOMAIN=$(sed -nE 's|^TURN_DOMAIN=([^[:space:]#]+).*|\1|p' "$PROJECT_DIR/.env" | tail -n1)
+fi
+
 #---------------------------------------------
 # Keep or delete recordings
 #---------------------------------------------
@@ -88,7 +94,7 @@ fi
 
 if [[ -f "$PROJECT_DIR/docker-compose.yml" ]] && command -v docker >/dev/null 2>&1; then
     info "Stopping and removing MiroTalk LK containers..."
-    (cd "$PROJECT_DIR" && docker compose --profile recording --profile captions --profile whisper \
+    (cd "$PROJECT_DIR" && docker compose --profile recording --profile captions --profile whisper --profile turn \
         down --volumes --rmi local --remove-orphans) || warning "docker compose down failed, removing containers by name."
 fi
 
@@ -139,6 +145,11 @@ fi
 if [[ -n "$DOMAIN" ]] && [[ -d "/etc/letsencrypt/live/$DOMAIN" ]] && command -v certbot >/dev/null 2>&1; then
     info "Removing Let's Encrypt SSL certificates for $DOMAIN..."
     certbot delete --cert-name "$DOMAIN" --non-interactive
+fi
+
+if [[ -n "$TURN_DOMAIN" ]] && [[ -d "/etc/letsencrypt/live/$TURN_DOMAIN" ]] && command -v certbot >/dev/null 2>&1; then
+    info "Removing Let's Encrypt SSL certificates for $TURN_DOMAIN..."
+    certbot delete --cert-name "$TURN_DOMAIN" --non-interactive
 fi
 
 #---------------------------------------------

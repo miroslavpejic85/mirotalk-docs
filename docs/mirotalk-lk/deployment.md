@@ -31,8 +31,8 @@ description: Deploy MiroTalk LK to production with Docker Compose, HTTPS, firewa
     docker compose up -d
     ```
     `:latest` follows `main`; each release is also tagged with its version (e.g. `mirotalk/lk:1.5.0` or `mirotalk/lk:1.5`). Keep the checkout on the same version as the images, since `docker-compose.yml`, `livekit.yaml` and `.env` come from it.
-5. Put HTTPS in front (required for camera/mic/screen access). See [Caddyfile.example](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/Caddyfile.example) for an automatic-TLS reverse proxy.
-6. Open firewall ports: `80/tcp`, `443/tcp`, `7881/tcp` (ICE/TCP) and `7882/udp` (WebRTC media). Keep `3030`, `6379` and `7880` closed to the internet (Caddy proxies them). `docker-compose.yml` publishes the app on `127.0.0.1` only (`APP_BIND_ADDRESS`), since ports Docker publishes bypass host firewalls such as ufw.
+5. Put HTTPS in front (required for camera/mic/screen access). [nginx.conf.example](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/nginx.conf.example) is a ready-made Nginx site with Let's Encrypt; the [install script](self-hosting.md#automated-setup) sets it up for you.
+6. Open firewall ports: `80/tcp`, `443/tcp`, `7881/tcp` (ICE/TCP) and `7882/udp` (WebRTC media). Keep `3030`, `6379` and `7880` closed to the internet (Nginx proxies them). `docker-compose.yml` publishes the app on `127.0.0.1` only (`APP_BIND_ADDRESS`), since ports Docker publishes bypass host firewalls such as ufw.
 7. Optional: set `HOST_USERS` and/or single sign-on (`OIDC_*`) so only your hosts can start meetings (see [Host sign-in](host-controls.md#host-sign-in-optional)).
 
 To enable recording, see [Recording](recording.md); for live streaming, see [Live streaming](streaming.md); for live captions, see [Live captions](captions.md); to notify other systems, see [Webhooks](webhooks.md).
@@ -70,7 +70,7 @@ The app asks LiveKit at most every 5 seconds (shared by `/readyz` and `/metrics`
 | `mirotalk_live_streams`        | gauge | Meetings being streamed live; only with recording or streaming on                                                   |
 | `process_*`, `nodejs_*`        | –     | Standard Node.js process metrics (CPU, memory, event loop lag, GC, handles)                                         |
 
-Example Prometheus scrape config (scraping the app directly on the Docker network or host, not through Caddy):
+Example Prometheus scrape config (scraping the app directly on the Docker network or host, not through Nginx):
 
 ```yaml
 scrape_configs:
@@ -153,20 +153,33 @@ The name and icon of the [installable app](features.md#installable-app-pwa) foll
 
 To show meetings in another web app's `<iframe>`, list its origin in `EMBED_ALLOWED_ORIGINS` (e.g. `https://app.example.com`, `https://` in production). The iframe snippet, links that prefill the lobby and the support widget for your website are in [Integration](integration.md).
 
-## Restrictive networks (TURN/TLS, optional)
+## TURN relay for restrictive networks (optional) { #turn }
 
-WebRTC media normally uses UDP `7882` and falls back to TCP `7881`, which covers almost everyone. Networks that only allow HTTPS (some corporate firewalls) need **TURN over TLS on port 443**. LiveKit always advertises it as `turns:<TURN_DOMAIN>:443`, so it needs its own domain and has to share port 443 with the app.
+WebRTC media normally uses UDP `7882` and falls back to TCP `7881`, which covers almost everyone. Networks that block both (some corporate firewalls and guest Wi-Fi) need a **TURN relay**. Like the other MiroTalk projects, MiroTalk LK uses [coturn](../coturn/installation.md): `docker-compose.yml` runs it with the optional `turn` profile, next to Nginx (it doesn't use ports 80/443).
 
-[`docker-compose.turn.yml`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docker-compose.turn.yml) does this using LiveKit's single-server layout: a Layer-4 Caddy owns ports 80/443, routes each domain (app, LiveKit, TURN) and gets the certificates automatically, while all services use host networking. It **replaces** `Caddyfile.example`, so stop any other web server on 80/443 first.
-
-1. Add a DNS record for the TURN domain (e.g. `turn.example.com`) pointing at the same server.
-2. In `.env` set `APP_DOMAIN`, `LIVEKIT_DOMAIN`, `TURN_DOMAIN` (plus the usual `LIVEKIT_URL=wss://<LIVEKIT_DOMAIN>`, `LIVEKIT_NODE_IP`, `TRUST_PROXY=true`).
-3. Start it (add `--profile recording` for recording or live streaming, `--profile captions` and `--profile whisper` for captions):
+1. Add a DNS record for the TURN domain (e.g. `turn.example.com`) pointing at the server.
+2. Get a certificate for it, which coturn reads for TURN over TLS: add the domain to `server_name` in the Nginx site's port 80 block, reload Nginx, then:
     ```bash
-    docker compose -f docker-compose.yml -f docker-compose.turn.yml up -d --build
+    certbot certonly --webroot -w /var/www/letsencrypt --cert-name turn.example.com -d turn.example.com \
+        --deploy-hook "docker restart mirotalk-lk-coturn"
     ```
-4. Firewall: open `80/tcp`, `443/tcp`, `7881/tcp`, `7882/udp` and `3478/udp` (TURN/UDP); keep `3030`, `5349`, `6379`, `7880`, `8000`, `8080` and `8081` closed.
+3. In `.env`:
+    ```ini
+    TURN_DOMAIN=turn.example.com
+    # openssl rand -hex 32
+    TURN_SECRET=<long random secret>
+    # plus recording, captions, whisper if you use them
+    COMPOSE_PROFILES=turn
+    ```
+4. Start it: `docker compose up -d`.
+5. Firewall: open `3478/udp`, `3478/tcp` and `5349/tcp` (also in your cloud provider's firewall). With ufw, also let LiveKit's container answer coturn's relay ports: `ufw allow from 172.16.0.0/12 to any port 30000:40000 proto udp`.
 
-Requires a Linux host (host networking) and Docker Compose 2.24+. For multi-node deployments see [Scaling](scaling.md#livekit-cluster).
+The [install script](self-hosting.md#automated-setup) does all of this when you answer yes to its TURN question.
+
+How it works: with `TURN_DOMAIN` set, LiveKit gives each participant short-lived credentials for `turn:<TURN_DOMAIN>:3478` (UDP and TCP) and `turns:<TURN_DOMAIN>:5349` (TLS), signed with `TURN_SECRET` (coturn's `use-auth-secret`), so no password is ever handed out. coturn relays only to this server's LiveKit (`LIVEKIT_NODE_IP`), so nobody can use it to reach other hosts. It uses host networking (Linux only) and relay ports `30000-40000`, which only carry traffic inside the server.
+
+**A coturn you already run** (e.g. for MiroTalk P2P or SFU on the same server: two coturns can't share port `3478`): leave the `turn` profile off and point `TURN_DOMAIN` at it, with its `static-auth-secret` as `TURN_SECRET`, or its fixed `user=` as `TURN_USERNAME` / `TURN_PASSWORD`. Set `TURN_PORT` / `TURN_TLS_PORT` if it doesn't use `3478` / `5349`. For coturn on another server, allow relaying to this server's public IP there (`allowed-peer-ip`).
+
+**Networks that only allow HTTPS** need TURN over TLS on port `443`, which Nginx already uses. Run coturn on a server or IP address of its own with `tls-listening-port=443` (see [Install Coturn](../coturn/installation.md)) and set `TURN_TLS_PORT=443`.
 
 To see what a network allows, open the lobby there and click **Test your connection**: it shows whether media goes direct over UDP, over TCP or through the TURN relay and, when nothing else gets through, whether TURN is set up and reachable.

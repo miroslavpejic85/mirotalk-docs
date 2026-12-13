@@ -62,7 +62,7 @@ Keep the servers' clocks in sync (NTP): instances compare each other's timestamp
 
 ### Load balancer
 
-- Any HTTP load balancer works (Caddy, Nginx, HAProxy, Traefik, a cloud one): round robin, **no sticky sessions**.
+- Any HTTP load balancer works (Nginx, HAProxy, Traefik, a cloud one): round robin, **no sticky sessions**.
 - Health check: `GET /readyz` (LiveKit and Redis reachable). `GET /healthz` only says the process is up.
 - Allow request bodies of at least **20 MB** (in-browser recordings are uploaded in 16 MB pieces) and long requests on `/api/recordings/` (finishing an upload puts the whole recording together, and moves it to S3).
 - Set `TRUST_PROXY` to the addresses of the load balancer and any proxy in front of it, so each client is rate limited by its own IP. `TRUST_PROXY=true` trusts only one proxy.
@@ -71,7 +71,7 @@ Keep the servers' clocks in sync (NTP): instances compare each other's timestamp
 
 ### On one host (Docker Compose)
 
-[`docker-compose.scale.yml`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docker-compose.scale.yml) runs several app replicas next to LiveKit and Redis, with a small Caddy load balancer on the app's usual port, so the reverse proxy in front (Caddy, Nginx) stays as it is:
+[`docker-compose.scale.yml`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docker-compose.scale.yml) runs several app replicas next to LiveKit and Redis, with a small Nginx load balancer on the app's usual port, so the reverse proxy in front stays as it is:
 
 ```bash
 # .env: TRUST_PROXY=loopback, uniquelocal  (requests pass two proxies now)
@@ -82,22 +82,7 @@ It sets `SCALING_MODE=distributed` and `REDIS_URL=redis://redis:6379` for the re
 
 ### On several machines
 
-Run the app container on each machine with the same `.env` and a shared `REDIS_URL`, published on its private address (`APP_BIND_ADDRESS=10.0.0.11`), and put a load balancer in front, e.g. Caddy:
-
-```caddyfile
-meet.example.com {
-    request_body {
-        max_size 20MB
-    }
-    reverse_proxy 10.0.0.11:3030 10.0.0.12:3030 10.0.0.13:3030 {
-        lb_policy round_robin
-        health_uri /readyz
-        health_interval 10s
-    }
-}
-```
-
-or Nginx:
+Run the app container on each machine with the same `.env` and a shared `REDIS_URL`, published on its private address (`APP_BIND_ADDRESS=10.0.0.11`), and put a load balancer in front, e.g. Nginx:
 
 ```nginx
 upstream mirotalk_lk {
@@ -162,7 +147,7 @@ LiveKit nodes that share a Redis form a cluster on their own: each new room is p
 3. Point the app at the load balancer: `LIVEKIT_URL=wss://livekit.example.com` and `LIVEKIT_API_URL=https://livekit.example.com` (or an internal address of the load balancer). Every node answers the server API for every room.
 4. Scale down by stopping nodes with `SIGTERM`: LiveKit drains them, keeping their meetings running and placing new ones on other nodes until they're empty.
 
-For TURN/TLS ([restrictive networks](deployment.md#restrictive-networks-turntls-optional)) each node needs its own TURN domain and certificate; see LiveKit's [deployment guide](https://docs.livekit.io/transport/self-hosting/deployment/).
+For a [TURN relay](deployment.md#turn), point every node at the same coturn (`TURN_DOMAIN`, `TURN_SECRET`) and allow it to relay to each node's public IP (`allowed-peer-ip`), or run one per node.
 
 ### Several regions (optional)
 

@@ -53,6 +53,8 @@ DOMAIN="${DOMAIN:-}"                       # App, e.g. meet.example.com
 LIVEKIT_DOMAIN="${LIVEKIT_DOMAIN:-}"       # LiveKit signalling (wss), e.g. livekit.example.com
 LETSENCRYPT_EMAIL="${LETSENCRYPT_EMAIL:-}" # Default: admin@$DOMAIN
 HOST_SIGN_IN="${HOST_SIGN_IN:-}"           # y/n: only signed-in hosts can start meetings
+TURN="${TURN:-}"                           # y/n: run a TURN relay (coturn) for networks that block WebRTC's ports
+TURN_DOMAIN="${TURN_DOMAIN:-}"             # TURN relay, e.g. turn.example.com
 SKIP_DNS_CHECK="${SKIP_DNS_CHECK:-false}"  # true when the domains are behind a proxy/CDN
 
 #---------------------------------------------
@@ -128,6 +130,22 @@ LETSENCRYPT_EMAIL="${LETSENCRYPT_EMAIL:-admin@$DOMAIN}"
 [[ -n "$HOST_SIGN_IN" ]] || HOST_SIGN_IN=$(ask "Require host sign-in to start meetings (recommended on public servers)? [Y/n]")
 if [[ "${HOST_SIGN_IN,,}" =~ ^(n|no|false|0)$ ]]; then HOST_SIGN_IN=false; else HOST_SIGN_IN=true; fi
 
+[[ -n "$TURN" ]] || TURN=$(ask "Run a TURN relay (coturn) for strict firewalls? It needs its own domain [y/N]")
+if [[ "${TURN,,}" =~ ^(y|yes|true|1)$ ]]; then
+    TURN=true
+    if [[ -z "$TURN_DOMAIN" ]]; then
+        TURN_DOMAIN=$(ask "Enter your TURN domain or sub.domain [turn.$DOMAIN]")
+        TURN_DOMAIN="${TURN_DOMAIN:-turn.$DOMAIN}"
+    fi
+    TURN_DOMAIN="${TURN_DOMAIN,,}"
+    is_domain "$TURN_DOMAIN" || error "Invalid TURN domain: '$TURN_DOMAIN'. Exiting..."
+    [[ "$TURN_DOMAIN" != "$DOMAIN" && "$TURN_DOMAIN" != "$LIVEKIT_DOMAIN" ]] \
+        || error "The TURN domain must be different from the app and LiveKit domains."
+else
+    TURN=false
+    TURN_DOMAIN=""
+fi
+
 #---------------------------------------------
 # Install base packages
 #---------------------------------------------
@@ -152,11 +170,11 @@ SERVER_IP="${SERVER_IP:-$(curl -4 -fsS --max-time 10 https://api.ipify.org || tr
 info "Server public IP: $SERVER_IP"
 
 #---------------------------------------------
-# Check that both domains point to this server
+# Check that the domains point to this server
 #---------------------------------------------
 
 if [[ "$SKIP_DNS_CHECK" != "true" ]]; then
-    for name in "$DOMAIN" "$LIVEKIT_DOMAIN"; do
+    for name in "$DOMAIN" "$LIVEKIT_DOMAIN" ${TURN_DOMAIN:+"$TURN_DOMAIN"}; do
         resolved=$(dig +short A "$name" | tail -n1)
         [[ -n "$resolved" ]] || error "Could not resolve $name. Add a DNS A record pointing to $SERVER_IP and try again."
         if [[ "$resolved" != "$SERVER_IP" ]]; then
@@ -240,6 +258,12 @@ if [[ "$HOST_SIGN_IN" == "true" ]]; then
     set_env HOST_USERS "$HOST_USER:$HOST_PASSWORD"
 fi
 
+if [[ "$TURN" == "true" ]]; then
+    set_env TURN_DOMAIN "$TURN_DOMAIN"
+    set_env TURN_SECRET "$(openssl rand -hex 32)"
+    set_env COMPOSE_PROFILES turn
+fi
+
 #---------------------------------------------
 # Keep LiveKit's API/WebSocket port local (Nginx proxies it)
 #---------------------------------------------
@@ -295,7 +319,7 @@ HTTP_SERVER=$(cat <<EOF
 server {
     listen 80;
     listen [::]:80;
-    server_name $DOMAIN $LIVEKIT_DOMAIN;
+    server_name $DOMAIN $LIVEKIT_DOMAIN${TURN_DOMAIN:+ $TURN_DOMAIN};
 
     location /.well-known/acme-challenge/ {
         root $ACME_WEBROOT;
@@ -323,6 +347,16 @@ certbot certonly --webroot -w "$ACME_WEBROOT" \
     --cert-name "$DOMAIN" -d "$DOMAIN" -d "$LIVEKIT_DOMAIN" \
     --non-interactive --agree-tos -m "$LETSENCRYPT_EMAIL" \
     --deploy-hook "systemctl reload nginx"
+
+# coturn reads its own certificate (it serves TURN over TLS on 5349, beside Nginx) and restarts on renewal.
+if [[ "$TURN" == "true" ]]; then
+    info "Generating SSL certificate for the TURN relay..."
+    certbot certonly --webroot -w "$ACME_WEBROOT" \
+        --cert-name "$TURN_DOMAIN" -d "$TURN_DOMAIN" \
+        --non-interactive --agree-tos -m "$LETSENCRYPT_EMAIL" \
+        --deploy-hook "docker restart mirotalk-lk-coturn"
+    docker restart mirotalk-lk-coturn >/dev/null
+fi
 
 #---------------------------------------------
 # HTTPS: proxy the app and LiveKit
@@ -410,6 +444,13 @@ if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
     ufw allow 443/tcp
     ufw allow 7881/tcp
     ufw allow 7882/udp
+    if [[ "$TURN" == "true" ]]; then
+        ufw allow 3478/udp
+        ufw allow 3478/tcp
+        ufw allow 5349/tcp
+        # LiveKit (in Docker) answering coturn's relay ports on this host.
+        ufw allow from 172.16.0.0/12 to any port 30000:40000 proto udp
+    fi
 fi
 
 #---------------------------------------------
@@ -418,6 +459,10 @@ fi
 
 info "Checking SSL auto-renewal..."
 certbot renew --dry-run --cert-name "$DOMAIN" || warning "Certificate renewal dry run failed; check 'certbot renew --dry-run'."
+if [[ "$TURN" == "true" ]]; then
+    certbot renew --dry-run --cert-name "$TURN_DOMAIN" \
+        || warning "TURN certificate renewal dry run failed; check 'certbot renew --dry-run'."
+fi
 
 #---------------------------------------------
 # Done
@@ -427,6 +472,7 @@ echo ""
 info "MiroTalk LK installation complete!"
 info "Access your instance at \e[32mhttps://$DOMAIN\e[0m"
 info "LiveKit signalling at \e[32mwss://$LIVEKIT_DOMAIN\e[0m"
+[[ "$TURN" != "true" ]] || info "TURN relay at \e[32m$TURN_DOMAIN\e[0m (3478 UDP/TCP, TLS on 5349)"
 echo ""
 if [[ "$HOST_SIGN_IN" == "true" ]]; then
     info "Host sign-in (click 'Host sign in' in the lobby):"
@@ -439,5 +485,9 @@ echo -e "  LIVEKIT_API_KEY:    \e[33m$LIVEKIT_API_KEY\e[0m"
 echo -e "  LIVEKIT_API_SECRET: \e[33m$LIVEKIT_API_SECRET\e[0m"
 echo ""
 warning "Save these secrets securely. They are stored in $PROJECT_DIR/.env"
-warning "If your cloud provider has its own firewall, open 80/tcp, 443/tcp, 7881/tcp and 7882/udp there too."
+if [[ "$TURN" == "true" ]]; then
+    warning "If your cloud provider has its own firewall, open 80/tcp, 443/tcp, 7881/tcp, 7882/udp, 3478/udp, 3478/tcp and 5349/tcp there too."
+else
+    warning "If your cloud provider has its own firewall, open 80/tcp, 443/tcp, 7881/tcp and 7882/udp there too."
+fi
 info "Recording and live captions are off by default: see the self-hosting guide to enable them."

@@ -352,7 +352,7 @@ Need more than a quick answer? These guides cover the details.
 
     For production deployments, a **TURN server** is recommended to ensure connectivity for all users. See the [STUN & TURN](../coturn/stun-turn.md) guide for more details.
 
-    **MiroTalk LK** does not need coturn: LiveKit falls back to TCP and has a built-in TURN server, including TURN over TLS on port `443` for networks that only allow HTTPS. In the lobby, **Test your connection** shows whether media goes over UDP, TCP, or a TURN relay. See [LK restrictive networks](../mirotalk-lk/deployment.md#restrictive-networks-turntls-optional).
+    **MiroTalk LK** falls back to TCP when UDP is blocked, which covers most networks. For networks that block both, it runs coturn too (the optional `turn` profile, or a coturn you already run), and LiveKit hands out short-lived credentials for it. In the lobby, **Test your connection** shows whether media goes over UDP, TCP, or a TURN relay. See [LK TURN relay](../mirotalk-lk/deployment.md#turn).
 
 ??? question "How do I set up a TURN server with coturn?"
 

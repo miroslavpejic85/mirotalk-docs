@@ -9,28 +9,28 @@ All settings are environment variables, read from `.env` in the project root. [`
 
 ## App
 
-| Variable           | Default            | Description                                                                                                                                                                    |
-| ------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `PORT` / `HOST`    | `3030` / `0.0.0.0` | HTTP listen address                                                                                                                                                            |
-| `NODE_ENV`         | `development`      | `production` enables caching & strict key checks                                                                                                                               |
-| `TRUST_PROXY`      | `false`            | Set `true` behind a reverse proxy (correct IPs and `https://`), or the proxy's addresses (e.g. `loopback, uniquelocal`, IPs or CIDRs) so only it is trusted                    |
-| `APP_BIND_ADDRESS` | `127.0.0.1`        | Address `docker-compose.yml` publishes the app's port on; `0.0.0.0` to reach it from other machines without the proxy                                                          |
-| `COMPOSE_PROFILES` | –                  | Optional services a plain `docker compose up -d` starts, comma-separated: `recording`, `captions`, `whisper` (see [Self-hosting](self-hosting.md#recording-and-live-captions)) |
+| Variable           | Default            | Description                                                                                                                                                                                                                   |
+| ------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT` / `HOST`    | `3030` / `0.0.0.0` | HTTP listen address                                                                                                                                                                                                           |
+| `NODE_ENV`         | `development`      | `production` enables caching & strict key checks                                                                                                                                                                              |
+| `TRUST_PROXY`      | `false`            | Set `true` behind a reverse proxy (correct IPs and `https://`), or the proxy's addresses (e.g. `loopback, uniquelocal`, IPs or CIDRs) so only it is trusted                                                                   |
+| `APP_BIND_ADDRESS` | `127.0.0.1`        | Address `docker-compose.yml` publishes the app's port on; `0.0.0.0` to reach it from other machines without the proxy                                                                                                         |
+| `COMPOSE_PROFILES` | –                  | Optional services a plain `docker compose up -d` starts, comma-separated: `recording`, `captions`, `whisper` (see [Self-hosting](self-hosting.md#recording-and-live-captions)), `turn` (see [TURN relay](deployment.md#turn)) |
 
 ## Home page
 
-| Variable          | Default | Description                                                                                                                                                                                          |
-| ----------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Variable          | Default | Description                                                                                                                                                                                       |
+| ----------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `LANDING_ENABLED` | `false` | `true` shows a home page at `/` (Start a meeting, Join by name or invite link, features, FAQ); invite links (`/?room=...`) still open the lobby, and leaving a meeting goes back to the home page |
-| `LANDING_SNOW`    | `true`  | Snow on the home page and a Santa hat on its logo from December 1 to January 6 (off when the system asks for reduced motion); `false` turns both off                                           |
+| `LANDING_SNOW`    | `true`  | Snow on the home page and a Santa hat on its logo from December 1 to January 6 (off when the system asks for reduced motion); `false` turns both off                                              |
 
 ## LiveKit (required)
 
-| Variable                                 | Default                  | Description                                                                                                         |
-| ---------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `LIVEKIT_URL`                            | `ws://localhost:7880`    | LiveKit URL **as seen by the browser** (`wss://` in prod)                                                           |
-| `LIVEKIT_API_URL`                        | `LIVEKIT_URL` as http(s) | LiveKit URL **as seen by the Node server** (server API)                                                             |
-| `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` | –                        | LiveKit credentials (secret ≥ 32 chars in prod)                                                                     |
+| Variable                                 | Default                  | Description                                                                                                                                                                       |
+| ---------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `LIVEKIT_URL`                            | `ws://localhost:7880`    | LiveKit URL **as seen by the browser** (`wss://` in prod)                                                                                                                         |
+| `LIVEKIT_API_URL`                        | `LIVEKIT_URL` as http(s) | LiveKit URL **as seen by the Node server** (server API)                                                                                                                           |
+| `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` | –                        | LiveKit credentials (secret ≥ 32 chars in prod)                                                                                                                                   |
 | `LIVEKIT_NODE_IP`                        | `127.0.0.1`              | Public IP announced by LiveKit (docker-compose), see [other devices](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/docs/development.md#testing-on-other-devices-ngrok) |
 
 ## Security
@@ -200,8 +200,14 @@ Off by default: one app instance keeps its state in memory. See [Scaling](scalin
 | `INSTANCE_ID`      | host name      | This instance's name in logs                                                                                                                 |
 | `APP_REPLICAS`     | `2`            | App instances `docker-compose.scale.yml` runs on one host                                                                                    |
 
-## TURN/TLS add-on (`docker-compose.turn.yml`)
+## TURN relay
 
-| Variable                                        | Default | Description                                                          |
-| ----------------------------------------------- | ------- | -------------------------------------------------------------------- |
-| `APP_DOMAIN` / `LIVEKIT_DOMAIN` / `TURN_DOMAIN` | –       | Domains for the optional TURN/TLS add-on (`docker-compose.turn.yml`) |
+Off by default. See [TURN relay](deployment.md#turn).
+
+| Variable                          | Default | Description                                                                                                                               |
+| --------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `TURN_DOMAIN`                     | –       | The TURN server LiveKit gives participants: the bundled coturn (`COMPOSE_PROFILES=turn`, which needs a certificate for it) or one you run |
+| `TURN_SECRET`                     | –       | Shared secret (coturn's `static-auth-secret`): LiveKit signs short-lived credentials with it                                              |
+| `TURN_USERNAME` / `TURN_PASSWORD` | –       | Instead of `TURN_SECRET`: the fixed user of a TURN server you already run                                                                 |
+| `TURN_PORT`                       | `3478`  | TURN over UDP and TCP                                                                                                                     |
+| `TURN_TLS_PORT`                   | `5349`  | TURN over TLS                                                                                                                             |

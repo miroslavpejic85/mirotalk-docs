@@ -14,7 +14,7 @@ WEBHOOK_SECRET=<random string, ≥ 16 chars in production>  # e.g. openssl rand 
 # WEBHOOK_EVENTS=room.started,room.ended,recording.finished,stream.finished  # default: all
 ```
 
-LiveKit is the source of truth: it posts its `room_started`, `room_finished` and `egress_ended` events to the app (`POST /api/webhooks/livekit`, signed with the LiveKit API key), which turns them into the events below and forwards them to every URL. So meetings that close on their own (everyone left, `empty_timeout`) and recordings that stop with the meeting are reported too. The bundled setups already point LiveKit at the app (`livekit.yaml`, `docker-compose.turn.yml`, `docker-compose.dev.yml` and `npm run livekit:dev`); if you change `PORT`, change the URL in `livekit.yaml` too. With **LiveKit Cloud**, add `https://<your app>/api/webhooks/livekit` as a webhook in the project settings.
+LiveKit is the source of truth: it posts its `room_started`, `room_finished` and `egress_ended` events to the app (`POST /api/webhooks/livekit`, signed with the LiveKit API key), which turns them into the events below and forwards them to every URL. So meetings that close on their own (everyone left, `empty_timeout`) and recordings that stop with the meeting are reported too. The bundled setups already point LiveKit at the app (`livekit.yaml`, `docker-compose.dev.yml` and `npm run livekit:dev`); if you change `PORT`, change the URL in `livekit.yaml` too. With **LiveKit Cloud**, add `https://<your app>/api/webhooks/livekit` as a webhook in the project settings.
 
 Each event is a JSON `POST`:
 
