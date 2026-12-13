@@ -761,6 +761,24 @@ Need more than a quick answer? These guides cover the details.
 
     Media never passes through the app, so meetings in progress continue while app instances restart. Up to 100 participants per meeting by default (`room.max_participants` in `livekit.yaml`); use webinar mode for larger audiences. See the [LK scaling](../mirotalk-lk/scaling.md) guide.
 
+??? question "How many participants can MiroTalk LK handle?"
+
+    It depends on the server's CPU and bandwidth and on the kind of meeting, so there is no fixed number. LiveKit's [own benchmarks](https://docs.livekit.io/transport/self-hosting/benchmark/) on a 16-core server, for a **single room**, give a rough idea:
+
+    | Scenario                                | Participants     |
+    | --------------------------------------- | ---------------- |
+    | Video meeting, everyone publishing 720p | ~150             |
+    | Audio-only room, ~10 speakers           | ~3,000           |
+    | Livestream, 1 publisher                 | ~3,000 watchers  |
+
+    These are indicative: your own hardware, network, and video quality change them, so load-test with `lk load-test` before a big event.
+
+    - **Per-room cap:** `room.max_participants` in `livekit.yaml` (`100` by default) limits one meeting; raise it if your server can take it.
+    - **Many meetings:** a room lives on a single LiveKit node, so more nodes mean more meetings at the same time, not bigger ones.
+    - **Larger audiences:** use webinar mode, where most people only watch.
+
+    See the [LK scaling](../mirotalk-lk/scaling.md) guide.
+
 ---
 
 ## Updates & Maintenance
