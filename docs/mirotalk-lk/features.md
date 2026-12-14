@@ -18,6 +18,7 @@ description: Explore MiroTalk LK features: HD video, screen sharing, whiteboard,
 - Choose **Copy diagnostic report** after the connection test finishes to share its results with support. If the test stops early, the report includes the available results and marks missing measurements. Starting a new test clears the previous report.
 - ⚙️ Device settings (camera, microphone, speaker + test sound) in the lobby and during the meeting
 - 🌄 Virtual backgrounds (blur or one of 12 images) and AI noise suppression, powered by [Longpipe](https://github.com/sb2702/longpipe)
+- 📉 [Data saver](#data-saver) for slow or metered connections: video from others in low quality or off, your own video hidden from you, and a one-click hint when your connection gets poor
 - 🏠 Optional home page at `/` (`LANDING_ENABLED=true`), in both themes and all 19 languages: start a meeting, join by a meeting name or invite link, and read about the features, self-hosting and the FAQ; leaving a meeting, or clicking the logo in the lobby, goes back to it. Winter snow and a Santa hat from December 1 to January 6 (`LANDING_SNOW=false` turns them off)
 - 🔗 One-click invite links (`/?room=my-room`), with a "Your meeting's ready" card to share them when the host starts a meeting (including a QR code to join from a phone)
 - 📅 _Invite people_ (the Invite button in the meeting, the "Your meeting's ready" card, or _Schedule for later_ in the lobby without joining): the meeting link with copy and QR code, plus Add to calendar & send invitation. Pick the title, date, start time, duration and time zone, then download an `.ics` file, open a prefilled Google Calendar or Outlook event, copy the invitation, or email it to participants through your own email app (nothing is sent by the server). Without host sign-in, a meeting scheduled for later reminds you that whoever joins first becomes the host
@@ -102,6 +103,15 @@ Hosts and room access are covered in [Host controls & room access](host-controls
 - To add a background, drop a 1280×720 JPEG into `public/images/backgrounds/`, a 320×180 one with the same name into `thumbs/`, list it in `BACKGROUND_IMAGES` in [`public/js/features/media/effects.ts`](https://github.com/miroslavpejic85/mirotalk-lk/blob/main/public/js/features/media/effects.ts) and name it in `background.images` of every `public/locales/<language>/settings.json`.
 - Users can also **upload their own images** (JPG, PNG or WebP up to 10 MB, at most 6). They're resized to 1280×720 in the browser and kept in its IndexedDB, never sent to the server; the ✕ on a thumbnail deletes it.
 - `snowy-forest.jpg` comes from the [Longpipe demo](https://longpipe.dev/demo); the other images were AI-generated for this project.
+
+## Data saver
+
+For slow or metered connections (mobile data, weak Wi-Fi), **Settings** (in the lobby and during the meeting) has a **Data saver** section. It's off by default, only affects you, and is remembered in the browser.
+
+- **Video from others**: _Best quality_ (the default: each video at the size of its tile), _Low quality_ (never more than the smallest simulcast layer) or _Off_ (no video from others at all, only their sound; their tiles show their initials with _Video paused to save data_). Screen shares always show, at full quality. Video uses far more data than audio, so _Off_ saves the most.
+- **Hide my own video**: your tile shows your initials instead of your camera (_Self view hidden_). Others still see you; it saves your device's CPU and battery, and spares you from watching yourself.
+- When your own connection gets poor while you still receive video, a hint offers **Turn off video** in one click, once a meeting. You can turn video back on in Settings at any time.
+- It uses LiveKit's subscriptions: video turned off is unsubscribed, so the server stops sending it, and low quality caps the simulcast layer the server sends you. The video you send is unchanged.
 
 ## Languages
 
