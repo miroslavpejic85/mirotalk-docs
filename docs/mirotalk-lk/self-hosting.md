@@ -63,7 +63,8 @@ Open `http://localhost:3030`, then open the invite link in another tab or browse
 | `7881` | TCP      | yes                  | WebRTC media over TCP (fallback for networks without UDP) |
 | `7882` | UDP      | yes                  | WebRTC media (all calls, multiplexed on one port)         |
 | `3478` | UDP, TCP | with TURN            | TURN relay (coturn), for networks that block 7881 / 7882  |
-| `5349` | TCP      | with TURN            | TURN over TLS (coturn)                                    |
+| `5349` | TCP      | with TURN            | TURN over TLS (coturn, or LiveKit's own TURN server)      |
+| `443`  | UDP      | with LiveKit's TURN  | TURN over UDP (LiveKit's own TURN server)                 |
 | `3030` | TCP      | **no**               | The app, reached by Nginx on `127.0.0.1`                  |
 | `7880` | TCP      | **no**               | LiveKit API/WebSocket, reached by Nginx on `127.0.0.1`    |
 | `6379` | TCP      | **no**               | Redis, only on the Docker network                         |

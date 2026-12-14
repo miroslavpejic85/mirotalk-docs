@@ -182,4 +182,22 @@ How it works: with `TURN_DOMAIN` set, LiveKit gives each participant short-lived
 
 **Networks that only allow HTTPS** need TURN over TLS on port `443`, which Nginx already uses. Run coturn on a server or IP address of its own with `tls-listening-port=443` (see [Install Coturn](../coturn/installation.md)) and set `TURN_TLS_PORT=443`.
 
+### LiveKit's own TURN server { #livekit-turn }
+
+LiveKit has a TURN server built in. It's off by default and runs instead of coturn or beside it. It relays only to this LiveKit's media ports, so it can't be used to reach other hosts, and it needs no service of its own. `docker-compose.livekit-turn.yml` turns it on:
+
+1. Add a DNS record for its domain (e.g. `turn.example.com`) pointing at `LIVEKIT_NODE_IP`, and get a certificate for it as in step 2 above, with `--deploy-hook "docker restart mirotalk-lk-livekit"` (LiveKit reads the certificate when it starts; the restart briefly drops ongoing meetings, which reconnect).
+2. In `.env`:
+    ```ini
+    # keep the other compose files you use, e.g. docker-compose.scale.yml
+    COMPOSE_FILE=docker-compose.yml:docker-compose.livekit-turn.yml
+    LIVEKIT_TURN_DOMAIN=turn.example.com
+    ```
+3. Start it: `docker compose up -d`.
+4. Firewall: open `443/udp` and `5349/tcp`.
+
+It serves TURN over UDP on `443` (`LIVEKIT_TURN_UDP_PORT`; Nginx only uses TCP `443`, and networks that only allow web traffic often leave UDP `443` open), and TURN over TLS on `5349` (`LIVEKIT_TURN_TLS_PORT`).
+
+**Both at once:** keep `TURN_DOMAIN` (the bundled coturn or your own) and add LiveKit's. Participants get both and use whichever gets through. The bundled coturn already takes `5349`, so set `LIVEKIT_TURN_TLS_PORT` to another port (e.g. `5350`) and open that one. Both can share one domain and certificate.
+
 To see what a network allows, open the lobby there and click **Test your connection**: it shows whether media goes direct over UDP, over TCP or through the TURN relay, and whether the relay is reachable from there: it is tried whenever the server has one, even when it isn't needed, so a broken TURN setup shows up before someone behind a strict firewall needs it.

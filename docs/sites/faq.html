@@ -711,7 +711,7 @@
 <li><strong>TURN</strong> (Traversal Using Relays Around NAT): Acts as an intermediary to relay media traffic when a direct connection fails (e.g., behind restrictive firewalls or symmetric NATs).</li>
 </ul>
 <p>For production deployments, a <strong>TURN server</strong> is recommended to ensure connectivity for all users. See the <a href="/coturn/stun-turn/">STUN &amp; TURN</a> guide for more details.</p>
-<p><strong>MiroTalk LK</strong> falls back to TCP when UDP is blocked, which covers most networks. For networks that block both, it runs coturn too (the optional <code>turn</code> profile, or a coturn you already run), and LiveKit hands out short-lived credentials for it. In the lobby, <strong>Test your connection</strong> shows whether media goes over UDP, TCP, or a TURN relay. See <a href="/mirotalk-lk/deployment/#turn">LK TURN relay</a>.</p>
+<p><strong>MiroTalk LK</strong> falls back to TCP when UDP is blocked, which covers most networks. For networks that block both, it runs coturn too (the optional <code>turn</code> profile, or a coturn you already run), or LiveKit's own TURN server, or both, and LiveKit hands out short-lived credentials for them. In the lobby, <strong>Test your connection</strong> shows whether media goes over UDP, TCP, or a TURN relay. See <a href="/mirotalk-lk/deployment/#turn">LK TURN relay</a>.</p>
 <div class="answer-foot"><button class="copy" type="button" data-id="what-are-stun-and-turn-servers-and-why-do-i-need-them"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
 </details>
 <details class="qa" id="how-do-i-set-up-a-turn-server-with-coturn">

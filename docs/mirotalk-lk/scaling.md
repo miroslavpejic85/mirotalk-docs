@@ -147,7 +147,7 @@ LiveKit nodes that share a Redis form a cluster on their own: each new room is p
 3. Point the app at the load balancer: `LIVEKIT_URL=wss://livekit.example.com` and `LIVEKIT_API_URL=https://livekit.example.com` (or an internal address of the load balancer). Every node answers the server API for every room.
 4. Scale down by stopping nodes with `SIGTERM`: LiveKit drains them, keeping their meetings running and placing new ones on other nodes until they're empty.
 
-For a [TURN relay](deployment.md#turn), point every node at the same coturn (`TURN_DOMAIN`, `TURN_SECRET`) and allow it to relay to each node's public IP (`allowed-peer-ip`), or run one per node.
+For a [TURN relay](deployment.md#turn), point every node at the same coturn (`TURN_DOMAIN`, `TURN_SECRET`) and allow it to relay to each node's public IP (`allowed-peer-ip`), or run one per node. [LiveKit's own TURN server](deployment.md#livekit-turn) runs on each node and relays only to it: give every node its own TURN domain.
 
 ### Several regions (optional)
 

@@ -211,3 +211,6 @@ Off by default. See [TURN relay](deployment.md#turn).
 | `TURN_USERNAME` / `TURN_PASSWORD` | –       | Instead of `TURN_SECRET`: the fixed user of a TURN server you already run                                                                 |
 | `TURN_PORT`                       | `3478`  | TURN over UDP and TCP                                                                                                                     |
 | `TURN_TLS_PORT`                   | `5349`  | TURN over TLS                                                                                                                             |
+| `LIVEKIT_TURN_DOMAIN`             | –       | LiveKit's own TURN server, with `docker-compose.livekit-turn.yml` in `COMPOSE_FILE` (see [LiveKit's own TURN server](deployment.md#livekit-turn)): its domain, which needs a certificate |
+| `LIVEKIT_TURN_UDP_PORT`           | `443`   | LiveKit's TURN over UDP                                                                                                                   |
+| `LIVEKIT_TURN_TLS_PORT`           | `5349`  | LiveKit's TURN over TLS (another port, e.g. `5350`, beside the bundled coturn)                                                           |
