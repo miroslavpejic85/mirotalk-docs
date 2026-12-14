@@ -46,7 +46,7 @@ description: Explore MiroTalk LK features: HD video, screen sharing, whiteboard,
 - 🤫 "You're muted" reminder when you talk with your microphone muted
 - 🌍 19 languages (English, Spanish, Brazilian Portuguese, French, German, Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Arabic with a right-to-left layout, Hindi, Bengali, Indonesian, Vietnamese, Simplified Chinese, Japanese, Korean), picked from the browser or chosen in the lobby / Settings
 - 🔄 Switch camera on phones and tablets: one button (in the lobby and during the meeting) flips between the front and back camera
-- 📱 Responsive UI for desktop and mobile, keyboard shortcuts (`Ctrl/⌘+D` mic, `Ctrl/⌘+E` camera, `Ctrl+Alt+H` raise hand)
+- 📱 Responsive UI for desktop and mobile, keyboard shortcuts (`Ctrl/⌘+D` mic, `Ctrl/⌘+E` camera, `Ctrl+Alt+H` raise hand), and push-to-talk: while muted, hold `Space` to talk
 - ♿ Accessible: screen-reader labels, keyboard focus that never gets lost in dialogs and panels, WCAG AA colour contrast, and support for _Increase contrast_ and Windows High Contrast (see [Accessibility](#accessibility))
 - 🔒 Helmet CSP & security headers, rate-limited token endpoint, input validation, non-root Docker image
 
