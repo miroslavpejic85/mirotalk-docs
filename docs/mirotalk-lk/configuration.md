@@ -57,14 +57,15 @@ All settings are environment variables, read from `.env` in the project root. [`
 
 ## Single sign-on (OIDC)
 
-| Variable                                | Default                | Description                                                                                                |
-| --------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `OIDC_ISSUER`                           | –                      | Single sign-on for hosts (OpenID Connect), see [single sign-on](host-controls.md#single-sign-on-oidc)      |
-| `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | –                      | The app's client at the provider (no secret for a public client, which then relies on PKCE)                |
-| `OIDC_ALLOWED_USERS`                    | –                      | Required with `OIDC_ISSUER`: `alice@example.com,@example.com,...` (`@domain` = whole domain, `*` = anyone) |
-| `OIDC_PROVIDER_NAME`                    | `SSO`                  | Shown on the button: _Sign in with …_                                                                      |
-| `OIDC_SCOPES`                           | `openid email profile` | Scopes requested from the provider                                                                         |
-| `OIDC_REDIRECT_URL`                     | page origin + callback | `https://<app>/api/auth/oidc/callback`, if the app can't tell its public URL                               |
+| Variable                                | Default                | Description                                                                                                                              |
+| --------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `OIDC_ISSUER`                           | –                      | Single sign-on for hosts (OpenID Connect), see [single sign-on](host-controls.md#single-sign-on-oidc)                                    |
+| `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | –                      | The app's client at the provider (no secret for a public client, which then relies on PKCE)                                              |
+| `OIDC_ALLOWED_USERS`                    | –                      | Required with `OIDC_ISSUER`: `alice@example.com,@example.com,...` (`@domain` = whole domain, `*` = anyone)                               |
+| `OIDC_PROVIDER_NAME`                    | `SSO`                  | Shown on the button: _Sign in with …_                                                                                                    |
+| `OIDC_SCOPES`                           | `openid email profile` | Scopes requested from the provider                                                                                                       |
+| `OIDC_REDIRECT_URL`                     | page origin + callback | `https://<app>/api/auth/oidc/callback`, if the app can't tell its public URL                                                             |
+| `OIDC_AVATARS`                          | `true`                 | Show signed-in hosts' pictures (the provider's, else their email's Gravatar), see [single sign-on](host-controls.md#single-sign-on-oidc) |
 
 ## Meetings
 
