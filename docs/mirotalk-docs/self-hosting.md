@@ -125,6 +125,7 @@ Install the permanent compatibility redirects supplied by this repository:
 
 ```bash
 sudo install -m 0644 /root/mirotalk-docs/deploy/nginx/redirects.conf /etc/nginx/snippets/mirotalk-docs-redirects.conf
+sudo install -m 0644 /root/mirotalk-docs/deploy/nginx/error-pages.conf /etc/nginx/snippets/mirotalk-docs-error-pages.conf
 ```
 
 Add the following:
@@ -147,6 +148,9 @@ server {
 
     # Preserve established public documentation URLs.
     include /etc/nginx/snippets/mirotalk-docs-redirects.conf;
+
+    # Serve the branded documentation 404 page for missing URLs.
+    include /etc/nginx/snippets/mirotalk-docs-error-pages.conf;
 
     # Disable caching for HTML files to always serve the latest content
     location ~* \.html$ {

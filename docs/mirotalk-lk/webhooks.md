@@ -1,20 +1,20 @@
 ---
 title: MiroTalk LK Webhooks
-description: Receive signed MiroTalk LK webhooks for room.started, room.ended, recording.finished, and stream.finished events.
+description: Receive signed MiroTalk LK webhooks for room.started, room.ended, participant.joined, participant.left, recording.finished, and stream.finished events.
 ---
 
 # MiroTalk LK webhooks
 
-The app can notify other systems (CRM, billing, chat bots, automation tools...) when a meeting **starts** or **ends**, when a **recording is finished** and when a **live stream ends**. Set the receiving URLs in `.env`:
+The app can notify other systems (CRM, billing, chat bots, automation tools...) when a meeting **starts** or **ends**, when someone **joins** or **leaves** it, when a **recording is finished** and when a **live stream ends**. Set the receiving URLs in `.env`:
 
 ```bash
 # .env
 WEBHOOK_URLS=https://example.com/hooks/mirotalk          # comma-separated
 WEBHOOK_SECRET=<random string, ≥ 16 chars in production>  # e.g. openssl rand -hex 32
-# WEBHOOK_EVENTS=room.started,room.ended,recording.finished,stream.finished  # default: all
+# WEBHOOK_EVENTS=room.started,room.ended,recording.finished,stream.finished  # default: all but participant.*
 ```
 
-LiveKit is the source of truth: it posts its `room_started`, `room_finished` and `egress_ended` events to the app (`POST /api/webhooks/livekit`, signed with the LiveKit API key), which turns them into the events below and forwards them to every URL. So meetings that close on their own (everyone left, `empty_timeout`) and recordings that stop with the meeting are reported too. The bundled setups already point LiveKit at the app (`livekit.yaml`, `docker-compose.dev.yml` and `npm run livekit:dev`); if you change `PORT`, change the URL in `livekit.yaml` too. With **LiveKit Cloud**, add `https://<your app>/api/webhooks/livekit` as a webhook in the project settings.
+LiveKit is the source of truth: it posts its `room_started`, `room_finished`, `participant_joined`, `participant_left` and `egress_ended` events to the app (`POST /api/webhooks/livekit`, signed with the LiveKit API key), which turns them into the events below and forwards them to every URL. So meetings that close on their own (everyone left, `empty_timeout`) and recordings that stop with the meeting are reported too. The bundled setups already point LiveKit at the app (`livekit.yaml`, `docker-compose.dev.yml` and `npm run livekit:dev`); if you change `PORT`, change the URL in `livekit.yaml` too. A `livekit.yaml` of your own from before the [attendance report](host-controls.md#attendance-report) needs `participant_joined` and `participant_left` added to its `include_events`. With **LiveKit Cloud**, add `https://<your app>/api/webhooks/livekit` as a webhook in the project settings.
 
 Each event is a JSON `POST`:
 
@@ -27,6 +27,14 @@ Each event is a JSON `POST`:
 { "id": "EV_…", "event": "room.ended", "timestamp": "2026-01-01T10:45:00.000Z",
   "room": { "name": "team-sync", "sid": "RM_…", "startedAt": "2026-01-01T10:00:00.000Z",
             "endedAt": "2026-01-01T10:45:00.000Z", "duration": 2700 } }
+
+// participant.joined / participant.left (sent only if WEBHOOK_EVENTS lists them: a big meeting has many;
+// sid is the participant's session, new each time they join; role is "host", "cohost" or null;
+// leftAt and duration, in seconds, only in participant.left). Recorders and the captions agent aren't included.
+{ "id": "EV_…", "event": "participant.left", "timestamp": "2026-01-01T10:40:00.000Z",
+  "room": { "name": "team-sync", "sid": "RM_…" },
+  "participant": { "sid": "PA_…", "identity": "alice-1a2b", "name": "Alice", "role": "cohost",
+                   "joinedAt": "2026-01-01T10:02:00.000Z", "leftAt": "2026-01-01T10:40:00.000Z", "duration": 2280 } }
 
 // recording.finished (method: server = LiveKit Egress, client = recorded in the host's browser and uploaded;
 // status: complete, failed, aborted or limit_reached, or partial for an upload cut short;

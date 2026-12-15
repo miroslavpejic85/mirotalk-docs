@@ -140,7 +140,7 @@ LiveKit nodes that share a Redis form a cluster on their own: each new room is p
         urls:
             - https://meet.example.com/api/webhooks/livekit
         filter_params:
-            include_events: [room_started, room_finished, egress_ended]
+            include_events: [room_started, room_finished, participant_joined, participant_left, egress_ended]
     ```
     Each node needs a public IP with `7881/tcp` and `7882/udp` open, since media goes straight to the node hosting the room.
 2. Put a load balancer for `livekit.example.com` in front of the nodes' port `7880` (HTTPS and WebSocket upgrades, long idle timeouts), with a health check on `/`.

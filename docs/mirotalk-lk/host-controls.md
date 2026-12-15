@@ -126,6 +126,16 @@ Hosts can also sign in with your organization's accounts through any OpenID Conn
 - The sign-in uses the authorization code flow with PKCE, `state` and `nonce`, kept in a signed cookie for 10 minutes; nothing is stored on the server, and the provider's settings are discovered when the first host signs in.
 - Behind a reverse proxy set `TRUST_PROXY=true` so the app knows its public `https://` URL, or set `OIDC_REDIRECT_URL` to the exact redirect URI. Plain `http://` issuers (e.g. a local Keycloak) are accepted outside production only.
 
+## Attendance report
+
+Hosts and co-hosts can download who joined and left the meeting, and when, as a CSV file (opens in Excel, Numbers or Google Sheets): from the People panel's **⋯ More actions → Download attendance** during the meeting, and from the lobby's **Download attendance** once they've left it.
+
+- One row per visit: name, role (host or co-host), when they joined and left (in your time zone) and for how long. Someone who left and came back has a row for each visit; someone still in the meeting has no time they left yet.
+- It comes from LiveKit's `participant_joined` / `participant_left` [webhooks](webhooks.md), which the bundled `livekit.yaml` already sends to the app (a `livekit.yaml` of your own needs both in its `include_events`). Recorders and the captions agent aren't listed.
+- Each meeting has its own report, kept for a day after the last change (in the app's memory, or in Redis with [`SCALING_MODE=distributed`](scaling.md)). Only the meeting's hosts and co-hosts get it: as they were when they left, or are now while still in it.
+- To send people joining and leaving to your own systems as they happen, add `participant.joined` and `participant.left` to `WEBHOOK_EVENTS`.
+- `ATTENDANCE_ENABLED=false` turns it off: nothing is kept and the buttons don't show.
+
 ## Meeting time limit (optional)
 
 The header shows how long the meeting has been running, counted from when it started (so it's the same for everyone, including people who join later). To cap how long a meeting can last, set `MAX_MEETING_MINUTES`:

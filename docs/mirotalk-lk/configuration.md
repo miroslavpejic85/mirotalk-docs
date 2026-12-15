@@ -136,11 +136,17 @@ All settings are environment variables, read from `.env` in the project root. [`
 
 ## Webhooks
 
-| Variable         | Default | Description                                                           |
-| ---------------- | ------- | --------------------------------------------------------------------- |
-| `WEBHOOK_URLS`   | –       | Comma-separated URLs that get [webhooks](webhooks.md)                 |
-| `WEBHOOK_SECRET` | –       | Signs webhooks (`X-MiroTalk-Signature`); ≥ 16 chars in prod           |
-| `WEBHOOK_EVENTS` | all     | `room.started`, `room.ended`, `recording.finished`, `stream.finished` |
+| Variable         | Default                 | Description                                                                                                     |
+| ---------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `WEBHOOK_URLS`   | –                       | Comma-separated URLs that get [webhooks](webhooks.md)                                                           |
+| `WEBHOOK_SECRET` | –                       | Signs webhooks (`X-MiroTalk-Signature`); ≥ 16 chars in prod                                                     |
+| `WEBHOOK_EVENTS` | all but `participant.*` | `room.started`, `room.ended`, `participant.joined`, `participant.left`, `recording.finished`, `stream.finished` |
+
+## Attendance report
+
+| Variable             | Default | Description                                                                                                                    |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `ATTENDANCE_ENABLED` | `true`  | Hosts and co-hosts can download who joined and left as a CSV file, see [Attendance report](host-controls.md#attendance-report) |
 
 ## Metrics
 

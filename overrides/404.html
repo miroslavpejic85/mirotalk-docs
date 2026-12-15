@@ -1,0 +1,41 @@
+{% extends "main.html" %}
+
+{% block htmltitle %}
+  <title>Page not found - {{ config.site_name }}</title>
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta name="robots" content="noindex">
+  <style>
+    .mt-404 { text-align: center; padding: 3rem 0 2rem; }
+    .mt-404__code { font-size: 5rem; font-weight: 800; line-height: 1; margin: 0; color: var(--md-accent-fg-color); }
+    .mt-404 h1 { margin: 1rem 0 0.5rem; }
+    .mt-404__lead { max-width: 34rem; margin: 0 auto 1.5rem; color: var(--md-default-fg-color--light); }
+    .mt-404__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 2rem; }
+    .mt-404__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; max-width: 44rem; margin: 0 auto; text-align: left; }
+    .mt-404__links a { display: block; padding: 0.8rem 1rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.5rem; }
+    .mt-404__links a:hover { border-color: var(--md-accent-fg-color); }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div class="mt-404">
+    <p class="mt-404__code">404</p>
+    <h1>Page not found</h1>
+    <p class="mt-404__lead">
+      The page you are looking for may have been moved, renamed, or no longer exists.
+      Try the search above or jump to one of the sections below.
+    </p>
+    <div class="mt-404__actions">
+      <a class="md-button md-button--primary" href="{{ config.site_url }}">Back to documentation home</a>
+      <a class="md-button" href="{{ config.site_url }}faq/">Read the FAQ</a>
+    </div>
+    <div class="mt-404__links">
+      <a href="{{ config.site_url }}overview/">Product overview</a>
+      <a href="{{ config.site_url }}self-host/">Self-hosting</a>
+      <a href="{{ config.site_url }}license/">Licensing</a>
+      <a href="{{ config.site_url }}about/">About MiroTalk</a>
+    </div>
+  </div>
+{% endblock %}
