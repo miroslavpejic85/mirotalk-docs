@@ -155,6 +155,7 @@ Do not use a single universal server-size estimate for every deployment. Test th
         - [C2C iframe demo](https://codepen.io/Miroslav-Pejic/pen/ExOgNbJ)
         - [BRO iframe demo](https://codepen.io/Miroslav-Pejic/pen/OJaRbZg)
         - [WEB iframe demo](https://codepen.io/Miroslav-Pejic/pen/jOQMVxx)
+        - [LK iframe demo](https://codepen.io/editor/Miroslav-Pejic/pen/01a27fee-8a1a-7a72-8524-13063d191dbd)
         - [React integration demo](https://codepen.io/Miroslav-Pejic/pen/QWzmGaZ)
         - [SFU widget demo](https://codepen.io/Miroslav-Pejic/pen/LEpzGXO)
         - [P2P widget demo](https://codepen.io/Miroslav-Pejic/pen/Byowjvb)

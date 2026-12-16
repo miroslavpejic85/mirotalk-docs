@@ -53,6 +53,7 @@ MiroTalk communication products can be embedded with iframes, direct links, and 
 | BRO | [View on CodePen](https://codepen.io/Miroslav-Pejic/pen/OJaRbZg) |
 | WEB | [View on CodePen](https://codepen.io/Miroslav-Pejic/pen/jOQMVxx) |
 | CME | [View on CodePen](https://codepen.io/Miroslav-Pejic/pen/empeGYJ) |
+| LK | [View on CodePen](https://codepen.io/editor/Miroslav-Pejic/pen/01a27fee-8a1a-7a72-8524-13063d191dbd) |
 | React | [View on CodePen](https://codepen.io/Miroslav-Pejic/pen/QWzmGaZ) |
 | Flutter | [View example](../utility/quick-custom-integration.md#flutter-web) |
 

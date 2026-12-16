@@ -31,6 +31,8 @@ The origins are added to the Content-Security-Policy's `frame-ancestors`. `X-Fra
 ></iframe>
 ```
 
+Try it live: the [MiroTalk LK iframe demo on CodePen](https://codepen.io/editor/Miroslav-Pejic/pen/01a27fee-8a1a-7a72-8524-13063d191dbd).
+
 Guests can join as usual. Host sign-in (`HOST_USERS` / OIDC) uses a `SameSite=Lax` cookie, which browsers don't send inside an iframe on another site, and most sign-in providers can't be shown in an iframe. So meetings that need a signed-in host should be started outside the iframe.
 
 ## Embed API
