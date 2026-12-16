@@ -15,6 +15,12 @@ By default only the app's own site can show it in an `<iframe>`. To put meetings
 EMBED_ALLOWED_ORIGINS=https://app.example.com,https://crm.example.com
 ```
 
+A leading `*.` allows every subdomain of a site, for apps that show the iframe from a host that changes. CodePen, for example, runs each preview on a new `*.codepen.dev` host, inside `codepen.io`, and every page above the iframe must be allowed:
+
+```bash
+EMBED_ALLOWED_ORIGINS=https://codepen.io,https://*.codepen.dev
+```
+
 The origins are added to the Content-Security-Policy's `frame-ancestors`. `X-Frame-Options` is left out because it can't list origins. In the other app, let the iframe use the camera, microphone and screen sharing:
 
 ```html

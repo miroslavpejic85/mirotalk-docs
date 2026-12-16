@@ -44,7 +44,7 @@ All settings are environment variables, read from `.env` in the project root. [`
 
 | Variable                | Default       | Description                                                                                                                                         |
 | ----------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EMBED_ALLOWED_ORIGINS` | – (this site) | Comma-separated origins that may show the app in an `<iframe>`, see [Integration](integration.md#iframe)                                            |
+| `EMBED_ALLOWED_ORIGINS` | – (this site) | Comma-separated origins that may show the app in an `<iframe>` (`https://*.example.com` for any subdomain), see [Integration](integration.md#iframe) |
 | `WIDGET_ONLINE_ROOMS`   | – (none)      | Comma-separated rooms the [support widget](integration.md#show-when-your-team-is-online) may ask about, from any site: is a host or co-host in them |
 
 ## Host sign-in
