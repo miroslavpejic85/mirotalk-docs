@@ -180,6 +180,9 @@ body  {
 [data-theme='light'] :is(.feature-card:hover, .app-card:hover) {
   box-shadow: var(--shadow-md);
 }
+[data-theme='light'] .app-card__shot img {
+  filter: drop-shadow(0 12px 18px rgba(23,32,51,0.18));
+}
 [data-theme='light'] .hero__glow {
   background: radial-gradient(ellipse, rgba(79,70,229,0.20) 0%, rgba(124,58,237,0.10) 40%, transparent 68%);
 }
@@ -634,14 +637,81 @@ summary:focus-visible {
   border-radius: var(--radius-lg);
   overflow: hidden;
   transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  display: flex;
+  flex-direction: column;
 }
 .app-card:hover {
   border-color: rgba(79,70,229,0.45);
   box-shadow: 0 18px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(79,70,229,0.18);
   transform: translateY(-5px);
 }
-.app-card__mockup  { padding: 16px 16px 0; }
-.app-card__content { padding: 20px 20px 26px; }
+.app-card__shot {
+  aspect-ratio: 16 / 9;
+  padding: 14px 16px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse 75% 70% at 50% 40%, rgba(79,70,229,0.16), transparent 72%);
+  border-bottom: 1px solid var(--border);
+}
+.app-card__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,0.45));
+  transition: transform 0.35s;
+}
+.app-card:hover .app-card__shot img { transform: scale(1.03); }
+.app-card__content {
+  padding: 20px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.app-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.app-card__meta .app-card__tag { margin-bottom: 0; }
+.app-card__num {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+}
+.app-card__points {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  flex: 1;
+  align-content: start;
+}
+.app-card__points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+.app-card__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+.app-card__demo {
+  font-size: 12px;
+  color: var(--text-3);
+  margin: -6px 0 14px;
+}
 .app-card__tag {
   display: inline-block;
   padding: 3px 10px;
@@ -1372,19 +1442,16 @@ details[open] summary::after { transform: rotate(45deg); }
 
     <!-- SFU -->
     <div class="app-card">
-      <div class="app-card__mockup">
-        <div class="mockup">
-          <div class="mockup__bar">
-            <div class="mockup__dots"><div class="mockup__dot"></div><div class="mockup__dot"></div><div class="mockup__dot"></div></div>
-            <div class="mockup__url">sfu.mirotalk.com</div>
-          </div>
-          <div class="mockup__body"><img src="../images/sites/ultimate-sfu.webp" alt="MiroTalk SFU conference interface" width="1366" height="612" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
+      <div class="app-card__shot"><img src="../images/mirotalk/sfu.png" alt="MiroTalk SFU group meeting on desktop and mobile" width="1280" height="720" loading="lazy" decoding="async" /></div>
       <div class="app-card__content">
-        <span class="app-card__tag">Scalable Conferencing</span>
+        <div class="app-card__meta"><span class="app-card__num">01</span><span class="app-card__tag">Scalable Conferencing</span></div>
         <h3 class="app-card__name">MiroTalk SFU</h3>
         <p class="app-card__desc">Mediasoup-powered SFU architecture for high-quality multi-user meetings at scale.</p>
+        <ul class="app-card__points">
+          <li>Multi-user meetings &amp; webinars</li>
+          <li>Recording, transcription &amp; RTMP</li>
+          <li>Whiteboard, editor &amp; breakout rooms</li>
+        </ul>
         <div class="app-card__actions">
           <a href="https://sfu.mirotalk.com" target="_blank" rel="noopener noreferrer" class="app-card__link">Live Demo ↗</a>
           <a href="../mirotalk-sfu/" class="app-card__link">About →</a>
@@ -1394,19 +1461,16 @@ details[open] summary::after { transform: rotate(45deg); }
 
     <!-- LK -->
     <div class="app-card">
-      <div class="app-card__mockup">
-        <div class="mockup">
-          <div class="mockup__bar">
-            <div class="mockup__dots"><div class="mockup__dot"></div><div class="mockup__dot"></div><div class="mockup__dot"></div></div>
-            <div class="mockup__url">lk.miro.talk</div>
-          </div>
-          <div class="mockup__body"><img src="../images/sites/ultimate-lk.webp" alt="MiroTalk LK group meeting interface powered by LiveKit" width="1366" height="612" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
+      <div class="app-card__shot"><img src="../images/mirotalk/lk.png" alt="MiroTalk LK meeting powered by LiveKit on desktop and mobile" width="1280" height="720" loading="lazy" decoding="async" /></div>
       <div class="app-card__content">
-        <span class="app-card__tag">LiveKit Meetings</span>
+        <div class="app-card__meta"><span class="app-card__num">02</span><span class="app-card__tag">LiveKit Meetings</span></div>
         <h3 class="app-card__name">MiroTalk LK</h3>
         <p class="app-card__desc">LiveKit-powered group meetings and webinars with whiteboard, recording, live streaming, and captions.</p>
+        <ul class="app-card__points">
+          <li>Host controls &amp; waiting room</li>
+          <li>Recording, RTMP &amp; live captions</li>
+          <li>Optional end-to-end encryption</li>
+        </ul>
         <div class="app-card__actions">
           <a href="https://lk.miro.talk" target="_blank" rel="noopener noreferrer" class="app-card__link">Live Demo ↗</a>
           <a href="../mirotalk-lk/" class="app-card__link">About →</a>
@@ -1416,19 +1480,16 @@ details[open] summary::after { transform: rotate(45deg); }
 
     <!-- P2P -->
     <div class="app-card">
-      <div class="app-card__mockup">
-        <div class="mockup">
-          <div class="mockup__bar">
-            <div class="mockup__dots"><div class="mockup__dot"></div><div class="mockup__dot"></div><div class="mockup__dot"></div></div>
-            <div class="mockup__url">p2p.mirotalk.com</div>
-          </div>
-          <div class="mockup__body"><img src="../images/sites/ultimate-p2p.webp" alt="MiroTalk P2P conference interface" width="1366" height="612" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
+      <div class="app-card__shot"><img src="../images/mirotalk/p2p.png" alt="MiroTalk P2P meeting on desktop and mobile" width="1280" height="720" loading="lazy" decoding="async" /></div>
       <div class="app-card__content">
-        <span class="app-card__tag">Peer-to-Peer</span>
+        <div class="app-card__meta"><span class="app-card__num">03</span><span class="app-card__tag">Peer-to-Peer</span></div>
         <h3 class="app-card__name">MiroTalk P2P</h3>
         <p class="app-card__desc">Low-latency calls with built-in collaboration, screen sharing, and file transfer.</p>
+        <ul class="app-card__points">
+          <li>Low-latency browser-to-browser</li>
+          <li>Screen sharing, chat &amp; files</li>
+          <li>Built-in collaboration</li>
+        </ul>
         <div class="app-card__actions">
           <a href="https://p2p.mirotalk.com" target="_blank" rel="noopener noreferrer" class="app-card__link">Live Demo ↗</a>
           <a href="../mirotalk-p2p/" class="app-card__link">About →</a>
@@ -1438,19 +1499,16 @@ details[open] summary::after { transform: rotate(45deg); }
 
     <!-- C2C -->
     <div class="app-card">
-      <div class="app-card__mockup">
-        <div class="mockup">
-          <div class="mockup__bar">
-            <div class="mockup__dots"><div class="mockup__dot"></div><div class="mockup__dot"></div><div class="mockup__dot"></div></div>
-            <div class="mockup__url">c2c.mirotalk.com</div>
-          </div>
-          <div class="mockup__body"><img src="../images/sites/ultimate-c2c.webp" alt="MiroTalk C2C video call interface" width="1366" height="612" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
+      <div class="app-card__shot"><img src="../images/mirotalk/c2c.png" alt="MiroTalk C2C one-to-one call on desktop and mobile" width="1280" height="720" loading="lazy" decoding="async" /></div>
       <div class="app-card__content">
-        <span class="app-card__tag">Private 1-to-1</span>
+        <div class="app-card__meta"><span class="app-card__num">04</span><span class="app-card__tag">Private 1-to-1</span></div>
         <h3 class="app-card__name">MiroTalk C2C</h3>
         <p class="app-card__desc">Ideal for support, telehealth, and consulting. Secure and private by design.</p>
+        <ul class="app-card__points">
+          <li>Private 1-to-1 video calls</li>
+          <li>Screen sharing &amp; chat</li>
+          <li>Clean, distraction-free UI</li>
+        </ul>
         <div class="app-card__actions">
           <a href="https://c2c.mirotalk.com" target="_blank" rel="noopener noreferrer" class="app-card__link">Live Demo ↗</a>
           <a href="../mirotalk-c2c/" class="app-card__link">About →</a>
@@ -1460,19 +1518,16 @@ details[open] summary::after { transform: rotate(45deg); }
 
     <!-- RND -->
     <div class="app-card">
-      <div class="app-card__mockup">
-        <div class="mockup">
-          <div class="mockup__bar">
-            <div class="mockup__dots"><div class="mockup__dot"></div><div class="mockup__dot"></div><div class="mockup__dot"></div></div>
-            <div class="mockup__url">rnd.mirotalk.com</div>
-          </div>
-          <div class="mockup__body"><img src="../images/sites/ultimate-rnd.webp" alt="MiroTalk RND random one-to-one matching interface" width="1456" height="632" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
+      <div class="app-card__shot"><img src="../images/mirotalk/rnd.png" alt="MiroTalk RND random matching on desktop and mobile" width="1280" height="720" loading="lazy" decoding="async" /></div>
       <div class="app-card__content">
-        <span class="app-card__tag">Random Matching</span>
+        <div class="app-card__meta"><span class="app-card__num">05</span><span class="app-card__tag">Random Matching</span></div>
         <h3 class="app-card__name">MiroTalk RND</h3>
         <p class="app-card__desc">Fast random one-to-one matching for spontaneous conversations with a simple queue-and-match flow.</p>
+        <ul class="app-card__points">
+          <li>Instant random 1-to-1 matching</li>
+          <li>One click to the next partner</li>
+          <li>Private in-call chat</li>
+        </ul>
         <div class="app-card__actions">
           <a href="https://rnd.mirotalk.com" target="_blank" rel="noopener noreferrer" class="app-card__link">Live Demo ↗</a>
           <a href="../mirotalk-rnd/" class="app-card__link">About →</a>
@@ -1480,43 +1535,18 @@ details[open] summary::after { transform: rotate(45deg); }
       </div>
     </div>
 
-    <!-- CME -->
-    <div class="app-card">
-      <div class="app-card__mockup">
-        <div class="mockup">
-          <div class="mockup__bar">
-            <div class="mockup__dots"><div class="mockup__dot"></div><div class="mockup__dot"></div><div class="mockup__dot"></div></div>
-            <div class="mockup__url">cme.mirotalk.com</div>
-          </div>
-          <div class="mockup__body"><img src="../images/sites/cme-call-me.webp" alt="MiroTalk CME click-to-call interface" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
-      <div class="app-card__content">
-        <span class="app-card__tag">Click-to-Call</span>
-        <h3 class="app-card__name">MiroTalk CME</h3>
-        <p class="app-card__desc">One click to call anyone in the room. Unlimited rooms and users, with no installs or signups.</p>
-        <div class="app-card__actions">
-          <a href="https://cme.mirotalk.com" target="_blank" rel="noopener noreferrer" class="app-card__link">Live Demo ↗</a>
-          <a href="../mirotalk-cme/" class="app-card__link">About →</a>
-        </div>
-      </div>
-    </div>
-
     <!-- BRO -->
     <div class="app-card">
-      <div class="app-card__mockup">
-        <div class="mockup">
-          <div class="mockup__bar">
-            <div class="mockup__dots"><div class="mockup__dot"></div><div class="mockup__dot"></div><div class="mockup__dot"></div></div>
-            <div class="mockup__url">bro.mirotalk.com</div>
-          </div>
-          <div class="mockup__body"><img src="../images/sites/ultimate-bro.webp" alt="MiroTalk BRO broadcasting interface" width="1362" height="612" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
+      <div class="app-card__shot"><img src="../images/mirotalk/bro.png" alt="MiroTalk BRO broadcaster and viewer interfaces" width="1280" height="720" loading="lazy" decoding="async" /></div>
       <div class="app-card__content">
-        <span class="app-card__tag">Live Broadcasting</span>
+        <div class="app-card__meta"><span class="app-card__num">06</span><span class="app-card__tag">Live Broadcasting</span></div>
         <h3 class="app-card__name">MiroTalk BRO</h3>
         <p class="app-card__desc">Sub-second WebRTC broadcasting for webinars, live events, and announcements.</p>
+        <ul class="app-card__points">
+          <li>One-to-many real-time streams</li>
+          <li>Broadcaster &amp; viewer roles</li>
+          <li>Live chat with your audience</li>
+        </ul>
         <div class="app-card__actions">
           <a href="https://bro.mirotalk.com" target="_blank" rel="noopener noreferrer" class="app-card__link">Live Demo ↗</a>
           <a href="../mirotalk-bro/" class="app-card__link">About →</a>
@@ -1524,22 +1554,38 @@ details[open] summary::after { transform: rotate(45deg); }
       </div>
     </div>
 
-    <!-- WEB -->
+    <!-- CME -->
     <div class="app-card">
-      <div class="app-card__mockup">
-        <div class="mockup">
-          <div class="mockup__bar">
-            <div class="mockup__dots"><div class="mockup__dot"></div><div class="mockup__dot"></div><div class="mockup__dot"></div></div>
-            <div class="mockup__url">webrtc.mirotalk.com</div>
-          </div>
-          <div class="mockup__body"><img src="../images/sites/ultimate-web.webp" alt="MiroTalk WEB scheduling dashboard" width="1362" height="612" loading="lazy" decoding="async" /></div>
+      <div class="app-card__shot"><img src="../images/mirotalk/cme.png" alt="MiroTalk CME click-to-call on desktop and mobile" width="1280" height="720" loading="lazy" decoding="async" /></div>
+      <div class="app-card__content">
+        <div class="app-card__meta"><span class="app-card__num">07</span><span class="app-card__tag">Click-to-Call</span></div>
+        <h3 class="app-card__name">MiroTalk CME</h3>
+        <p class="app-card__desc">One click to call anyone in the room. Unlimited rooms and users, with no installs or signups.</p>
+        <ul class="app-card__points">
+          <li>Click-to-call from any web page</li>
+          <li>See who is online</li>
+          <li>No install for visitors</li>
+        </ul>
+        <div class="app-card__actions">
+          <a href="https://cme.mirotalk.com" target="_blank" rel="noopener noreferrer" class="app-card__link">Live Demo ↗</a>
+          <a href="../mirotalk-cme/" class="app-card__link">About →</a>
         </div>
       </div>
+    </div>
+
+    <!-- WEB -->
+    <div class="app-card">
+      <div class="app-card__shot"><img src="../images/mirotalk/web.png" alt="MiroTalk WEB scheduling dashboard on desktop and mobile" width="1280" height="720" loading="lazy" decoding="async" /></div>
       <div class="app-card__content">
-        <span class="app-card__tag">Scheduling + Workspace</span>
+        <div class="app-card__meta"><span class="app-card__num">08</span><span class="app-card__tag">Scheduling + Workspace</span></div>
         <h3 class="app-card__name">MiroTalk WEB</h3>
         <p class="app-card__desc">Accounts, dashboards, scheduling, and unified module access in one portal.</p>
-        <p style="font-size: 12px; color: var(--text-3); margin-bottom: 14px;">Demo: demo@gmail.com &nbsp;/&nbsp; Demo@123</p>
+        <ul class="app-card__points">
+          <li>User accounts &amp; dashboards</li>
+          <li>Scheduling with invitations</li>
+          <li>Plans &amp; customer management</li>
+        </ul>
+        <p class="app-card__demo">Demo: demo@gmail.com &nbsp;/&nbsp; Demo@123</p>
         <div class="app-card__actions">
           <a href="https://webrtc.mirotalk.com" target="_blank" rel="noopener noreferrer" class="app-card__link">Live Demo ↗</a>
           <a href="../mirotalk-web/" class="app-card__link">About →</a>
@@ -1549,19 +1595,16 @@ details[open] summary::after { transform: rotate(45deg); }
 
     <!-- ADMIN -->
     <div class="app-card">
-      <div class="app-card__mockup">
-        <div class="mockup">
-          <div class="mockup__bar">
-            <div class="mockup__dots"><div class="mockup__dot"></div><div class="mockup__dot"></div><div class="mockup__dot"></div></div>
-            <div class="mockup__url">admin.mirotalk.com</div>
-          </div>
-          <div class="mockup__body"><img src="../images/sites/ultimate-admin.webp" alt="MiroTalk Admin management dashboard" width="1358" height="550" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
+      <div class="app-card__shot"><img src="../images/mirotalk/admin.png" alt="MiroTalk Admin dashboard login" width="3304" height="1898" loading="lazy" decoding="async" /></div>
       <div class="app-card__content">
-        <span class="app-card__tag">Platform Management</span>
+        <div class="app-card__meta"><span class="app-card__num">09</span><span class="app-card__tag">Platform Management</span></div>
         <h3 class="app-card__name">MiroTalk Admin</h3>
         <p class="app-card__desc">Manage instances, health checks, updates, and settings from one central panel.</p>
+        <ul class="app-card__points">
+          <li>Control all instances</li>
+          <li>One-click updates</li>
+          <li>Health checks &amp; settings</li>
+        </ul>
         <div class="app-card__actions">
           <a href="../mirotalk-admin/" class="app-card__link">About →</a>
         </div>
