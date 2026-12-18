@@ -1,6 +1,6 @@
 ---
 title: MiroTalk LK Live Captions
-description: Add live captions and an AI meeting summary to MiroTalk LK meetings with a LiveKit Agents worker using self-hosted Whisper, OpenAI, or Deepgram, and any OpenAI-compatible LLM.
+description: Add live captions, translated into everyone's language, and an AI meeting summary to MiroTalk LK meetings with a LiveKit Agents worker using self-hosted Whisper, OpenAI, or Deepgram, and any OpenAI-compatible LLM.
 ---
 
 # MiroTalk LK live captions
@@ -72,4 +72,19 @@ LLM_MODEL=gpt-4o-mini             # OpenAI, with LLM_API_KEY=sk-...
 - Long meetings: the LLM gets at most `SUMMARY_MAX_CHARS` of the transcript (32,000 by default, about 8,000 tokens); a longer one keeps its start and end. Ollama's default context is small: raise it (e.g. `OLLAMA_CONTEXT_LENGTH=16384`) or lower `SUMMARY_MAX_CHARS`.
 - A slow LLM (a large model on a CPU) can take a minute: `SUMMARY_TIMEOUT_S` (default `120`) is how long the agent waits. The summary is posted when it's ready; turning captions back on meanwhile starts a new agent.
 - The transcript goes to the LLM you choose, so with a cloud LLM let participants know where consent is required.
+
+## Translated captions
+
+Optional: everyone reads captions in **their own UI language** (the one picked in the language menu, or their browser's). Each browser tells the agent its language; the agent translates every finished line once per language in use, through the same OpenAI-compatible LLM as the [AI meeting summary](#ai-meeting-summary) (`LLM_*`), and sends each translation only to the people reading that language. It replaces the original line a moment later.
+
+```bash
+# .env (read by the captions agent)
+TRANSLATION_ENABLED=true
+LLM_MODEL=gpt-4o-mini             # or any OpenAI-compatible LLM, as for the summary
+```
+
+- People who read the language that was spoken get no translation. With `STT_LANGUAGE=auto` the agent uses the language the speech-to-text service detected, when it reports one; otherwise every line is translated, and the LLM leaves lines already in the reader's language as they are.
+- Lines still being spoken stay in the language spoken: only finished lines are translated. The downloaded transcript, the summary and the `transcript.ready` webhook keep what was said.
+- Each finished line costs one LLM request per language in use (other than the one spoken), at most 8 at a time. A small, fast model is enough; `TRANSLATION_TIMEOUT_S` (default `15`) is how long the agent waits for one. A line whose translation fails or comes too late stays in the original.
+- What's said goes to the LLM you choose, so with a cloud LLM let participants know where consent is required.
 

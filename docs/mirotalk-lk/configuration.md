@@ -134,11 +134,13 @@ All settings are environment variables, read from `.env` in the project root. [`
 | `WHISPER_URL`                    | `http://whisper:8000/v1`   | Self-hosted Whisper the agent uses when `STT_BASE_URL` is empty                                              |
 | `WHISPER_CPUS` / `WHISPER_IMAGE` | `2` / Speaches CPU image   | Self-hosted Whisper container CPU cap and image (docker-compose)                                             |
 | `SUMMARY_ENABLED`                | `false`                    | Agent: post an [AI meeting summary](captions.md#ai-meeting-summary) in the chat when captions are turned off |
-| `LLM_BASE_URL`                   | OpenAI                     | Agent: OpenAI-compatible API for the summary (e.g. `http://ollama:11434/v1`)                                 |
+| `LLM_BASE_URL`                   | OpenAI                     | Agent: OpenAI-compatible API for the summary and translations (e.g. `http://ollama:11434/v1`)                |
 | `LLM_API_KEY`                    | –                          | Agent: the LLM's API key (not needed for a self-hosted one)                                                  |
 | `LLM_MODEL`                      | `gpt-4o-mini`              | Agent: the LLM model (e.g. `llama3.1` on Ollama)                                                             |
 | `SUMMARY_TIMEOUT_S`              | `120`                      | Agent: how long to wait for the LLM (`5`–`600`)                                                              |
 | `SUMMARY_MAX_CHARS`              | `32000`                    | Agent: the longest transcript sent to the LLM (start and end kept)                                           |
+| `TRANSLATION_ENABLED`            | `false`                    | Agent: [translate captions](captions.md#translated-captions) into everyone's UI language with the LLM        |
+| `TRANSLATION_TIMEOUT_S`          | `15`                       | Agent: how long to wait for the LLM to translate a line (`1`–`120`)                                          |
 | `APP_URL`                        | `http://app:3030` (Docker) | Agent: the app as the agent reaches it, for the `transcript.ready` webhook                                   |
 
 ## Webhooks
