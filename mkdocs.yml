@@ -52,6 +52,7 @@ nav:
       - WEB integration: mirotalk-web/integration.md
     - Direct join:
       - SFU room links: mirotalk-sfu/join-room.md
+      - LK room links: mirotalk-lk/join-room.md
       - P2P room links: mirotalk-p2p/join-room.md
       - C2C room links: mirotalk-c2c/join-room.md
       - BRO broadcast links: mirotalk-bro/join-room.md

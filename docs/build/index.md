@@ -43,6 +43,7 @@ API behavior differs by product. Use the guide and deployed Swagger documentatio
 ## Direct join
 
 - [SFU room links](../mirotalk-sfu/join-room.md)
+- [LK room links](../mirotalk-lk/join-room.md)
 - [P2P room links](../mirotalk-p2p/join-room.md)
 - [C2C room links](../mirotalk-c2c/join-room.md)
 - [BRO broadcast and viewer links](../mirotalk-bro/join-room.md)

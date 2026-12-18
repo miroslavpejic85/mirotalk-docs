@@ -166,6 +166,7 @@ Set `mirotalkUrl` to any URL from [Choose a Source URL](#choose-a-source-url). F
 Use query parameters to prefill room and participant settings. The available parameters depend on the selected project:
 
 - [MiroTalk SFU direct join](../mirotalk-sfu/join-room.md)
+- [MiroTalk LK direct join](../mirotalk-lk/join-room.md)
 - [MiroTalk P2P direct join](../mirotalk-p2p/join-room.md)
 - [MiroTalk C2C direct join](../mirotalk-c2c/join-room.md)
 - [MiroTalk BRO direct join](../mirotalk-bro/join-room.md)
