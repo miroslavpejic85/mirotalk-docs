@@ -63,7 +63,7 @@ Use only what your product needs or combine applications behind a shared domain 
         <span class="ultimate-app-copy"><strong>MiroTalk WEB</strong><small>Accounts, rooms, schedules, and invitations</small><span>Explore WEB</span></span>
     </a>
     <a class="ultimate-app ultimate-app-admin" href="/mirotalk-admin/">
-        <img src="/images/mirotalk/admin.png" alt="MiroTalk Admin operations dashboard" width="3304" height="1898" loading="lazy">
+        <img src="/images/mirotalk/admin.png" alt="MiroTalk Admin operations dashboard" width="1280" height="720" loading="lazy">
         <span class="ultimate-app-copy"><strong>MiroTalk Admin</strong><small>Configuration, updates, and service health</small><span>Explore Admin</span></span>
     </a>
 </div>

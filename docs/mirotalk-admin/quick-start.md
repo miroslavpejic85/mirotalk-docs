@@ -4,7 +4,7 @@ A secure, modern web dashboard to manage **[MiroTalk](../overview/index.md)** up
 
 ---
 
-![admin](../images/mirotalk/adm.png)
+![MiroTalk Admin sign-in screen](../images/mirotalk/adm.png){ width="420" }
 
 ---
 
