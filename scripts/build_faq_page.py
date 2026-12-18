@@ -660,12 +660,12 @@ def build_page(
   <meta property="og:title" content="{safe_title}">
   <meta property="og:description" content="{safe_description}">
   <meta property="og:url" content="{PAGE_URL}">
-  <meta property="og:image" content="https://docs.mirotalk.com/images/mirotalk-preview.png">
+  <meta property="og:image" content="https://docs.mirotalk.com/images/social/mirotalk-bundle.jpg">
   <meta property="og:image:alt" content="MiroTalk video communication products">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{safe_title}">
   <meta name="twitter:description" content="{safe_description}">
-  <meta name="twitter:image" content="https://docs.mirotalk.com/images/mirotalk-preview.png">
+  <meta name="twitter:image" content="https://docs.mirotalk.com/images/social/mirotalk-bundle.jpg">
   <link rel="canonical" href="{PAGE_URL}">
   <link rel="icon" href="../images/icon/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -681,7 +681,7 @@ def build_page(
     "name": "{safe_title}",
     "description": "{safe_description}",
     "url": "{PAGE_URL}",
-    "image": "https://docs.mirotalk.com/images/mirotalk-preview.png",
+    "image": "https://docs.mirotalk.com/images/social/mirotalk-bundle.jpg",
     "isPartOf": {{ "@type": "WebSite", "name": "MiroTalk Documentation", "url": "https://docs.mirotalk.com/" }}
   }}
   </script>

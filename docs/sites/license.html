@@ -12,11 +12,14 @@
   <meta property="og:title" content="MiroTalk Licensing - Open Source and Commercial Options">
   <meta property="og:description" content="Compare open-source and commercial MiroTalk licensing options and current product prices.">
   <meta property="og:url" content="https://docs.mirotalk.com/sites/license/">
-  <meta property="og:image" content="https://docs.mirotalk.com/images/mirotalk-preview.png">
+  <meta property="og:image" content="https://docs.mirotalk.com/images/social/mirotalk-bundle.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MiroTalk ULTIMATE bundle with all MiroTalk projects">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MiroTalk Licensing - Open Source and Commercial Options">
   <meta name="twitter:description" content="Compare open-source and commercial MiroTalk licensing options and current product prices.">
-  <meta name="twitter:image" content="https://docs.mirotalk.com/images/mirotalk-preview.png">
+  <meta name="twitter:image" content="https://docs.mirotalk.com/images/social/mirotalk-bundle.jpg">
   <link rel="canonical" href="https://docs.mirotalk.com/sites/license/">
   <link rel="icon" href="../images/icon/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +55,9 @@
     .purchase-note { margin-top: 18px; color: var(--text-3); font-size: 12px; text-align: center; }
     .review-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 28px; }
     .ultimate-link { color: #2563eb; font-weight: 700; }
+    .bundle-actions { justify-content: flex-start; margin-top: 26px; }
+    .bundle-shot { display: block; transition: transform .25s; }
+    .bundle-shot:hover { transform: translateY(-3px); }
     @media (max-width: 840px) { .license-grid { grid-template-columns: 1fr; } .license-card .fit { min-height: 0; } }
   </style>
   <script type="application/ld+json">
@@ -149,6 +155,29 @@
           </ul>
           <a class="btn btn-ghost" href="#pricing">Compare Extended prices</a>
         </article>
+      </div>
+    </section>
+
+    <div class="divider container"></div>
+
+    <section id="bundle" class="section container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Every project, one license</p>
+          <h2 class="h2">Get the full MiroTalk suite with ULTIMATE</h2>
+          <p class="lead" style="margin:18px 0 24px">One purchase covers all nine MiroTalk projects under the selected Regular or Extended license.</p>
+          <ul>
+            <li class="check"><i class="fa-solid fa-check"></i> SFU, LK, P2P, C2C, BRO, CME, RND, and WEB</li>
+            <li class="check"><i class="fa-solid fa-check"></i> ADMIN for central management</li>
+            <li class="check"><i class="fa-solid fa-check"></i> Full source code, self-hosted</li>
+            <li class="check"><i class="fa-solid fa-check"></i> One-time payment, no subscription</li>
+          </ul>
+          <div class="hero-actions bundle-actions">
+            <a class="btn btn-primary" href="{{ pricing.ultimate.regular.url }}">Buy ULTIMATE — {{ pricing.ultimate.regular.price }}</a>
+            <a class="btn btn-ghost" href="ultimate.html">View bundle</a>
+          </div>
+        </div>
+        <a class="mockup bundle-shot" href="ultimate.html"><div class="mockup-bar"><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="mockup-url">MiroTalk ULTIMATE bundle</div></div><img src="../images/sites/ultimate-bundle-hero.webp" alt="MiroTalk ULTIMATE bundle with SFU, LK, P2P, C2C, BRO, CME, RND, WEB, and ADMIN" width="1365" height="768" loading="lazy" decoding="async"></a>
       </div>
     </section>
 

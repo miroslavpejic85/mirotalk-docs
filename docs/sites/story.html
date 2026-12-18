@@ -16,7 +16,7 @@
     <meta property="og:site_name" content="MiroTalk Docs" />
     <meta property="og:title" content="The Story Behind MiroTalk" />
     <meta property="og:description" content="How a pandemic side-project became a global open-source WebRTC movement" />
-    <meta property="og:image" content="https://docs.mirotalk.com/images/mirotalk-preview.png" />
+    <meta property="og:image" content="https://docs.mirotalk.com/images/social/mirotalk-bundle.jpg" />
     <meta property="og:image:alt" content="MiroTalk video communication products" />
     <meta property="og:url" content="https://docs.mirotalk.com/sites/story.html" />
 
@@ -25,7 +25,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The Story Behind MiroTalk" />
     <meta name="twitter:description" content="How a pandemic side-project became a global open-source WebRTC movement" />
-    <meta name="twitter:image" content="https://docs.mirotalk.com/images/mirotalk-preview.png" />
+    <meta name="twitter:image" content="https://docs.mirotalk.com/images/social/mirotalk-bundle.jpg" />
 
     <link rel="canonical" href="https://docs.mirotalk.com/sites/story.html" />
 
@@ -59,7 +59,7 @@
         "name": "The Story Behind MiroTalk",
         "description": "Explore the visual story of how MiroTalk grew from a 2020 side project into an open-source WebRTC product family.",
         "url": "https://docs.mirotalk.com/sites/story.html",
-        "image": "https://docs.mirotalk.com/images/mirotalk-preview.png",
+        "image": "https://docs.mirotalk.com/images/social/mirotalk-bundle.jpg",
         "about": {
             "@type": "SoftwareApplication",
             "name": "MiroTalk",
@@ -302,20 +302,12 @@
         .hero-kicker {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
             margin-bottom: 1.1rem;
             color: #e8fbff;
             font-size: 0.82rem;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-        }
-
-        .hero-kicker::before {
-            content: '';
-            width: 2rem;
-            height: 2px;
-            background: var(--warm);
         }
 
         .hero-media {
@@ -325,25 +317,21 @@
         .hero-media::before {
             content: '';
             position: absolute;
-            inset: 1.1rem -0.8rem -1.1rem 0.8rem;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 8px;
+            inset: -8% -6% -4%;
+            background:
+                radial-gradient(ellipse 55% 50% at 50% 55%, rgba(0, 188, 212, 0.22), transparent 70%),
+                radial-gradient(ellipse 40% 35% at 30% 35%, rgba(33, 150, 243, 0.16), transparent 70%);
+            filter: blur(10px);
+            pointer-events: none;
         }
 
         .header-img {
             display: block;
             max-width: 100%;
             width: 100%;
-            border-radius: var(--radius);
-            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
             margin: 0;
             position: relative;
-            transition: transform 0.4s ease;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-        }
-
-        .header-img:hover {
-            transform: scale(1.02);
+            filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.45));
         }
 
         .cta-buttons {
@@ -359,42 +347,33 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: rgba(24, 29, 35, 0.85);
-            backdrop-filter: blur(8px);
-            color: var(--primary);
+            background: transparent;
+            color: #fff;
             padding: 0.85rem 2rem;
             margin: 0.5rem 0;
             border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
             font-size: 1.08rem;
-            box-shadow: var(--shadow);
-            border: 1px solid rgba(33, 150, 243, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.7);
             cursor: pointer;
             transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s, border-color 0.25s;
+        }
+
+        .cta-buttons .cta-primary {
+            background: #fff;
+            border-color: #fff;
+            color: #10141a;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }
 
         .cta-buttons a:hover,
         .cta-link:hover {
             background: #10141a;
+            border-color: rgba(255, 255, 255, 0.85);
             color: #fff !important;
             transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(33, 150, 243, 0.25);
-            border-color: var(--primary);
-        }
-
-        .cta-buttons .cta-primary {
-            border-color: var(--accent);
-            background: var(--accent);
-            color: #07151a;
-        }
-
-        .title-icon {
-            display: inline-block;
-            margin-right: 0.5rem;
-            color: #fff;
-            font-size: 0.7em;
-            filter: drop-shadow(0 2px 8px rgba(0, 51, 102, 0.2));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
         /* ───── Scroll Reveal ───── */
@@ -1083,28 +1062,28 @@
             color: #10141a !important;
         }
 
-        body.light-mode .cta-buttons a,
-        body.light-mode .cta-link {
-            background: rgba(255, 255, 255, 0.9);
-            border-color: rgba(33, 150, 243, 0.2);
+        /* The last section is light in light mode: dark buttons; the header stays dark, so it keeps the base white ones */
+        body.light-mode .cta-section .cta-buttons a {
+            border-color: rgba(16, 20, 26, 0.55);
+            color: #10141a;
         }
 
-        body.light-mode .cta-buttons a:hover,
-        body.light-mode .cta-link:hover {
-            background: #10141a !important;
-            color: #fff !important;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(33, 150, 243, 0.2);
-        }
-
-        body.light-mode .cta-buttons .cta-primary {
-            border-color: var(--accent);
-            background: var(--accent);
-            color: #07151a;
-        }
-
-        body.light-mode .cta-buttons .cta-primary:hover {
+        body.light-mode .cta-section .cta-buttons .cta-primary {
+            background: #10141a;
             border-color: #10141a;
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(16, 20, 26, 0.2);
+        }
+
+        body.light-mode .cta-section .cta-buttons a:hover {
+            background: #10141a;
+            border-color: #10141a;
+            color: #fff !important;
+            box-shadow: 0 10px 28px rgba(16, 20, 26, 0.3);
+        }
+
+        body.light-mode header .cta-buttons a:hover {
+            box-shadow: 0 10px 30px rgba(4, 30, 66, 0.35);
         }
 
         body.light-mode .site-header {
@@ -1362,10 +1341,6 @@
                 opacity: 1;
                 transform: none;
             }
-
-            .header-img:hover {
-                transform: none;
-            }
         }
 
         @media (max-width: 700px) {
@@ -1401,10 +1376,6 @@
             .header-img {
                 max-height: 180px;
                 object-fit: contain;
-            }
-
-            .hero-media::before {
-                inset: 0.6rem 0 -0.45rem;
             }
         }
     </style>
@@ -1448,9 +1419,7 @@
         <div class="hero-inner">
             <div class="hero-copy">
                 <div class="hero-kicker">Open-source WebRTC since 2020</div>
-                <h1>
-                    <i class="fa-solid fa-video title-icon" aria-hidden="true"></i>The Story Behind MiroTalk
-                </h1>
+                <h1>The Story Behind MiroTalk</h1>
                 <p class="subtitle" id="typingSubtitle">How a pandemic side project became a global open-source WebRTC movement</p>
                 <p class="subtitle-small">A journey of privacy, passion, and purpose</p>
                 <div class="cta-buttons">

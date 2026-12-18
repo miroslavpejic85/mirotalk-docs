@@ -9,7 +9,8 @@ import xml.etree.ElementTree as ElementTree
 
 
 SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
-SOCIAL_IMAGE_PATH = "images/mirotalk-preview.png"
+SOCIAL_IMAGE_PATH = "images/social/mirotalk-bundle.jpg"
+PRODUCT_SOCIAL_IMAGE_PATH = "images/social/{slug}.jpg"
 PRICING_PATH = Path(__file__).with_name("pricing.json")
 PRICING_PLACEHOLDER_PATTERN = re.compile(
     r"\{\{\s*pricing\.(?P<product>[a-z0-9]+)\."
@@ -123,12 +124,15 @@ def resolve_global_links(contents, links):
 
 
 def add_landing_page_metadata(site_dir, site_url):
-    social_image = urljoin(site_url, SOCIAL_IMAGE_PATH)
-
     for slug, metadata in PRODUCT_LANDING_PAGES.items():
         page_path = site_dir / "sites" / f"{slug}.html"
         if not page_path.exists():
             continue
+
+        product_image_path = PRODUCT_SOCIAL_IMAGE_PATH.format(slug=slug)
+        if not (site_dir / product_image_path).exists():
+            product_image_path = SOCIAL_IMAGE_PATH
+        social_image = urljoin(site_url, product_image_path)
 
         page_url = urljoin(site_url, f"sites/{slug}/")
         previous_url = urljoin(site_url, metadata["previous_url"])
@@ -160,6 +164,8 @@ def add_landing_page_metadata(site_dir, site_url):
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{page_url}">
 <meta property="og:image" content="{social_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{escape(metadata['name'], quote=True)} product preview">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
