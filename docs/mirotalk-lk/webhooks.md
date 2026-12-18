@@ -1,17 +1,17 @@
 ---
 title: MiroTalk LK Webhooks
-description: Receive signed MiroTalk LK webhooks for room.started, room.ended, participant.joined, participant.left, recording.finished, and stream.finished events.
+description: Receive signed MiroTalk LK webhooks for room.started, room.ended, participant.joined, participant.left, recording.finished, stream.finished, and transcript.ready events.
 ---
 
 # MiroTalk LK webhooks
 
-The app can notify other systems (CRM, billing, chat bots, automation tools...) when a meeting **starts** or **ends**, when someone **joins** or **leaves** it, when a **recording is finished** and when a **live stream ends**. Set the receiving URLs in `.env`:
+The app can notify other systems (CRM, billing, chat bots, automation tools...) when a meeting **starts** or **ends**, when someone **joins** or **leaves** it, when a **recording is finished**, when a **live stream ends** and when a meeting's **transcript** (with its AI summary) is ready. Set the receiving URLs in `.env`:
 
 ```bash
 # .env
 WEBHOOK_URLS=https://example.com/hooks/mirotalk          # comma-separated
 WEBHOOK_SECRET=<random string, ≥ 16 chars in production>  # e.g. openssl rand -hex 32
-# WEBHOOK_EVENTS=room.started,room.ended,recording.finished,stream.finished  # default: all but participant.*
+# WEBHOOK_EVENTS=room.started,room.ended,recording.finished,stream.finished  # default: all but participant.* and transcript.ready
 ```
 
 LiveKit is the source of truth: it posts its `room_started`, `room_finished`, `participant_joined`, `participant_left` and `egress_ended` events to the app (`POST /api/webhooks/livekit`, signed with the LiveKit API key), which turns them into the events below and forwards them to every URL. So meetings that close on their own (everyone left, `empty_timeout`) and recordings that stop with the meeting are reported too. The bundled setups already point LiveKit at the app (`livekit.yaml`, `docker-compose.dev.yml` and `npm run livekit:dev`); if you change `PORT`, change the URL in `livekit.yaml` too. A `livekit.yaml` of your own from before the [attendance report](host-controls.md#attendance-report) needs `participant_joined` and `participant_left` added to its `include_events`. With **LiveKit Cloud**, add `https://<your app>/api/webhooks/livekit` as a webhook in the project settings.
@@ -52,7 +52,20 @@ Each event is a JSON `POST`:
   "room": { "name": "team-sync", "sid": "RM_…" },
   "stream": { "id": "EG_…", "status": "complete", "error": null,
               "startedAt": "2026-01-01T10:10:00.000Z", "endedAt": "2026-01-01T10:40:00.000Z", "duration": 1800 } }
+
+// transcript.ready (sent only if WEBHOOK_EVENTS lists it: it holds everything that was said). What was said while
+// live captions were on, when they're turned off (reason: captions_off) or the meeting ends (meeting_ended);
+// summary is the AI meeting summary, or null when it's off, too little was said or the LLM failed.
+{ "id": "…", "event": "transcript.ready", "timestamp": "2026-01-01T10:30:05.000Z",
+  "room": { "name": "team-sync", "sid": "RM_…" },
+  "transcript": { "reason": "captions_off",
+                  "startedAt": "2026-01-01T10:05:00.000Z", "endedAt": "2026-01-01T10:30:00.000Z", "duration": 1500,
+                  "lines": [{ "identity": "alice-1a2b", "name": "Alice", "text": "Let's ship on Friday.",
+                              "at": "2026-01-01T10:06:12.000Z" }],
+                  "summary": "We agreed to ship on Friday.\nAction items:\n- Alice: write the release notes" } }
 ```
+
+The captions agent sends the transcript to the app (`POST /api/webhooks/transcript`, signed with the LiveKit API key like LiveKit's own webhooks), which forwards it. It reaches the app at `APP_URL`, which `docker-compose.yml` sets to `http://app:3030`; set it on an agent that runs elsewhere.
 
 - Headers: `X-MiroTalk-Event` (event name), `X-MiroTalk-Delivery` (the event `id`), `X-MiroTalk-Timestamp` (Unix seconds) and, with `WEBHOOK_SECRET`, `X-MiroTalk-Signature: sha256=<hex HMAC-SHA256 of "<timestamp>.<raw body>">`.
 - Verify the signature on the raw body and reject old timestamps (e.g. older than 5 minutes):

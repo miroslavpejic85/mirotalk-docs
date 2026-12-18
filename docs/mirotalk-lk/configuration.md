@@ -120,27 +120,34 @@ All settings are environment variables, read from `.env` in the project root. [`
 
 ## Live captions
 
-| Variable                         | Default                  | Description                                                          |
-| -------------------------------- | ------------------------ | -------------------------------------------------------------------- |
-| `CAPTIONS_ENABLED`               | `false`                  | Show the host's Captions button (requires the captions agent)        |
-| `CAPTIONS_AGENT_NAME`            | `mirotalk-lk-captions`   | Agent name the app dispatches (app and agent must match)             |
-| `CAPTIONS_IDLE_PROCESSES`        | `1`                      | Agent: processes kept warm so captions start quickly (`0`–`64`)      |
-| `STT_PROVIDER`                   | `whisper`                | Captions speech-to-text: `whisper`, `openai` or `deepgram`           |
-| `STT_MODEL`                      | per provider             | `Systran/faster-whisper-small`, `gpt-4o-mini-transcribe`, `nova-3`   |
-| `STT_LANGUAGE`                   | `en`                     | Spoken language code, or `auto` to detect it                         |
-| `STT_API_KEY`                    | –                        | API key for `openai`, `deepgram` or a hosted Whisper API             |
-| `STT_BASE_URL`                   | bundled `whisper`        | Another OpenAI-compatible Whisper server (e.g. Groq)                 |
-| `WHISPER_INTERIM_S`              | `2`                      | Whisper: re-transcribe the sentence being spoken every N s (`0` off) |
-| `WHISPER_URL`                    | `http://whisper:8000/v1` | Self-hosted Whisper the agent uses when `STT_BASE_URL` is empty      |
-| `WHISPER_CPUS` / `WHISPER_IMAGE` | `2` / Speaches CPU image | Self-hosted Whisper container CPU cap and image (docker-compose)     |
+| Variable                         | Default                    | Description                                                                                                  |
+| -------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `CAPTIONS_ENABLED`               | `false`                    | Show the host's Captions button (requires the captions agent)                                                |
+| `CAPTIONS_AGENT_NAME`            | `mirotalk-lk-captions`     | Agent name the app dispatches (app and agent must match)                                                     |
+| `CAPTIONS_IDLE_PROCESSES`        | `1`                        | Agent: processes kept warm so captions start quickly (`0`–`64`)                                              |
+| `STT_PROVIDER`                   | `whisper`                  | Captions speech-to-text: `whisper`, `openai` or `deepgram`                                                   |
+| `STT_MODEL`                      | per provider               | `Systran/faster-whisper-small`, `gpt-4o-mini-transcribe`, `nova-3`                                           |
+| `STT_LANGUAGE`                   | `en`                       | Spoken language code, or `auto` to detect it                                                                 |
+| `STT_API_KEY`                    | –                          | API key for `openai`, `deepgram` or a hosted Whisper API                                                     |
+| `STT_BASE_URL`                   | bundled `whisper`          | Another OpenAI-compatible Whisper server (e.g. Groq)                                                         |
+| `WHISPER_INTERIM_S`              | `2`                        | Whisper: re-transcribe the sentence being spoken every N s (`0` off)                                         |
+| `WHISPER_URL`                    | `http://whisper:8000/v1`   | Self-hosted Whisper the agent uses when `STT_BASE_URL` is empty                                              |
+| `WHISPER_CPUS` / `WHISPER_IMAGE` | `2` / Speaches CPU image   | Self-hosted Whisper container CPU cap and image (docker-compose)                                             |
+| `SUMMARY_ENABLED`                | `false`                    | Agent: post an [AI meeting summary](captions.md#ai-meeting-summary) in the chat when captions are turned off |
+| `LLM_BASE_URL`                   | OpenAI                     | Agent: OpenAI-compatible API for the summary (e.g. `http://ollama:11434/v1`)                                 |
+| `LLM_API_KEY`                    | –                          | Agent: the LLM's API key (not needed for a self-hosted one)                                                  |
+| `LLM_MODEL`                      | `gpt-4o-mini`              | Agent: the LLM model (e.g. `llama3.1` on Ollama)                                                             |
+| `SUMMARY_TIMEOUT_S`              | `120`                      | Agent: how long to wait for the LLM (`5`–`600`)                                                              |
+| `SUMMARY_MAX_CHARS`              | `32000`                    | Agent: the longest transcript sent to the LLM (start and end kept)                                           |
+| `APP_URL`                        | `http://app:3030` (Docker) | Agent: the app as the agent reaches it, for the `transcript.ready` webhook                                   |
 
 ## Webhooks
 
-| Variable         | Default                 | Description                                                                                                     |
-| ---------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `WEBHOOK_URLS`   | –                       | Comma-separated URLs that get [webhooks](webhooks.md)                                                           |
-| `WEBHOOK_SECRET` | –                       | Signs webhooks (`X-MiroTalk-Signature`); ≥ 16 chars in prod                                                     |
-| `WEBHOOK_EVENTS` | all but `participant.*` | `room.started`, `room.ended`, `participant.joined`, `participant.left`, `recording.finished`, `stream.finished` |
+| Variable         | Default                                        | Description                                                                                                                                             |
+| ---------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WEBHOOK_URLS`   | –                                              | Comma-separated URLs that get [webhooks](webhooks.md)                                                                                                   |
+| `WEBHOOK_SECRET` | –                                              | Signs webhooks (`X-MiroTalk-Signature`); ≥ 16 chars in prod                                                                                             |
+| `WEBHOOK_EVENTS` | all but `participant.*` and `transcript.ready` | `room.started`, `room.ended`, `participant.joined`, `participant.left`, `recording.finished`, `stream.finished`, `meeting.feedback`, `transcript.ready` |
 
 ## Attendance report
 
@@ -211,13 +218,13 @@ Off by default: one app instance keeps its state in memory. See [Scaling](scalin
 
 Off by default. See [TURN relay](deployment.md#turn).
 
-| Variable                          | Default | Description                                                                                                                               |
-| --------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `TURN_DOMAIN`                     | –       | The TURN server LiveKit gives participants: the bundled coturn (`COMPOSE_PROFILES=turn`, which needs a certificate for it) or one you run |
-| `TURN_SECRET`                     | –       | Shared secret (coturn's `static-auth-secret`): LiveKit signs short-lived credentials with it                                              |
-| `TURN_USERNAME` / `TURN_PASSWORD` | –       | Instead of `TURN_SECRET`: the fixed user of a TURN server you already run                                                                 |
-| `TURN_PORT`                       | `3478`  | TURN over UDP and TCP                                                                                                                     |
-| `TURN_TLS_PORT`                   | `5349`  | TURN over TLS                                                                                                                             |
+| Variable                          | Default | Description                                                                                                                                                                              |
+| --------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TURN_DOMAIN`                     | –       | The TURN server LiveKit gives participants: the bundled coturn (`COMPOSE_PROFILES=turn`, which needs a certificate for it) or one you run                                                |
+| `TURN_SECRET`                     | –       | Shared secret (coturn's `static-auth-secret`): LiveKit signs short-lived credentials with it                                                                                             |
+| `TURN_USERNAME` / `TURN_PASSWORD` | –       | Instead of `TURN_SECRET`: the fixed user of a TURN server you already run                                                                                                                |
+| `TURN_PORT`                       | `3478`  | TURN over UDP and TCP                                                                                                                                                                    |
+| `TURN_TLS_PORT`                   | `5349`  | TURN over TLS                                                                                                                                                                            |
 | `LIVEKIT_TURN_DOMAIN`             | –       | LiveKit's own TURN server, with `docker-compose.livekit-turn.yml` in `COMPOSE_FILE` (see [LiveKit's own TURN server](deployment.md#livekit-turn)): its domain, which needs a certificate |
-| `LIVEKIT_TURN_UDP_PORT`           | `443`   | LiveKit's TURN over UDP                                                                                                                   |
-| `LIVEKIT_TURN_TLS_PORT`           | `5349`  | LiveKit's TURN over TLS (another port, e.g. `5350`, beside the bundled coturn)                                                           |
+| `LIVEKIT_TURN_UDP_PORT`           | `443`   | LiveKit's TURN over UDP                                                                                                                                                                  |
+| `LIVEKIT_TURN_TLS_PORT`           | `5349`  | LiveKit's TURN over TLS (another port, e.g. `5350`, beside the bundled coturn)                                                                                                           |
