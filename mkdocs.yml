@@ -112,6 +112,7 @@ nav:
       - Stream with RTMP: mirotalk-sfu/rtmp.md
       - SFU WHIP ingest: mirotalk-sfu/whip.md
       - SFU WHIP publish: mirotalk-sfu/whip-publish.md
+      - SFU IP cameras (RTSP): mirotalk-sfu/ip-camera.md
       - SFU remote control with RustDesk: mirotalk-sfu/rustdesk.md
       - BRO RTMP upstream source: mirotalk-bro/rtmp.md
       - Self-host Whisper: utility/whisper.md
@@ -238,8 +239,8 @@ theme:
 
 # Custom styles
 extra_css:
-  - stylesheets/extra.css?v=1.6.23
-  - stylesheets/editorial.css?v=1.6.23
+  - stylesheets/extra.css?v=1.6.24
+  - stylesheets/editorial.css?v=1.6.24
 extra_javascript:
   - javascripts/accessibility.js
   - javascripts/analytics-events.js
@@ -247,7 +248,7 @@ extra_javascript:
 
 # Social / preview card metadata
 extra:
-  docs_version: v1.6.23
+  docs_version: v1.6.24
   links:
     cloud: https://cloud.mirotalk.com
     discord: &discord_url https://discord.gg/rgGYfeYW3N

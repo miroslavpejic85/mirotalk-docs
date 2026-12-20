@@ -11,6 +11,9 @@ The stream appears in the room as a regular participant tile. Everyone in the ro
 !!! tip "Publishing from a room instead?"
     Presenters can also publish their camera, screen, and microphone **from** a room to another MiroTalk room, a media server, or a streaming platform. See [WHIP publish](whip-publish.md).
 
+!!! tip "RTSP surveillance or IP camera?"
+    Cameras that only speak RTSP can be added from the room by a presenter. See [IP cameras (RTSP)](ip-camera.md).
+
 ---
 
 ## Why WHIP?
