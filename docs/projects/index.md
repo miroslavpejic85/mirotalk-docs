@@ -1,6 +1,8 @@
 ---
 title: Which MiroTalk Product Should I Choose?
 description: Compare MiroTalk products by purpose, audience size, media architecture, infrastructure needs, and trade-offs.
+social_image: images/social/projects.jpg
+social_image_alt: "Which MiroTalk project is right for you? Nine open-source projects to self-host or use in the cloud"
 ---
 
 # Which MiroTalk product should I choose?
