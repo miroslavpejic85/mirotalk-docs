@@ -79,7 +79,7 @@ Today the suite covers:
 - Accounts, rooms, and scheduling through [MiroTalk WEB](../mirotalk-web/index.md)
 - Infrastructure administration through [MiroTalk ADMIN](../mirotalk-admin/index.md)
 
-The [product chooser](../projects/index.md) explains where each product fits.
+The [product chooser](../sites/projects.html) explains where each product fits.
 
 ## 6. Shaped by the people who use it
 
@@ -95,7 +95,7 @@ MiroTalk continues to pursue a more open and operator-controlled approach to rea
 
 You can take part by trying a project, reviewing its source, reporting an issue, improving the documentation, or sharing how you deploy it.
 
-[Choose a MiroTalk product](../projects/index.md){ .md-button .md-button--primary }
+[Choose a MiroTalk product](../sites/projects.html){ .md-button .md-button--primary }
 [Join the Discord community]({{ links.discord }}){ .md-button }
 
 ## Community links

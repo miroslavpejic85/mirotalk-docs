@@ -29,37 +29,38 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #18231f;
-      --muted: #607069;
-      --paper: #f7f9f7;
+      --ink: #172033;
+      --muted: #536071;
+      --paper: #f8fafc;
       --surface: #fff;
-      --soft: #edf2ef;
-      --line: #d8e2dc;
-      --green: #087f5b;
-      --green2: #056347;
-      --mint: #dff5eb;
-      --blue: #1769aa;
-      --bluebg: #e5f2fb;
+      --soft: #eef2f7;
+      --line: #dbe2ec;
+      --accent-fill: linear-gradient(135deg, #4338ca, #6d28d9);
+      --accent: #4f46e5;
+      --accent-strong: #4338ca;
+      --accent-soft: #e8e7fd;
+      --blue: #0e7490;
+      --bluebg: #dff3f8;
       --coral: #d9503f;
       --coralbg: #fbe9e5;
       --gold: #a76808;
       --goldbg: #fff1d4;
-      --shadow: 0 18px 50px #18231f17
+      --shadow: 0 18px 50px #17203317
     }
 
     [data-theme=dark] {
       color-scheme: dark;
-      --ink: #edf5f1;
-      --muted: #a7b7af;
-      --paper: #101714;
-      --surface: #17201c;
-      --soft: #202b26;
-      --line: #33423b;
-      --green: #61d6aa;
-      --green2: #8ce5c3;
-      --mint: #173c2f;
-      --blue: #79b9e8;
-      --bluebg: #173247;
+      --ink: #f1f5f9;
+      --muted: #9aa8bc;
+      --paper: #07080f;
+      --surface: #10121c;
+      --soft: #181b29;
+      --line: #282c3e;
+      --accent: #8f98fa;
+      --accent-strong: #a5b4fc;
+      --accent-soft: #1e1d44;
+      --blue: #5fd0e6;
+      --bluebg: #0f2f3a;
       --coral: #ff8b7c;
       --coralbg: #45251f;
       --gold: #efbd67;
@@ -87,7 +88,7 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(180deg, transparent, var(--paper) 65rem);
+      background: radial-gradient(circle at 8% 14%, #22d3ee17, transparent 26rem), radial-gradient(circle at 92% 46%, #10b98112, transparent 30rem), linear-gradient(180deg, transparent, var(--paper) 65rem);
       pointer-events: none
     }
 
@@ -104,7 +105,7 @@
     }
 
     :focus-visible {
-      outline: 3px solid var(--green);
+      outline: 3px solid var(--accent);
       outline-offset: 3px
     }
 
@@ -149,7 +150,7 @@
       height: 34px;
       border-radius: 50%;
       color: #fff;
-      background: var(--green2)
+      background: var(--accent-fill)
     }
 
     .mark svg,
@@ -198,7 +199,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--green);
+      color: var(--accent);
       font-size: .77rem;
       font-weight: 700;
       letter-spacing: .08em;
@@ -213,12 +214,23 @@
     }
 
     .hero {
+      position: relative;
       min-height: min(790px, calc(100vh - 68px));
       display: grid;
       grid-template-columns: .95fr 1.05fr;
       align-items: center;
       gap: 70px;
       padding: 70px 0 50px
+    }
+
+    .hero:before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: -1;
+      height: 640px;
+      background: radial-gradient(ellipse 50% 58% at 50% 32%, #4f46e547, #7c3aed24 45%, transparent);
+      pointer-events: none
     }
 
     .hero h1 {
@@ -274,13 +286,9 @@
     }
 
     .button.primary {
-      border-color: var(--green2);
-      background: var(--green2);
+      border-color: transparent;
+      background: var(--accent-fill) border-box;
       color: #fff
-    }
-
-    [data-theme=dark] .button.primary {
-      color: #102119
     }
 
     .button svg {
@@ -298,7 +306,7 @@
 
     .note svg {
       width: 18px;
-      color: var(--green)
+      color: var(--accent)
     }
 
     .hero-visual {
@@ -314,7 +322,7 @@
       width: 82%;
       height: 76%;
       border-radius: 48% 52% 44% 56%;
-      background: var(--mint);
+      background: var(--accent-soft);
       transform: rotate(-5deg)
     }
 
@@ -340,7 +348,7 @@
 
     .visual-note strong {
       display: block;
-      color: var(--green);
+      color: var(--accent);
       font-family: Manrope
     }
 
@@ -379,7 +387,7 @@
       min-height: 205px;
       padding: 25px;
       border: 1px solid var(--line);
-      border-top: 5px solid var(--green);
+      border-top: 5px solid var(--accent);
       border-radius: 8px;
       background: var(--surface)
     }
@@ -396,7 +404,7 @@
       width: 42px;
       height: 42px;
       background: var(--soft);
-      color: var(--green)
+      color: var(--accent)
     }
 
     .portal .icon {
@@ -429,8 +437,8 @@
     .badge {
       padding: 4px 9px;
       border-radius: 4px;
-      color: var(--green2);
-      background: var(--mint);
+      color: var(--accent-strong);
+      background: var(--accent-soft);
       font-size: .72rem;
       font-weight: 700
     }
@@ -441,12 +449,12 @@
     }
 
     [data-theme=dark] .chooser {
-      background: #eaf2ee;
-      color: #16211c
+      background: #11132a;
+      color: var(--ink)
     }
 
     .chooser .eyebrow {
-      color: #64d8ad
+      color: #a5b4fc
     }
 
     .chooser .intro p {
@@ -472,14 +480,14 @@
 
     .need:hover,
     .need[aria-pressed=true] {
-      border-color: #64d8ad;
-      background: #64d8ad20
+      border-color: #a5b4fc;
+      background: #a5b4fc24
     }
 
     .need svg {
       width: 22px;
       margin-bottom: 9px;
-      color: #64d8ad
+      color: #a5b4fc
     }
 
     .need span {
@@ -496,8 +504,8 @@
       margin-top: 18px;
       padding: 24px;
       border-radius: 8px;
-      background: #64d8ad;
-      color: #102119
+      background: var(--accent-fill);
+      color: #fff
     }
 
     .result-mark {
@@ -506,8 +514,8 @@
       display: grid;
       place-items: center;
       border-radius: 8px;
-      background: #102119;
-      color: #fff;
+      background: #fff;
+      color: #4338ca;
       font: 800 1.2rem Manrope
     }
 
@@ -525,13 +533,13 @@
 
     .result p {
       margin: 0;
-      opacity: .76
+      opacity: .84
     }
 
     .result .button {
-      border-color: #102119;
-      background: #102119;
-      color: #fff;
+      border-color: #fff;
+      background: #fff;
+      color: #312e81;
       white-space: nowrap
     }
 
@@ -583,7 +591,7 @@
     }
 
     .project-code {
-      color: var(--green);
+      color: var(--accent);
       font-weight: 800
     }
 
@@ -692,7 +700,7 @@
     }
 
     .cost {
-      color: var(--green);
+      color: var(--accent);
       letter-spacing: 2px
     }
 
@@ -715,6 +723,15 @@
       margin-top: 20px
     }
 
+    .card .button.primary {
+      background: var(--accent-soft);
+      color: var(--accent-strong)
+    }
+
+    .card .button.primary:hover {
+      border-color: var(--accent)
+    }
+
     .card .button {
       min-height: 40px;
       font-size: .84rem
@@ -733,7 +750,7 @@
       display: flex;
       align-items: flex-end;
       border-radius: 8px;
-      background: #101714;
+      background: #0e1018;
       color: #fff
     }
 
@@ -750,7 +767,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(transparent 35%, #0a100df7 68%)
+      background: linear-gradient(transparent 35%, #07080ff7 68%)
     }
 
     .support-copy {
@@ -766,13 +783,13 @@
 
     .support-copy p {
       margin: 0;
-      color: #b5c2bc
+      color: #a8b3c4
     }
 
     .support-copy .button {
       margin-top: 18px;
-      border-color: #45534d;
-      background: #26312c;
+      border-color: #363b50;
+      background: #1c2032;
       color: #fff
     }
 
@@ -813,7 +830,7 @@
     }
 
     td:first-child {
-      color: var(--green);
+      color: var(--accent);
       font-weight: 800
     }
 
@@ -876,9 +893,9 @@
     .viewer {
       width: 38px;
       height: 38px;
-      border: 2px solid var(--green);
+      border: 2px solid var(--accent);
       border-radius: 50%;
-      color: var(--green)
+      color: var(--accent)
     }
 
     .server {
@@ -886,7 +903,7 @@
       height: 60px;
       border-radius: 8px;
       background: var(--blue);
-      color: #fff;
+      color: var(--paper);
       font-weight: 800
     }
 
@@ -907,7 +924,7 @@
       place-items: center;
       border-radius: 8px;
       background: var(--coral);
-      color: #fff
+      color: var(--paper)
     }
 
     .viewer {
@@ -936,7 +953,7 @@
     }
 
     .number {
-      color: var(--green);
+      color: var(--accent);
       font: 800 1rem Manrope
     }
 
@@ -961,7 +978,7 @@
       grid-template-columns: 1fr .9fr;
       align-items: center;
       border-radius: 8px;
-      background: var(--green2);
+      background: var(--accent-fill);
       color: #fff
     }
 
@@ -981,7 +998,7 @@
     .cta-copy .button {
       margin-top: 14px;
       background: #fff;
-      color: #123326
+      color: #312e81
     }
 
     .cta-panel img {
@@ -1087,6 +1104,10 @@
     @media(max-width:900px) {
       .links {
         display: none
+      }
+
+      .theme {
+        margin-left: auto
       }
 
       .hero {

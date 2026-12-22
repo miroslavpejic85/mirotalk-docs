@@ -53,7 +53,7 @@ Beyond the [referral partner program](#referral-partner-program), these are coll
 - connectors to authentication, calendars, CRM, support, billing, automation, or analytics systems;
 - validated integrations with complementary infrastructure and developer services.
 
-Start with the [business solutions](../business/index.md), [product chooser](../projects/index.md), and [developer documentation](../build/index.md) to identify the relevant MiroTalk applications.
+Start with the [business solutions](../business/index.md), [product chooser](../sites/projects.html), and [developer documentation](../build/index.md) to identify the relevant MiroTalk applications.
 
 ## What MiroTalk provides
 

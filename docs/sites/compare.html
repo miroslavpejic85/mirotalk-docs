@@ -45,32 +45,35 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #17231f;
-      --muted: #5d6e66;
-      --paper: #f5f8f5;
+      --ink: #172033;
+      --muted: #536071;
+      --paper: #f8fafc;
       --surface: #fff;
-      --soft: #eaf1ed;
-      --line: #d5e0da;
-      --green: #087f5b;
-      --green-dark: #056347;
-      --mint: #dff5eb;
+      --soft: #eef2f7;
+      --line: #dbe2ec;
+      --accent-fill: linear-gradient(135deg, #4338ca, #6d28d9);
+      --ok: #047857;
+      --accent: #4f46e5;
+      --accent-strong: #4338ca;
+      --accent-soft: #e8e7fd;
       --coral: #c84b3d;
       --coral-soft: #fae8e4;
       --gold: #9a650f;
-      --shadow: 0 18px 48px rgba(23, 35, 31, .12)
+      --shadow: 0 18px 48px rgba(23, 32, 51, .12)
     }
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --ink: #edf5f1;
-      --muted: #a9b9b1;
-      --paper: #101714;
-      --surface: #17201c;
-      --soft: #202b26;
-      --line: #34443c;
-      --green: #61d6aa;
-      --green-dark: #8ce5c3;
-      --mint: #173c2f;
+      --ink: #f1f5f9;
+      --muted: #9aa8bc;
+      --paper: #07080f;
+      --surface: #10121c;
+      --soft: #181b29;
+      --line: #282c3e;
+      --ok: #34d399;
+      --accent: #8f98fa;
+      --accent-strong: #a5b4fc;
+      --accent-soft: #1e1d44;
       --coral: #ff8b7c;
       --coral-soft: #45251f;
       --gold: #efbd67;
@@ -91,7 +94,7 @@
     a { color: inherit }
     img { max-width: 100% }
     button { color: inherit; font: inherit }
-    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
     .shell { width: min(1160px, calc(100% - 40px)); margin-inline: auto }
 
     .site-header {
@@ -104,7 +107,7 @@
     }
     nav { display: flex; min-height: 68px; gap: 28px; align-items: center }
     .brand { display: flex; gap: 10px; align-items: center; font: 800 1rem Manrope; text-decoration: none }
-    .mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--green-dark); color: #fff }
+    .mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--accent-fill); color: #fff }
     .mark svg, .button svg, .point svg { width: 19px }
     .links { display: flex; gap: 24px; margin-left: auto }
     .links a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none }
@@ -113,26 +116,26 @@
 
     .hero { overflow: hidden; padding: 78px 0 64px }
     .hero-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(460px, 1.1fr); gap: 62px; align-items: center }
-    .eyebrow { display: flex; gap: 9px; align-items: center; color: var(--green); font-size: .72rem; font-weight: 800; text-transform: uppercase }
-    .eyebrow:before { width: 22px; height: 2px; background: var(--green); content: '' }
+    .eyebrow { display: flex; gap: 9px; align-items: center; color: var(--accent); font-size: .72rem; font-weight: 800; text-transform: uppercase }
+    .eyebrow:before { width: 22px; height: 2px; background: var(--accent); content: '' }
     h1, h2, h3 { margin-top: 0; font-family: Manrope, sans-serif; letter-spacing: 0 }
     h1 { max-width: 690px; margin: 16px 0 22px; font-size: clamp(2.65rem, 5.5vw, 5.15rem); line-height: .98 }
-    h1 span { color: var(--green) }
+    h1 span { color: var(--accent) }
     .lead { max-width: 610px; margin: 0; color: var(--muted); font-size: 1.1rem }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px }
     .button { display: inline-flex; min-height: 46px; padding: 11px 18px; gap: 8px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); font-weight: 700; text-decoration: none }
-    .button:hover { border-color: var(--green); transform: translateY(-1px) }
-    .button.primary { border-color: var(--green-dark); background: var(--green-dark); color: #fff }
+    .button:hover { border-color: var(--accent); transform: translateY(-1px) }
+    .button.primary { border-color: transparent; background: var(--accent-fill) border-box; color: #fff }
     .hero-visual { position: relative; padding: 28px 0 0 }
-    .hero-visual:before { position: absolute; inset: 7% 6% 1% 11%; z-index: -1; border-radius: 8px; background: var(--mint); content: ''; transform: rotate(2deg) }
-    .hero-visual img { display: block; width: 100%; filter: drop-shadow(0 22px 24px rgba(13, 47, 36, .2)); transform: rotate(-1deg) }
+    .hero-visual:before { position: absolute; inset: 7% 6% 1% 11%; z-index: -1; border-radius: 8px; background: var(--accent-soft); content: ''; transform: rotate(2deg) }
+    .hero-visual img { display: block; width: 100%; filter: drop-shadow(0 22px 24px rgba(23, 32, 51, .22)); transform: rotate(-1deg) }
     .hero-note { position: absolute; right: 0; bottom: 3%; max-width: 225px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--coral); border-radius: 6px; background: var(--surface); box-shadow: var(--shadow); font-size: .82rem; font-weight: 600 }
 
     .proof { border-block: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 72%, transparent) }
     .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr) }
     .proof-grid div { padding: 24px; text-align: center }
     .proof-grid div + div { border-left: 1px solid var(--line) }
-    .proof strong { display: block; color: var(--green); font: 800 1.35rem Manrope }
+    .proof strong { display: block; color: var(--accent); font: 800 1.35rem Manrope }
     .proof span { color: var(--muted); font-size: .78rem }
 
     section { padding: 88px 0 }
@@ -141,11 +144,11 @@
     .section-head p { margin: 0; color: var(--muted); font-size: 1.02rem }
     .decision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
     .decision { min-height: 238px; padding: 24px; border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 7px; background: var(--surface) }
-    .decision.best { border-top-color: var(--green); box-shadow: var(--shadow) }
-    .decision .label { color: var(--green); font-size: .7rem; font-weight: 800; text-transform: uppercase }
+    .decision.best { border-top-color: var(--accent); box-shadow: var(--shadow) }
+    .decision .label { color: var(--accent); font-size: .7rem; font-weight: 800; text-transform: uppercase }
     .decision h3 { margin: 10px 0 9px; font-size: 1.12rem }
     .decision p { margin: 0; color: var(--muted); font-size: .9rem }
-    .decision a { display: inline-block; margin-top: 18px; color: var(--green); font-size: .86rem; font-weight: 700 }
+    .decision a { display: inline-block; margin-top: 18px; color: var(--accent); font-size: .86rem; font-weight: 700 }
 
     .matrix-section { background: color-mix(in srgb, var(--soft) 76%, transparent) }
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: var(--shadow) }
@@ -155,11 +158,11 @@
     th:first-child, td:first-child { position: sticky; left: 0; z-index: 1; min-width: 145px; background: var(--surface); box-shadow: 1px 0 var(--line) }
     th:first-child { z-index: 2; background: var(--soft) }
     tbody tr:last-child td { border-bottom: 0 }
-    tbody tr.featured td { background: color-mix(in srgb, var(--mint) 72%, var(--surface)) }
-    tbody tr.featured td:first-child { background: var(--mint) }
+    tbody tr.featured td { background: color-mix(in srgb, var(--accent-soft) 72%, var(--surface)) }
+    tbody tr.featured td:first-child { background: var(--accent-soft) }
     .product-name { display: block; font: 800 .95rem Manrope }
     .product-type { display: block; color: var(--muted); font-size: .72rem }
-    .yes { color: var(--green); font-weight: 800 }
+    .yes { color: var(--ok); font-weight: 800 }
     .no { color: var(--muted) }
     .partial { color: var(--gold); font-weight: 700 }
     .table-note { margin: 14px 0 0; color: var(--muted); font-size: .78rem }
@@ -169,12 +172,12 @@
     .difference > div > p { color: var(--muted) }
     .points { display: grid; gap: 12px }
     .point { display: grid; grid-template-columns: 42px 1fr; gap: 15px; padding: 20px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface) }
-    .point-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 6px; background: var(--mint); color: var(--green) }
+    .point-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 6px; background: var(--accent-soft); color: var(--accent) }
     .point h3 { margin: 0 0 4px; font-size: 1rem }
     .point p { margin: 0; color: var(--muted); font-size: .86rem }
 
     .fit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px }
-    .fit { padding: 25px; border-left: 4px solid var(--green); background: var(--surface) }
+    .fit { padding: 25px; border-left: 4px solid var(--accent); background: var(--surface) }
     .fit.alt { border-left-color: var(--coral) }
     .fit h3 { margin-bottom: 8px; font-size: 1.05rem }
     .fit p { margin: 0; color: var(--muted); font-size: .9rem }
@@ -185,13 +188,13 @@
     .source-box p { margin: 0 0 15px; color: var(--muted); font-size: .86rem }
     .source-links { display: flex; flex-wrap: wrap; gap: 9px }
     .source-links a { padding: 7px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-size: .78rem; font-weight: 600; text-decoration: none }
-    .source-links a:hover { border-color: var(--green); color: var(--ink) }
+    .source-links a:hover { border-color: var(--accent); color: var(--ink) }
 
     .cta { padding: 0 0 88px }
-    .cta-panel { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 40px; border-radius: 8px; background: var(--green-dark); color: #fff }
+    .cta-panel { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 40px; border-radius: 8px; background: var(--accent-fill); color: #fff }
     .cta h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1 }
     .cta p { max-width: 650px; margin: 0; color: rgba(255, 255, 255, .78) }
-    .cta .button { background: #fff; color: #123326; white-space: nowrap }
+    .cta .button { background: #fff; color: #312e81; white-space: nowrap }
     footer { border-top: 1px solid var(--line); background: var(--surface) }
     .footer { display: flex; min-height: 110px; gap: 24px; align-items: center; justify-content: space-between; color: var(--muted); font-size: .82rem }
     .footer div { display: flex; flex-wrap: wrap; gap: 18px }
@@ -233,7 +236,7 @@
   <header class="site-header">
     <nav class="shell" aria-label="Main navigation">
       <a class="brand" href="../"><span class="mark"><i data-lucide="video"></i></span>MiroTalk</a>
-      <div class="links"><a href="#compare">Compare</a><a href="#difference">Why MiroTalk</a><a href="../projects/">Products</a><a href="../license/">Licensing</a></div>
+      <div class="links"><a href="#compare">Compare</a><a href="#difference">Why MiroTalk</a><a href="projects.html">Products</a><a href="../license/">Licensing</a></div>
       <button class="theme" id="theme" type="button" aria-label="Switch color theme"></button>
     </nav>
   </header>
@@ -274,7 +277,7 @@
           <p>Hosted suites optimize for convenience inside their ecosystems. Open platforms optimize for ownership and adaptation. Start with that distinction before comparing feature checklists.</p>
         </div>
         <div class="decision-grid">
-          <article class="decision best reveal"><span class="label">Best ownership balance</span><h3>MiroTalk</h3><p>Choose MiroTalk for self-hosting, full source access, product-specific architectures, iframe and REST integration, and a commercial path for private products.</p><a href="../projects/">Choose a MiroTalk product →</a></article>
+          <article class="decision best reveal"><span class="label">Best ownership balance</span><h3>MiroTalk</h3><p>Choose MiroTalk for self-hosting, full source access, product-specific architectures, iframe and REST integration, and a commercial path for private products.</p><a href="projects.html">Choose a MiroTalk product →</a></article>
           <article class="decision reveal"><span class="label">Best familiar hosted meeting</span><h3>Zoom</h3><p>A mature hosted workplace with broad meeting workflows, apps, room systems, and AI features. Strong when operational ownership is not the goal.</p><a href="mirotalk-vs-zoom.html">Read MiroTalk vs Zoom →</a></article>
           <article class="decision reveal"><span class="label">Best Google workflow</span><h3>Google Meet</h3><p>A natural fit for organizations centered on Gmail, Calendar, Drive, Docs, and the wider Google Workspace subscription.</p><a href="https://workspace.google.com/products/meet/">Official Meet page →</a></article>
           <article class="decision reveal"><span class="label">Best Microsoft workflow</span><h3>Microsoft Teams</h3><p>A broad collaboration suite for organizations already standardized on Microsoft 365, identity, chat, files, and Office workflows.</p><a href="https://www.microsoft.com/microsoft-teams/">Official Teams page →</a></article>
@@ -356,7 +359,7 @@
   </main>
 
   <footer>
-    <div class="shell footer"><span>© 2026 MiroTalk. Comparison reviewed 4 September 2026.</span><div><a href="../">Documentation</a><a href="../projects/">Products</a><a href="../license/">Licensing</a><a href="mailto:miroslav.pejic.85@gmail.com">Contact</a></div></div>
+    <div class="shell footer"><span>© 2026 MiroTalk. Comparison reviewed 4 September 2026.</span><div><a href="../">Documentation</a><a href="projects.html">Products</a><a href="../license/">Licensing</a><a href="mailto:miroslav.pejic.85@gmail.com">Contact</a></div></div>
   </footer>
 
   <script>

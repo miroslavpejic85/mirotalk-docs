@@ -8,7 +8,7 @@ description: Explore the MiroTalk suite for meetings, private calls, broadcastin
 	<h1>MiroTalk WebRTC suite</h1>
 	<p>Meet, call, broadcast, schedule, and operate real-time communication from the browser. Use each application independently or combine them around a managed or self-hosted workflow.</p>
 	<div class="editorial-actions">
-		<a class="md-button md-button--primary" href="/projects/">Choose a product</a>
+		<a class="md-button md-button--primary" href="/sites/projects/">Choose a product</a>
 		<a class="md-button" href="/overview/">Compare architectures</a>
 		<a class="md-button" href="/build/">Build with MiroTalk</a>
 	</div>
@@ -29,7 +29,7 @@ description: Explore the MiroTalk suite for meetings, private calls, broadcastin
 	<a class="suite-product suite-desktop" href="/mirotalk-desktop/"><strong>DESKTOP</strong><span>Tray app to create and join meetings</span><small>Explore product</small></a>
 </div>
 
-The [product chooser](../projects/index.md) recommends a starting point by workflow. The [architecture comparison](../overview/index.md) explains media paths, security boundaries, integrations, and operating trade-offs.
+The [product chooser](../sites/projects.html) recommends a starting point by workflow. The [architecture comparison](../overview/index.md) explains media paths, security boundaries, integrations, and operating trade-offs.
 
 ## Embed MiroTalk
 
@@ -69,7 +69,7 @@ The products provide deployment guides for Node.js, PM2, Docker, HTTPS, networki
 | Path | Start here |
 | --- | --- |
 | Use a managed service | [Start MiroTalk Cloud]({{ links.cloud }}) |
-| Self-host the projects | [Choose a product](../projects/index.md) |
+| Self-host the projects | [Choose a product](../sites/projects.html) |
 | Integrate APIs and iframes | [Build with MiroTalk](../build/index.md) |
 | Review licensing | [Official licensing options](../license/index.md) |
 | Evaluate the complete package | [MiroTalk Ultimate](../mirotalk-ultimate/index.md) |

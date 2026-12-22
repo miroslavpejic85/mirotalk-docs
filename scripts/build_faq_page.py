@@ -215,26 +215,28 @@ def render_body(sections: list[dict]) -> tuple[str, str, str, str, int]:
 STYLE = """
     :root {
       color-scheme: light;
-      --ink: #18231f; --muted: #607069; --paper: #f7f9f7; --surface: #fff;
-      --soft: #edf2ef; --line: #d8e2dc; --green: #087f5b; --green2: #056347;
-      --mint: #dff5eb; --blue: #1769aa; --bluebg: #e5f2fb; --coral: #d9503f;
+      --ink: #172033; --muted: #536071; --paper: #f8fafc; --surface: #fff;
+      --soft: #eef2f7; --line: #dbe2ec; --accent-fill: linear-gradient(135deg, #4338ca, #6d28d9);
+      --accent: #4f46e5; --accent-strong: #4338ca;
+      --accent-soft: #e8e7fd; --coral: #d9503f;
       --coralbg: #fbe9e5; --gold: #a76808; --goldbg: #fff1d4; --mark: #fff0a8;
-      --shadow: 0 18px 50px #18231f17; --accent-bg: var(--green2); --accent-fg: #fff
+      --shadow: 0 18px 50px #17203317; --accent-bg: var(--accent-fill); --accent-fg: #fff
     }
     [data-theme="dark"] {
       color-scheme: dark;
-      --ink: #edf5f1; --muted: #a7b7af; --paper: #101714; --surface: #17201c;
-      --soft: #202b26; --line: #33423b; --green: #61d6aa; --green2: #8ce5c3;
-      --mint: #173c2f; --blue: #79b9e8; --bluebg: #173247; --coral: #ff8b7c;
+      --ink: #f1f5f9; --muted: #9aa8bc; --paper: #07080f; --surface: #10121c;
+      --soft: #181b29; --line: #282c3e;
+      --accent: #8f98fa; --accent-strong: #a5b4fc;
+      --accent-soft: #1e1d44; --coral: #ff8b7c;
       --coralbg: #45251f; --gold: #efbd67; --goldbg: #3d311d; --mark: #5c4b12;
-      --shadow: 0 18px 50px #0004; --accent-fg: #102119
+      --shadow: 0 18px 50px #0004
     }
     * { box-sizing: border-box }
     html { scroll-behavior: smooth; scroll-padding-top: 140px }
     body { margin: 0; color: var(--ink); font: 16px/1.65 'DM Sans', sans-serif; background: linear-gradient(90deg, color-mix(in srgb, var(--line) 38%, transparent) 1px, transparent 1px) 0 0/42px 42px, linear-gradient(color-mix(in srgb, var(--line) 38%, transparent) 1px, transparent 1px) 0 0/42px 42px, var(--paper) }
     body:before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent, var(--paper) 65rem); pointer-events: none }
-    a { color: var(--blue) } button, input { color: inherit; font: inherit }
-    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px }
+    a { color: var(--accent) } button, input { color: inherit; font: inherit }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
     [hidden] { display: none !important }
     svg { flex: none }
     .skip-link {
@@ -255,8 +257,7 @@ STYLE = """
     .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(16px) }
     nav { display: flex; min-height: 68px; gap: 28px; align-items: center }
     .brand { display: flex; gap: 10px; align-items: center; color: var(--ink); font: 800 1rem Manrope, sans-serif; text-decoration: none }
-    .mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--green2); color: #fff }
-    [data-theme="dark"] .mark { color: #102119 }
+    .mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--accent-fill); color: #fff }
     .mark svg { width: 19px; height: 19px }
     .links { display: flex; gap: 24px; margin-left: auto }
     .links a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none }
@@ -264,16 +265,16 @@ STYLE = """
     .theme { display: grid; width: 40px; height: 40px; padding: 0; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); cursor: pointer }
     h1, h2, h3 { margin-top: 0; font-family: Manrope, sans-serif; line-height: 1.12; letter-spacing: 0 }
 
-    .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--mint), transparent) }
+    .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--accent-soft), transparent) }
     .hero .shell { max-width: 800px; text-align: center }
-    .eyebrow { display: inline-flex; gap: 8px; align-items: center; margin: 0; color: var(--green); font-size: .77rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; margin: 0; color: var(--accent); font-size: .77rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase }
     .eyebrow:before { content: ''; width: 28px; height: 2px; background: currentColor }
     h1 { margin: 16px 0 14px; font-size: clamp(2.4rem, 5.5vw, 4rem) }
     .lead { margin: 0 auto 26px; max-width: 54ch; color: var(--muted); font-size: 1.16rem }
     .searchbox { position: relative }
     .searchbox > svg { position: absolute; top: 50%; left: 18px; width: 20px; height: 20px; color: var(--muted); transform: translateY(-50%); pointer-events: none }
     .search { width: 100%; padding: 16px 48px 16px 50px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 1.05rem; box-shadow: var(--shadow) }
-    .search:focus { border-color: var(--green); outline: none }
+    .search:focus { border-color: var(--accent); outline: none }
     .search::-webkit-search-cancel-button { display: none }
     .clear { position: absolute; top: 50%; right: 10px; display: none; width: 34px; height: 34px; padding: 0; place-items: center; border: 0; border-radius: 50%; background: var(--soft); cursor: pointer; transform: translateY(-50%) }
     .clear.visible { display: grid }
@@ -281,7 +282,7 @@ STYLE = """
     .kbd-hint { margin: 10px 0 0; color: var(--muted); font-size: .84rem }
     .popular { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 18px; color: var(--muted); font-size: .88rem }
     .popular a { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none }
-    .popular a:hover { border-color: var(--green); color: var(--green) }
+    .popular a:hover { border-color: var(--accent); color: var(--accent) }
 
 
     .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: start; padding: 48px 0 72px }
@@ -303,26 +304,26 @@ STYLE = """
     .status .actions { display: flex; gap: 6px }
     .active-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 2px }
     .chip { display: inline-flex; min-height: 34px; gap: 7px; align-items: center; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: .8rem; font-weight: 600; cursor: pointer }
-    .chip:hover { border-color: var(--green); color: var(--green) }
+    .chip:hover { border-color: var(--accent); color: var(--accent) }
     .chip .x { color: var(--muted); font-weight: 700 }
     .link-button { min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: .82rem; font-weight: 600; cursor: pointer }
-    .link-button:hover { border-color: var(--green); color: var(--green) }
-    .link-button.primary { border-color: var(--accent-bg); background: var(--accent-bg); color: var(--accent-fg) }
-    .link-button.primary:hover { border-color: var(--green); background: var(--green); color: #fff }
+    .link-button:hover { border-color: var(--accent); color: var(--accent) }
+    .link-button.primary { border-color: transparent; background: var(--accent-bg) border-box; color: var(--accent-fg) }
+    .link-button.primary:hover { border-color: transparent; color: #fff; filter: brightness(1.12) }
     .sections { display: flex; flex-direction: column }
     .faq-section { display: flex; flex-direction: column; margin-top: 28px }
     .faq-section h2 { order: -1; display: flex; gap: 12px; align-items: center; margin-bottom: 14px; font-size: 1.3rem }
-    .faq-section h2 .icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 7px; background: var(--soft); color: var(--green) }
+    .faq-section h2 .icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 7px; background: var(--soft); color: var(--accent) }
     .faq-section h2 svg { width: 18px; height: 18px }
     .qa { margin-bottom: 10px; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color .15s }
-    .qa:hover { border-left-color: var(--green) }
-    .qa[open] { border-left-color: var(--green); box-shadow: var(--shadow) }
+    .qa:hover { border-left-color: var(--accent) }
+    .qa[open] { border-left-color: var(--accent); box-shadow: var(--shadow) }
     .qa summary { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 18px; font-size: 1.04rem; font-weight: 600; line-height: 1.4; cursor: pointer; list-style: none }
     .qa summary::-webkit-details-marker { display: none }
-    .qa summary::after { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23056347' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat; content: '' }
-    .qa[open] summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23056347' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E") }
-    [data-theme="dark"] .qa summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238ce5c3' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") }
-    [data-theme="dark"] .qa[open] summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238ce5c3' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E") }
+    .qa summary::after { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat; content: '' }
+    .qa[open] summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E") }
+    [data-theme="dark"] .qa summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a5b4fc' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") }
+    [data-theme="dark"] .qa[open] summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a5b4fc' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E") }
     .qwrap { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
     .snippet { color: var(--muted); font-size: .86rem; font-weight: 400; line-height: 1.5 }
     .qa[open] .snippet { display: none }
@@ -352,7 +353,7 @@ STYLE = """
     .empty.visible { display: block }
     .empty strong { display: block; margin-bottom: 6px; color: var(--ink); font-size: 1.12rem; font-family: Manrope, sans-serif }
     .empty .link-button { margin-top: 12px }
-    .help { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-top: 28px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--mint) }
+    .help { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-top: 28px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--accent-soft) }
     .help h2 { margin-bottom: 4px; font-size: 1.2rem }
     .help p { margin: 0; color: var(--muted) }
     .button { display: inline-flex; min-height: 46px; gap: 8px; align-items: center; justify-content: center; padding: 0 18px; border-radius: 7px; background: var(--accent-bg); color: var(--accent-fg); font-weight: 700; text-decoration: none; transition: transform .16s }
@@ -372,7 +373,7 @@ STYLE = """
     .quick a { display: grid; min-height: 96px; grid-template-columns: 52px 1fr; gap: 15px; align-items: center; padding: 16px 20px; background: var(--surface); color: var(--ink); text-decoration: none }
     .quick a:last-child:nth-child(odd) { grid-column: 1 / -1 }
     .quick a:hover { background: var(--soft) }
-    .quick .code { display: grid; width: 52px; height: 44px; place-items: center; border-radius: 7px; background: var(--mint); color: var(--green2); font: 800 .7rem Manrope, sans-serif }
+    .quick .code { display: grid; width: 52px; height: 44px; place-items: center; border-radius: 7px; background: var(--accent-soft); color: var(--accent-strong); font: 800 .7rem Manrope, sans-serif }
     .quick strong { display: block; font-family: Manrope, sans-serif }
     .quick small { display: block; color: var(--muted); font-size: .86rem; line-height: 1.45 }
     kbd { padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--surface); font: .8em monospace }
@@ -650,7 +651,7 @@ def build_page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{safe_description}">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#f5f8f5">
+  <meta name="theme-color" content="#f8fafc">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MiroTalk">
   <meta property="og:title" content="{safe_title}">

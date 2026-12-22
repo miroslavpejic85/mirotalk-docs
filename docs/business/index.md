@@ -18,7 +18,7 @@ description: Explore MiroTalk solutions for video SaaS, education, consultations
 | Business goal | Relevant MiroTalk path | Start here |
 | --- | --- | --- |
 | Launch a video SaaS | Accounts, scheduling, meetings, APIs, and subscription billing | [MiroTalk WEB](../mirotalk-web/index.md) and [Stripe billing](../mirotalk-web/stripe.md) |
-| Deliver classes or consultations | Group rooms, private calls, screen sharing, and collaboration tools where supported | [Choose a product](../projects/index.md) |
+| Deliver classes or consultations | Group rooms, private calls, screen sharing, and collaboration tools where supported | [Choose a product](../sites/projects.html) |
 | Add customer support video | Click-to-call, agent availability, or direct one-to-one calls | [MiroTalk CME](../mirotalk-cme/index.md) or [MiroTalk C2C](../mirotalk-c2c/index.md) |
 | Run webinars or events | Moderated group meetings or one-to-many broadcasting | [MiroTalk SFU](../mirotalk-sfu/index.md) or [MiroTalk BRO](../mirotalk-bro/index.md) |
 | Deliver client projects | Embedding, direct links, REST APIs, webhooks, and white-label options | [Build with MiroTalk](../build/index.md) |
@@ -60,7 +60,7 @@ Self-hosting provides control, not automatic compliance or unlimited scale. Your
 
 ## Plan the commercial path
 
-1. [Choose the product](../projects/index.md) that matches the communication workflow.
+1. [Choose the product](../sites/projects.html) that matches the communication workflow.
 2. [Compare architectures](../overview/index.md) and identify integration requirements.
 3. Decide between the managed service and [self-hosting](../self-host/index.md).
 4. Validate the workflow, security controls, and representative load.

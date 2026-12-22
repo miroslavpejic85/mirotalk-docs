@@ -81,7 +81,7 @@ Need more than a quick answer? These guides cover the details.
         <span class="chooser-code">FAQ</span>
         <span class="chooser-copy"><strong>Interactive FAQ</strong><small>Search and filter every answer in the visual view</small></span>
     </a>
-    <a class="chooser-choice choice-p2p" href="../projects/">
+    <a class="chooser-choice choice-p2p" href="../sites/projects.html">
         <span class="chooser-code">PICK</span>
         <span class="chooser-copy"><strong>Choose a product</strong><small>Match a goal to the right MiroTalk product</small></span>
     </a>

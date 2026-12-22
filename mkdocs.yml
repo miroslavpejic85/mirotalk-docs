@@ -15,7 +15,8 @@ nav:
   - Use MiroTalk:
     - Overview: use/index.md
     - MiroTalk Cloud: cloud/index.md
-    - Choose a product: projects/index.md
+    - Choose a product: sites/projects.html
+    - Compare products: projects/index.md
     - Compare architectures: overview/index.md
     - Visual overview: sites/overview.html
     - Explore the suite: about/index.md

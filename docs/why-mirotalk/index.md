@@ -9,7 +9,7 @@ description: Compare building WebRTC from zero with adopting MiroTalk applicatio
     <p>MiroTalk provides working communication applications and documented integration paths across several WebRTC architectures. Your team can start from an existing system while retaining a self-hosted path.</p>
     <div class="editorial-actions">
         <a class="md-button md-button--primary" href="#compare-the-engineering-surface">Compare the engineering surface</a>
-        <a class="md-button" href="/projects/">Choose a product</a>
+        <a class="md-button" href="/sites/projects/">Choose a product</a>
     </div>
 </header>
 

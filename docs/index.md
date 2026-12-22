@@ -8,7 +8,7 @@ description: "Learn how to deploy, configure and customize MiroTalk for self-hos
   <h1>MiroTalk Documentation</h1>
   <p>Build, deploy, or simply use your own video communication platform.</p>
   <div class="home-hero-links">
-    <a class="md-button md-button--primary" href="/projects/">Choose a product</a>
+    <a class="md-button md-button--primary" href="/sites/projects/">Choose a product</a>
     <a class="md-button" href="/story/">What is MiroTalk?</a>
   </div>
 </header>
@@ -59,7 +59,7 @@ MiroTalk is a suite of browser-based WebRTC applications for meetings, private c
 
 ## Which MiroTalk product should I use?
 
-Choose by workflow rather than technical terminology. The [product chooser](./projects/index.md) explains architecture and trade-offs in detail.
+Choose by workflow rather than technical terminology. The [product chooser](./sites/projects.html) explains architecture and trade-offs in detail.
 
 | Your goal | Recommended product | Try it |
 | :--- | :--- | :--- |

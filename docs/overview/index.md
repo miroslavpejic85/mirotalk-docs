@@ -10,7 +10,7 @@ description: Compare MiroTalk media architectures, security boundaries, capabili
     <div class="editorial-actions">
         <a class="md-button md-button--primary" href="#compare-media-architectures">Compare architectures</a>
         <a class="md-button" href="/sites/overview/">Visual overview</a>
-        <a class="md-button" href="/projects/">Choose by workflow</a>
+        <a class="md-button" href="/sites/projects/">Choose by workflow</a>
     </div>
 </header>
 
@@ -22,7 +22,7 @@ description: Compare MiroTalk media architectures, security boundaries, capabili
 
 !!! info "Looking for a recommendation?"
 
-    Start with the [product chooser](../projects/index.md). This page is a technical reference, not a sizing promise. Validate capacity and infrastructure in your own environment.
+    Start with the [product chooser](../sites/projects.html). This page is a technical reference, not a sizing promise. Validate capacity and infrastructure in your own environment.
 
 ## Product roles
 
@@ -159,7 +159,7 @@ Do not treat a CPU, RAM, storage, or participant figure as a universal minimum o
 
 | Goal | Destination |
 | --- | --- |
-| Decide which workflow fits | [Choose a MiroTalk product](../projects/index.md) |
+| Decide which workflow fits | [Choose a MiroTalk product](../sites/projects.html) |
 | Avoid operating infrastructure | [Start MiroTalk Cloud]({{ links.cloud }}) |
 | Deploy open-source MiroTalk | [Open the self-hosting path](../self-host/index.md) |
 | Integrate an API or iframe | [Open the developer path](../build/index.md) |

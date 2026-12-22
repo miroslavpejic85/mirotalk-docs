@@ -30,7 +30,7 @@ With MiroTalk Cloud, you do not need to manage:
 | **MiroTalk Open Source** | You want to deploy and operate MiroTalk on infrastructure you control. |
 | **Commercial or Enterprise** | You need commercial licensing, white-label requirements, or business services. |
 
-[Choose a MiroTalk product](../projects/index.md){ .md-button }
+[Choose a MiroTalk product](../sites/projects.html){ .md-button }
 [Explore self-hosting](../self-host/index.md){ .md-button }
 
 ## Powered by MiroTalk WEB
