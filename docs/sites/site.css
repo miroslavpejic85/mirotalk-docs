@@ -144,6 +144,21 @@ details[open] summary::after { transform: rotate(45deg); }
 .answer { padding: 14px 20px 18px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 14px; }
 .cta { padding: 72px 40px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--bg-2) 88%, transparent); text-align: center; box-shadow: var(--shadow-md); }
 .cta .lead { max-width: 520px; margin: 16px auto 34px; }
+.license-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 760px; margin-inline: auto; }
+.license-card { display: flex; flex-direction: column; padding: 32px 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--bg-2) 84%, transparent); text-align: left; }
+.license-card--featured { border-color: rgba(79, 70, 229, .5); box-shadow: var(--shadow-glow); }
+.license-card__label { color: var(--indigo-lite); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.license-card__price { margin-top: 10px; color: var(--text-1); font-size: 44px; font-weight: 900; line-height: 1; }
+.license-card__note { margin-top: 6px; color: var(--text-3); font: 12px var(--mono); }
+.license-card__fit { margin: 20px 0 14px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); font-size: 13px; line-height: 1.55; }
+.license-card__fit strong { display: block; margin-bottom: 2px; color: var(--text-1); font-size: 14px; }
+.license-card ul { flex: 1; margin-bottom: 22px; }
+.license-card .check { padding: 5px 0; }
+.license-card .check .fa-xmark { color: var(--text-3); }
+.license-card .btn { width: 100%; }
+.license-links { margin-top: 24px; color: var(--text-3); font-size: 14px; text-align: center; }
+.license-links a { color: var(--indigo-lite); font-weight: 600; }
+.license-links a:hover { text-decoration: underline; }
 .product-card { overflow: hidden; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--bg-2) 84%, transparent); }
 .product-card .mockup { margin: 16px 16px 0; box-shadow: none; }
 .product-body { padding: 20px 20px 26px; }
@@ -157,6 +172,7 @@ details[open] summary::after { transform: rotate(45deg); }
   .nav-links { display: none; }
   .hero { padding-top: 80px; }
   .split { grid-template-columns: 1fr; }
+  .license-grid { grid-template-columns: 1fr; }
   .stats { gap: 28px; }
   .footer-inner { align-items: flex-start; flex-direction: column; }
 }
