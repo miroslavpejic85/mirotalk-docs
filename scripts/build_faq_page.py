@@ -78,7 +78,10 @@ def site_route(reference: str) -> str:
         path = path[: -len("index.md")] if path.endswith("/index.md") else path[:-3] + "/"
     elif path.endswith(".html") and path.startswith("/sites/"):
         path = path[: -len(".html")] + "/"
-    return urlunsplit(("", "", path, parsed.query, parsed.fragment))
+    query = parsed.query
+    if path == "/sites/projects/" and not query:
+        query = "palette=indigo"  # Projects is green by default; match this page
+    return urlunsplit(("", "", path, query, parsed.fragment))
 
 
 def render_answer(lines: list[str]) -> str:

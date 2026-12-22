@@ -26,30 +26,98 @@
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
   <title>MiroTalk Projects — Which One Should I Choose?</title>
   <script src="../javascripts/product-theme.js"></script>
+  <script>
+    if (new URLSearchParams(location.search).get('palette') === 'indigo') document.documentElement.dataset.palette = 'indigo';
+  </script>
   <style>
     :root {
       color-scheme: light;
-      --ink: #172033;
-      --muted: #536071;
-      --paper: #f8fafc;
+      --ink: #18231f;
+      --muted: #607069;
+      --paper: #f7f9f7;
       --surface: #fff;
-      --soft: #eef2f7;
-      --line: #dbe2ec;
-      --accent-fill: linear-gradient(135deg, #4338ca, #6d28d9);
-      --accent: #4f46e5;
-      --accent-strong: #4338ca;
-      --accent-soft: #e8e7fd;
-      --blue: #0e7490;
-      --bluebg: #dff3f8;
+      --soft: #edf2ef;
+      --line: #d8e2dc;
+      --accent: #087f5b;
+      --accent-strong: #056347;
+      --accent-soft: #dff5eb;
+      --accent-fill: #056347;
+      --on-fill: #fff;
+      --panel: #056347;
+      --on-white: #123326;
+      --pick: #64d8ad;
+      --result: #64d8ad;
+      --on-result: #102119;
+      --chip: #102119;
+      --on-chip: #fff;
+      --support: #101714;
+      --support-fade: #0a100df7;
+      --support-text: #b5c2bc;
+      --support-line: #45534d;
+      --support-button: #26312c;
+      --glow: #087f5b30, #61d6aa1c 45%;
+      --glow-left: #61d6aa1f;
+      --glow-right: #efbd6717;
+      --blue: #1769aa;
       --coral: #d9503f;
-      --coralbg: #fbe9e5;
       --gold: #a76808;
       --goldbg: #fff1d4;
-      --shadow: 0 18px 50px #17203317
+      --shadow: 0 18px 50px #18231f17
     }
 
     [data-theme=dark] {
       color-scheme: dark;
+      --ink: #edf5f1;
+      --muted: #a7b7af;
+      --paper: #101714;
+      --surface: #17201c;
+      --soft: #202b26;
+      --line: #33423b;
+      --accent: #61d6aa;
+      --accent-strong: #8ce5c3;
+      --accent-soft: #173c2f;
+      --accent-fill: #8ce5c3;
+      --on-fill: #102119;
+      --chooser: #12291f;
+      --blue: #79b9e8;
+      --coral: #ff8b7c;
+      --gold: #efbd67;
+      --goldbg: #3d311d;
+      --shadow: 0 18px 50px #0004
+    }
+
+    /* Same page opened as projects.html?palette=indigo, for links from the indigo pages */
+    [data-palette=indigo] {
+      --ink: #172033;
+      --muted: #536071;
+      --paper: #f8fafc;
+      --soft: #eef2f7;
+      --line: #dbe2ec;
+      --accent: #4f46e5;
+      --accent-strong: #4338ca;
+      --accent-soft: #e8e7fd;
+      --accent-fill: linear-gradient(135deg, #4338ca, #6d28d9);
+      --on-fill: #fff;
+      --panel: linear-gradient(135deg, #4338ca, #6d28d9);
+      --on-white: #312e81;
+      --pick: #a5b4fc;
+      --result: linear-gradient(135deg, #4338ca, #6d28d9);
+      --on-result: #fff;
+      --chip: #fff;
+      --on-chip: #312e81;
+      --support: #0e1018;
+      --support-fade: #07080ff7;
+      --support-text: #a8b3c4;
+      --support-line: #363b50;
+      --support-button: #1c2032;
+      --glow: #4f46e547, #7c3aed24 45%;
+      --glow-left: #22d3ee17;
+      --glow-right: #10b98112;
+      --blue: #0e7490;
+      --shadow: 0 18px 50px #17203317
+    }
+
+    [data-palette=indigo][data-theme=dark] {
       --ink: #f1f5f9;
       --muted: #9aa8bc;
       --paper: #07080f;
@@ -59,12 +127,8 @@
       --accent: #8f98fa;
       --accent-strong: #a5b4fc;
       --accent-soft: #1e1d44;
+      --chooser: #11132a;
       --blue: #5fd0e6;
-      --bluebg: #0f2f3a;
-      --coral: #ff8b7c;
-      --coralbg: #45251f;
-      --gold: #efbd67;
-      --goldbg: #3d311d;
       --shadow: 0 18px 50px #0004
     }
 
@@ -88,7 +152,7 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(circle at 8% 14%, #22d3ee17, transparent 26rem), radial-gradient(circle at 92% 46%, #10b98112, transparent 30rem), linear-gradient(180deg, transparent, var(--paper) 65rem);
+      background: radial-gradient(circle at 8% 14%, var(--glow-left), transparent 26rem), radial-gradient(circle at 92% 46%, var(--glow-right), transparent 30rem), linear-gradient(180deg, transparent, var(--paper) 65rem);
       pointer-events: none
     }
 
@@ -149,7 +213,7 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      color: #fff;
+      color: var(--on-fill);
       background: var(--accent-fill)
     }
 
@@ -229,7 +293,7 @@
       inset: 0 0 auto;
       z-index: -1;
       height: 640px;
-      background: radial-gradient(ellipse 50% 58% at 50% 32%, #4f46e547, #7c3aed24 45%, transparent);
+      background: radial-gradient(ellipse 50% 58% at 50% 32%, var(--glow), transparent);
       pointer-events: none
     }
 
@@ -288,7 +352,7 @@
     .button.primary {
       border-color: transparent;
       background: var(--accent-fill) border-box;
-      color: #fff
+      color: var(--on-fill)
     }
 
     .button svg {
@@ -449,12 +513,12 @@
     }
 
     [data-theme=dark] .chooser {
-      background: #11132a;
+      background: var(--chooser);
       color: var(--ink)
     }
 
     .chooser .eyebrow {
-      color: #a5b4fc
+      color: var(--pick)
     }
 
     .chooser .intro p {
@@ -480,14 +544,14 @@
 
     .need:hover,
     .need[aria-pressed=true] {
-      border-color: #a5b4fc;
-      background: #a5b4fc24
+      border-color: var(--pick);
+      background: color-mix(in srgb, var(--pick) 14%, transparent)
     }
 
     .need svg {
       width: 22px;
       margin-bottom: 9px;
-      color: #a5b4fc
+      color: var(--pick)
     }
 
     .need span {
@@ -504,8 +568,8 @@
       margin-top: 18px;
       padding: 24px;
       border-radius: 8px;
-      background: var(--accent-fill);
-      color: #fff
+      background: var(--result);
+      color: var(--on-result)
     }
 
     .result-mark {
@@ -514,8 +578,8 @@
       display: grid;
       place-items: center;
       border-radius: 8px;
-      background: #fff;
-      color: #4338ca;
+      background: var(--chip);
+      color: var(--on-chip);
       font: 800 1.2rem Manrope
     }
 
@@ -537,9 +601,9 @@
     }
 
     .result .button {
-      border-color: #fff;
-      background: #fff;
-      color: #312e81;
+      border-color: var(--chip);
+      background: var(--chip);
+      color: var(--on-chip);
       white-space: nowrap
     }
 
@@ -750,7 +814,7 @@
       display: flex;
       align-items: flex-end;
       border-radius: 8px;
-      background: #0e1018;
+      background: var(--support);
       color: #fff
     }
 
@@ -767,7 +831,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(transparent 35%, #07080ff7 68%)
+      background: linear-gradient(transparent 35%, var(--support-fade) 68%)
     }
 
     .support-copy {
@@ -783,13 +847,13 @@
 
     .support-copy p {
       margin: 0;
-      color: #a8b3c4
+      color: var(--support-text)
     }
 
     .support-copy .button {
       margin-top: 18px;
-      border-color: #363b50;
-      background: #1c2032;
+      border-color: var(--support-line);
+      background: var(--support-button);
       color: #fff
     }
 
@@ -978,7 +1042,7 @@
       grid-template-columns: 1fr .9fr;
       align-items: center;
       border-radius: 8px;
-      background: var(--accent-fill);
+      background: var(--panel);
       color: #fff
     }
 
@@ -998,7 +1062,7 @@
     .cta-copy .button {
       margin-top: 14px;
       background: #fff;
-      color: #312e81
+      color: var(--on-white)
     }
 
     .cta-panel img {
