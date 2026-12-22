@@ -23,6 +23,7 @@ All settings are environment variables, read from `.env` in the project root. [`
 | ----------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `LANDING_ENABLED` | `false` | `true` shows a home page at `/` (Start a meeting, Join by name or invite link, features, FAQ); invite links (`/?room=...`) still open the lobby, and leaving a meeting goes back to the home page |
 | `LANDING_SNOW`    | `true`  | Snow on the home page and a Santa hat on its logo from December 1 to January 6 (off when the system asks for reduced motion); `false` turns both off                                              |
+| `LANDING_PRICING` | `false` | `true` adds a Pricing section with MiroTalk LK's licenses to the home page: free under AGPL-3.0, or a commercial license and its price                                                            |
 
 ## LiveKit (required)
 
@@ -42,10 +43,10 @@ All settings are environment variables, read from `.env` in the project root. [`
 
 ## Embedding
 
-| Variable                | Default       | Description                                                                                                                                         |
-| ----------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Variable                | Default       | Description                                                                                                                                          |
+| ----------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `EMBED_ALLOWED_ORIGINS` | – (this site) | Comma-separated origins that may show the app in an `<iframe>` (`https://*.example.com` for any subdomain), see [Integration](integration.md#iframe) |
-| `WIDGET_ONLINE_ROOMS`   | – (none)      | Comma-separated rooms the [support widget](integration.md#show-when-your-team-is-online) may ask about, from any site: is a host or co-host in them |
+| `WIDGET_ONLINE_ROOMS`   | – (none)      | Comma-separated rooms the [support widget](integration.md#show-when-your-team-is-online) may ask about, from any site: is a host or co-host in them  |
 
 ## Host sign-in
 
