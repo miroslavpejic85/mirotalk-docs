@@ -90,7 +90,7 @@ section[id] { scroll-margin-top: 84px; }
 .btn-primary { color: #fff; background: linear-gradient(135deg, #4338ca 0%, #6d28d9 58%, #0e7490 140%); box-shadow: 0 4px 20px rgba(79, 70, 229, .42); }
 .btn-primary:hover { box-shadow: 0 8px 32px rgba(79, 70, 229, .6); }
 .btn-ghost { border-color: var(--border-hi); background: var(--surface); color: var(--text-1); }
-.theme-toggle { flex: none; width: 42px; height: 42px; padding: 0; cursor: pointer; }
+.theme-toggle { flex: none; width: 40px; height: 40px; padding: 0; cursor: pointer; }
 .btn-lg { padding: 17px 32px; font-size: 17px; border-radius: 13px; }
 .hero { position: relative; overflow: hidden; padding: 112px 0 80px; text-align: center; }
 .hero::before { content: ''; position: absolute; inset: 22px max(20px, calc((100vw - var(--max-w)) / 2)) auto; height: min(72vw, 720px); border: 1px solid rgba(129, 140, 248, .1); border-radius: 8px; background: linear-gradient(180deg, rgba(255, 255, 255, .018), transparent 78%); mask-image: linear-gradient(to bottom, #000 60%, transparent); }

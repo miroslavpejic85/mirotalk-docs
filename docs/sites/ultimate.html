@@ -207,7 +207,7 @@ ul  { list-style: none; }
 }
 .site-nav__links a:hover { color: var(--text-1); }
 .site-nav .btn { padding: 9px 16px; font-size: 13px; }
-.site-nav .theme-toggle { flex: none; justify-content: center; width: 38px; height: 38px; padding: 0; }
+.site-nav .theme-toggle { flex: none; justify-content: center; width: 40px; height: 40px; padding: 0; }
 
 /* ─────────────────────────────────────────
    LAYOUT
@@ -1211,7 +1211,7 @@ details[open] summary::after { transform: rotate(45deg); }
     </div>
     <a href="{{ pricing.ultimate.regular.url }}"
        target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buy — {{ pricing.ultimate.regular.price }}</a>
-    <button id="theme" class="btn btn-ghost theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+    <button id="theme" class="btn btn-ghost theme-toggle" type="button" aria-label="Switch color theme"></button>
   </nav>
 </header>
 
@@ -2053,8 +2053,5 @@ details[open] summary::after { transform: rotate(45deg); }
   </div>
 </footer>
 
-<script>
-  document.querySelector('#theme').addEventListener('click', () => window.MiroTalkTheme.toggle());
-</script>
 </body>
 </html>

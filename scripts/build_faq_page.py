@@ -257,14 +257,11 @@ STYLE = """
     .brand { display: flex; gap: 10px; align-items: center; color: var(--ink); font: 800 1rem Manrope, sans-serif; text-decoration: none }
     .mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--green2); color: #fff }
     [data-theme="dark"] .mark { color: #102119 }
-    .mark svg, .theme svg { width: 19px; height: 19px }
+    .mark svg { width: 19px; height: 19px }
     .links { display: flex; gap: 24px; margin-left: auto }
     .links a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none }
     .links a:hover { color: var(--ink) }
     .theme { display: grid; width: 40px; height: 40px; padding: 0; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); cursor: pointer }
-    .theme .sun { display: none }
-    [data-theme="dark"] .theme .moon { display: none }
-    [data-theme="dark"] .theme .sun { display: block }
     h1, h2, h3 { margin-top: 0; font-family: Manrope, sans-serif; line-height: 1.12; letter-spacing: 0 }
 
     .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--mint), transparent) }
@@ -417,7 +414,6 @@ STYLE = """
 SCRIPT = """
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
-      document.getElementById('theme').addEventListener('click', () => window.MiroTalkTheme.toggle());
 
       const heroInput = document.getElementById('search');
       const stickyInput = document.getElementById('search-sticky');
@@ -695,7 +691,7 @@ def build_page(
     <nav class="shell" aria-label="Main navigation">
       <a class="brand" href="../"><span class="mark"><i data-lucide="video"></i></span>MiroTalk</a>
       <div class="links"><a href="../">Documentation</a><a href="../self-host/">Self-host</a><a href="../license/">Licensing</a><a href="../faq/">Classic FAQ</a></div>
-      <button class="theme" id="theme" type="button" aria-label="Switch color theme" title="Switch color theme"><i class="moon" data-lucide="moon"></i><i class="sun" data-lucide="sun"></i></button>
+      <button class="theme" id="theme" type="button" aria-label="Switch color theme"></button>
     </nav>
   </header>
   <div class="stickybar" id="stickybar" role="search" aria-label="Search the FAQ" hidden>

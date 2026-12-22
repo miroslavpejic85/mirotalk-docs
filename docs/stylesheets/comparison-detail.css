@@ -51,11 +51,11 @@ button { color: inherit; font: inherit; }
 .site-header nav { display: flex; min-height: 68px; gap: 26px; align-items: center; }
 .brand { display: flex; gap: 10px; align-items: center; font: 800 1rem Manrope, sans-serif; text-decoration: none; }
 .mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--green-dark); color: #fff; }
-.mark svg, .theme svg, .button svg, .feature-icon svg { width: 19px; }
+.mark svg, .button svg, .feature-icon svg { width: 19px; }
 .nav-links { display: flex; gap: 22px; margin-left: auto; }
 .nav-links a { color: var(--muted); font-size: .88rem; font-weight: 600; text-decoration: none; }
 .nav-links a:hover { color: var(--ink); }
-.theme { display: grid; width: 40px; height: 40px; padding: 0; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); cursor: pointer; }
+.theme { display: grid; width: 40px; height: 40px; padding: 0; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); cursor: pointer; }
 .hero { overflow: hidden; padding: 78px 0 70px; }
 .breadcrumb { margin-bottom: 28px; color: var(--muted); font-size: .8rem; }
 .breadcrumb a { color: var(--green); font-weight: 700; }

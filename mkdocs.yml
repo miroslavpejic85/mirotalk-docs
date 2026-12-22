@@ -214,15 +214,15 @@ theme:
       primary: blue
       accent: light blue
       toggle:
-        icon: material/brightness-7
+        icon: material/moon-waning-crescent
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: black
       accent: dark blue
       toggle:
-        icon: material/brightness-4
-        name: Switch to system preference
+        icon: material/white-balance-sunny
+        name: Switch to light mode
   favicon: images/icon/favicon.ico
   logo: images/logo.svg
   font:

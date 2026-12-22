@@ -66,11 +66,11 @@
     nav { display: flex; min-height: 68px; gap: 28px; align-items: center }
     .brand { display: flex; gap: 10px; align-items: center; font: 800 1rem Manrope; text-decoration: none }
     .mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--green-dark); color: var(--paper) }
-    .mark svg,.theme svg,.button svg,.icon svg { width: 19px; height: 19px }
+    .mark svg,.button svg,.icon svg { width: 19px; height: 19px }
     .links { display: flex; gap: 24px; margin-left: auto }
     .links a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none }
     .links a:hover { color: var(--ink) }
-    .theme { display: grid; width: 40px; height: 40px; padding: 0; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); cursor: pointer }
+    .theme { display: grid; width: 40px; height: 40px; padding: 0; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); cursor: pointer }
     h1,h2,h3 { margin-top: 0; font-family: Manrope,sans-serif; letter-spacing: 0 }
     .hero { overflow: hidden; padding: 74px 0 54px }
     .hero-grid { display: grid; grid-template-columns: minmax(0,.92fr) minmax(470px,1.08fr); gap: 64px; align-items: center }
@@ -123,7 +123,7 @@
     <nav class="shell" aria-label="Main navigation">
       <a class="brand" href="../"><span class="mark"><i data-lucide="video"></i></span>MiroTalk</a>
       <div class="links"><a href="#products">Products</a><a href="#architectures">Architectures</a><a href="#choose">Choose</a><a href="../self-host/">Deploy</a></div>
-      <button class="theme" id="theme" type="button" aria-label="Toggle color theme"><i data-lucide="sun-moon"></i></button>
+      <button class="theme" id="theme" type="button" aria-label="Switch color theme"></button>
     </nav>
   </header>
   <main>
@@ -187,7 +187,6 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
-      document.getElementById('theme').addEventListener('click', () => window.MiroTalkTheme.toggle());
       const observer = new IntersectionObserver(entries => entries.forEach(entry => {
         if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
       }), { threshold: .08 });

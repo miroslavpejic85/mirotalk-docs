@@ -186,22 +186,6 @@
       cursor: pointer
     }
 
-    .theme svg {
-      width: 19px
-    }
-
-    .sun {
-      display: none
-    }
-
-    [data-theme=dark] .moon {
-      display: none
-    }
-
-    [data-theme=dark] .sun {
-      display: block
-    }
-
     h1,
     h2,
     h3 {
@@ -1336,9 +1320,7 @@
     <nav class="shell" aria-label="Main navigation"><a class="brand" href="../"><span class="mark"><i
             data-lucide="video"></i></span><span>MiroTalk Projects</span></a>
       <div class="links"><a href="#choose">Choose</a><a href="#projects">Projects</a><a href="#costs">Compare</a><a
-          href="#architecture">How it works</a><a href="../">Documentation</a></div><button class="theme" id="theme"
-        aria-label="Switch color theme" title="Switch color theme"><i class="moon" data-lucide="moon"></i><i class="sun"
-          data-lucide="sun"></i></button>
+          href="#architecture">How it works</a><a href="../">Documentation</a></div><button class="theme" id="theme" type="button" aria-label="Switch color theme"></button>
     </nav>
   </header>
   <main>
@@ -1864,7 +1846,6 @@
   <script>
     addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
-      document.querySelector('#theme').addEventListener('click', () => window.MiroTalkTheme.toggle());
       const project = document.querySelector('#result-project'), title = document.querySelector('#result-title'), copy = document.querySelector('#result-copy'), link = document.querySelector('#result-link');
       document.querySelectorAll('.need').forEach(option => option.addEventListener('click', () => { document.querySelectorAll('.need').forEach(item => item.setAttribute('aria-pressed', 'false')); option.setAttribute('aria-pressed', 'true'); project.textContent = option.dataset.project; title.textContent = option.dataset.title; copy.textContent = option.dataset.copy; link.href = option.dataset.link; link.firstChild.textContent = `Explore ${option.dataset.project} ` }));
       const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target) } }), { threshold: .07 }); document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
