@@ -793,6 +793,7 @@ summary:focus-visible {
 }
 .pricing-feat:last-child { border-bottom: none; }
 .pricing-feat .ck { color: var(--green); flex-shrink: 0; font-weight: 700; }
+.pricing-feat .ck--no { color: var(--text-3); }
 
 /* ─────────────────────────────────────────
    FAQ
@@ -1920,9 +1921,10 @@ details[open] summary::after { transform: rotate(45deg); }
       <p class="pricing-card__fit"><strong>Best for internal and client projects</strong>Use the complete suite in one end product without charging end users.</p>
       <ul class="pricing-card__features">
         <li class="pricing-feat"><span class="ck">✓</span> Full source code, all 9 apps</li>
-        <li class="pricing-feat"><span class="ck">✓</span> Updates under applicable terms</li>
-        <li class="pricing-feat"><span class="ck">✓</span> 6-month support</li>
-        <li class="pricing-feat"><span class="ck">✓</span> One end product (no end-user charging)</li>
+        <li class="pricing-feat"><span class="ck">✓</span> Closed source and rebranding</li>
+        <li class="pricing-feat"><span class="ck">✓</span> Lifetime updates</li>
+        <li class="pricing-feat"><span class="ck">✓</span> 6 months of direct support</li>
+        <li class="pricing-feat"><span class="ck ck--no" aria-label="Not included">×</span> Charging end users</li>
       </ul>
       <a href="{{ pricing.ultimate.regular.url }}"
         target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Buy Now →</a>
@@ -1936,9 +1938,10 @@ details[open] summary::after { transform: rotate(45deg); }
       <p class="pricing-card__fit"><strong>Best for paid SaaS products</strong>Build an end product and charge your customers for access.</p>
       <ul class="pricing-card__features">
         <li class="pricing-feat"><span class="ck">✓</span> Full source code, all 9 apps</li>
-        <li class="pricing-feat"><span class="ck">✓</span> Updates under applicable terms</li>
-        <li class="pricing-feat"><span class="ck">✓</span> 6-month support</li>
-        <li class="pricing-feat"><span class="ck">✓</span> Charge end users for your product</li>
+        <li class="pricing-feat"><span class="ck">✓</span> Closed source and rebranding</li>
+        <li class="pricing-feat"><span class="ck">✓</span> Lifetime updates</li>
+        <li class="pricing-feat"><span class="ck">✓</span> 6 months of direct support</li>
+        <li class="pricing-feat"><span class="ck">✓</span> Charge end users</li>
       </ul>
       <a href="{{ pricing.ultimate.extended.url }}"
         target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Buy Extended →</a>
