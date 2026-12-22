@@ -1,5 +1,9 @@
 (() => {
   const paletteKey = '/.__palette';
+  // Material saves its palette on every docs page load, even when it only follows
+  // the system. This flag marks a palette the visitor picked with a toggle.
+  const chosenKey = 'mirotalk.themeChosen';
+  const darkByDefault = document.documentElement.dataset.defaultTheme === 'dark';
   const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
   const palettes = {
     light: { index: 0, color: { scheme: 'default', primary: 'blue', accent: 'light-blue' } },
@@ -8,6 +12,7 @@
 
   const savedTheme = () => {
     try {
+      if (darkByDefault && !localStorage.getItem(chosenKey)) return null;
       const palette = JSON.parse(localStorage.getItem(paletteKey));
       return palette?.color?.scheme === 'slate' ? 'dark' : palette ? 'light' : null;
     } catch {
@@ -15,7 +20,9 @@
     }
   };
 
-  const applyTheme = (theme = savedTheme() ?? (mediaQuery.matches ? 'dark' : 'light')) => {
+  const defaultTheme = () => (darkByDefault || mediaQuery.matches ? 'dark' : 'light');
+
+  const applyTheme = (theme = savedTheme() ?? defaultTheme()) => {
     document.documentElement.dataset.theme = theme;
     window.dispatchEvent(new CustomEvent('mirotalk-theme-change', { detail: { theme } }));
     return theme;
@@ -23,6 +30,7 @@
 
   const setTheme = (theme) => {
     if (!(theme in palettes)) return applyTheme();
+    localStorage.setItem(chosenKey, '1');
     localStorage.setItem(paletteKey, JSON.stringify(palettes[theme]));
     return applyTheme(theme);
   };
@@ -38,6 +46,6 @@
     if (!savedTheme()) applyTheme();
   });
   window.addEventListener('storage', (event) => {
-    if (event.key === paletteKey) applyTheme();
+    if (event.key === paletteKey || event.key === chosenKey) applyTheme();
   });
 })();

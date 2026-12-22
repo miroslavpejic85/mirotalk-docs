@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-default-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -57,6 +57,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<script src="../javascripts/product-theme.js"></script>
 <script src="https://partners.mirotalk.com/ref.js" defer></script>
 <style>
 
@@ -100,6 +101,34 @@
   --max-w: 1100px;
   --font: 'Manrope', system-ui, -apple-system, sans-serif;
   --mono: 'IBM Plex Mono', monospace;
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg:         #F8FAFC;
+  --bg-2:       #EEF2F7;
+  --surface:    rgba(255,255,255,0.78);
+  --border:     rgba(15,23,42,0.10);
+  --border-hi:  rgba(15,23,42,0.18);
+
+  --primary:    #4338CA;
+  --primary-2:  #6D28D9;
+  --grad:       linear-gradient(135deg, #4338CA 0%, #6D28D9 100%);
+
+  --green:      #047857;
+  --cyan:       #0891B2;
+  --indigo-lite:#4F46E5;
+  --indigo-pale:#3730A3;
+  --grid-line:  rgba(71,85,105,0.075);
+  --grid-strong:rgba(67,56,202,0.07);
+
+  --text-1:     #172033;
+  --text-2:     #536071;
+  --text-3:     #718096;
+
+  --shadow-sm:  0 2px 8px rgba(23,32,51,0.10);
+  --shadow-md:  0 8px 32px rgba(23,32,51,0.12);
+  --shadow-lg:  0 24px 64px rgba(23,32,51,0.16);
+  --shadow-glow:0 0 80px rgba(79,70,229,0.12);
 }
 
 /* ─────────────────────────────────────────
@@ -178,6 +207,7 @@ ul  { list-style: none; }
 }
 .site-nav__links a:hover { color: var(--text-1); }
 .site-nav .btn { padding: 9px 16px; font-size: 13px; }
+.site-nav .theme-toggle { flex: none; justify-content: center; width: 38px; height: 38px; padding: 0; }
 
 /* ─────────────────────────────────────────
    LAYOUT
@@ -1083,10 +1113,34 @@ details[open] summary::after { transform: rotate(45deg); }
 .site-footer__links a:hover { color: var(--text-1); }
 
 /* ─────────────────────────────────────────
+   LIGHT THEME
+   Mockups, the cost table and the terminal keep their dark frame.
+───────────────────────────────────────── */
+[data-theme='light'] .site-header { background: rgba(248,250,252,0.86); }
+[data-theme='light'] .green-text {
+  background-image: linear-gradient(135deg, #047857, #059669);
+}
+[data-theme='light'] .badge,
+[data-theme='light'] .btn-ghost,
+[data-theme='light'] .pricing-card__fit { background: var(--surface); }
+[data-theme='light'] .btn-ghost:hover { background: #fff; }
+[data-theme='light'] .feature-card:hover { box-shadow: var(--shadow-md); }
+[data-theme='light'] .feature-card:hover .feature-card__icon { color: var(--primary-2); }
+[data-theme='light'] .hero__mockup::after { display: none; }
+[data-theme='light'] .app-card:hover { box-shadow: var(--shadow-lg), 0 0 0 1px rgba(79,70,229,0.18); }
+[data-theme='light'] .app-card__shot img { filter: drop-shadow(0 14px 22px rgba(23,32,51,0.22)); }
+[data-theme='light'] .terminal {
+  --border: rgba(255,255,255,0.07);
+  --green: #10B981;
+}
+
+/* ─────────────────────────────────────────
    RESPONSIVE
 ───────────────────────────────────────── */
 @media (max-width: 768px) {
   .site-nav__links { display: none; }
+  .site-nav { gap: 12px; }
+  .site-nav__brand { margin-right: auto; }
   .site-footer__inner { align-items: flex-start; flex-direction: column; }
   .site-footer__links { justify-content: flex-start; }
   .pricing-grid  { grid-template-columns: 1fr; }
@@ -1107,6 +1161,7 @@ details[open] summary::after { transform: rotate(45deg); }
     white-space: normal;
     text-align: center;
   }
+  .site-nav .btn-primary { padding-inline: 12px; white-space: nowrap; }
   .hero__ctas .btn-lg {
     width: 100%;
     justify-content: center;
@@ -1124,6 +1179,11 @@ details[open] summary::after { transform: rotate(45deg); }
     white-space: normal;
   }
   .hero__proof { align-items: center; flex-direction: column; }
+}
+@media (max-width: 359px) {
+  .site-nav { gap: 8px; padding-inline: 14px; }
+  .site-nav__brand { font-size: 15px; }
+  .site-nav .btn-primary { padding-inline: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1151,6 +1211,7 @@ details[open] summary::after { transform: rotate(45deg); }
     </div>
     <a href="{{ pricing.ultimate.regular.url }}"
        target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buy — {{ pricing.ultimate.regular.price }}</a>
+    <button id="theme" class="btn btn-ghost theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
   </nav>
 </header>
 
@@ -1992,5 +2053,8 @@ details[open] summary::after { transform: rotate(45deg); }
   </div>
 </footer>
 
+<script>
+  document.querySelector('#theme').addEventListener('click', () => window.MiroTalkTheme.toggle());
+</script>
 </body>
 </html>

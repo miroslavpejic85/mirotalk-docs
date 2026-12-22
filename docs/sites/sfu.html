@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-default-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 <link href="site.css" rel="stylesheet">
+<script src="../javascripts/product-theme.js"></script>
 <script src="https://partners.mirotalk.com/ref.js" defer></script>
 </head>
 <body>
@@ -19,6 +20,7 @@
   <a class="brand" href="../">MiroTalk <span>SFU</span></a>
   <div class="nav-links"><a href="#features">Features</a><a href="#deployment">Deployment</a><a href="#integrations">Integrations</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
   <a class="btn btn-primary" href="{{ pricing.sfu.regular.url }}" target="_blank" rel="noopener noreferrer">Buy — {{ pricing.sfu.regular.price }}</a>
+  <button id="theme" class="btn btn-ghost theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
 </nav></header>
 <main>
 <section class="hero"><div class="hero-glow"></div><div class="container hero-content">
@@ -71,5 +73,8 @@
 <section class="section container"><div class="cta"><p class="eyebrow">Ready to Deploy</p><h2 class="h2">Own Your Video Conferencing Platform</h2><p class="lead">One-time purchase. Full source code. Lifetime updates. Your infrastructure.</p><div class="hero-actions"><a class="btn btn-primary btn-lg" href="{{ pricing.sfu.regular.url }}" target="_blank" rel="noopener noreferrer">Buy Regular</a><a class="btn btn-ghost btn-lg" href="{{ pricing.sfu.extended.url }}" target="_blank" rel="noopener noreferrer">Buy Extended</a></div></div></section>
 </main>
 <footer class="footer"><div class="footer-inner container"><p><strong>MiroTalk SFU</strong><span style="color:var(--text-2);font-size:13px">&copy; 2026 MiroTalk. All rights reserved.</span></p><div class="footer-links"><a href="../">Documentation</a><a href="{{ links.discord }}" target="_blank" rel="noopener noreferrer">Community</a></div></div></footer>
+<script>
+  document.querySelector('#theme').addEventListener('click', () => window.MiroTalkTheme.toggle());
+</script>
 </body>
 </html>

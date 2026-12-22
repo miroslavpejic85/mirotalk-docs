@@ -243,6 +243,7 @@ extra_css:
   - stylesheets/editorial.css?v=1.6.25
 extra_javascript:
   - javascripts/accessibility.js
+  - javascripts/theme-choice.js
   - javascripts/analytics-events.js
   - https://partners.mirotalk.com/ref.js
 
