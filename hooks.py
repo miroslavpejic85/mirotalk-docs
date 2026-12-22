@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import hashlib
 from html import escape
 import importlib.util
 import json
@@ -187,6 +188,29 @@ def add_landing_page_metadata(site_dir, site_url):
         page_path.write_text(contents, encoding="utf-8")
 
 
+def version_site_assets(site_dir):
+    # nginx sends no Cache-Control, so browsers heuristically keep stale
+    # sites/*.css|js; a content-hash query string busts the cache per change.
+    sites_dir = site_dir / "sites"
+
+    def add_version(match):
+        reference = match.group("url")
+        parsed = urlsplit(reference)
+        if parsed.scheme or parsed.netloc or parsed.query or reference.startswith(("#", "/")):
+            return match.group(0)
+        asset_path = sites_dir / parsed.path
+        if asset_path.suffix not in {".css", ".js"} or not asset_path.is_file():
+            return match.group(0)
+        digest = hashlib.sha256(asset_path.read_bytes()).hexdigest()[:10]
+        return f'{match.group("prefix")}{reference}?v={digest}{match.group("suffix")}'
+
+    for page_path in sites_dir.glob("*.html"):
+        contents = page_path.read_text(encoding="utf-8")
+        updated = URL_ATTRIBUTE_PATTERN.sub(add_version, contents)
+        if updated != contents:
+            page_path.write_text(updated, encoding="utf-8")
+
+
 def publish_clean_site_urls(site_dir, site_url):
     sites_dir = site_dir / "sites"
     standalone_pages = sorted(sites_dir.glob("*.html"))
@@ -285,6 +309,7 @@ def on_post_build(config, **kwargs):
             page_path.write_text(resolved, encoding="utf-8")
 
     add_landing_page_metadata(site_dir, site_url)
+    version_site_assets(site_dir)
     publish_clean_site_urls(site_dir, site_url)
 
     sitemap_path = site_dir / "sitemap.xml"
