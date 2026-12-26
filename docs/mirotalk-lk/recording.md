@@ -61,7 +61,7 @@ The host chooses what happens to the file:
 | **Upload while recording**   | Every 2 seconds the new part is uploaded, so little is lost if the device fails. The server saves the file (and moves it to S3 when `S3_BUCKET` is set). |
 | **Upload when finished**     | Kept in the browser while recording and uploaded when the host stops; it can still be downloaded too.                                                    |
 
-The upload options only appear with `CLIENT_RECORDING_UPLOADS=true` (the default). Uploaded files go to `CLIENT_RECORDING_DIR` (default **`./recordings`**), named `<room>-<UTC time>-<id>.webm` (or `.mp4`, from browsers that record MP4, like Safari), or to the S3 bucket egress uses (`s3://<bucket>/<file>`), with the same `S3_*` settings; the S3 credentials never reach the browser. If the upload to S3 fails, the file stays on disk. A `recording.finished` [webhook](webhooks.md) with `"method": "client"` is sent for every saved upload.
+The upload options only appear with `CLIENT_RECORDING_UPLOADS=true` (the default). Uploaded files go to `CLIENT_RECORDING_DIR` (default **`./recordings`**), named `<room>-<UTC time>-<id>.webm` (or `.mp4`, from browsers that record MP4, like Safari), or to the S3 bucket egress uses (`s3://<bucket>/<file>`), with the same `S3_*` settings; the S3 credentials never reach the browser. If the upload to S3 fails, the file stays on disk. A `recording.started` [webhook](webhooks.md) with `"method": "client"` is sent when such a recording starts, and `recording.finished` for every saved upload.
 
 **What the host should know** (the dialog says so too):
 

@@ -146,11 +146,11 @@ All settings are environment variables, read from `.env` in the project root. [`
 
 ## Webhooks
 
-| Variable         | Default                                        | Description                                                                                                                                             |
-| ---------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WEBHOOK_URLS`   | –                                              | Comma-separated URLs that get [webhooks](webhooks.md)                                                                                                   |
-| `WEBHOOK_SECRET` | –                                              | Signs webhooks (`X-MiroTalk-Signature`); ≥ 16 chars in prod                                                                                             |
-| `WEBHOOK_EVENTS` | all but `participant.*` and `transcript.ready` | `room.started`, `room.ended`, `participant.joined`, `participant.left`, `recording.finished`, `stream.finished`, `meeting.feedback`, `transcript.ready` |
+| Variable         | Default                                        | Description                                                                                                                                                                  |
+| ---------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WEBHOOK_URLS`   | –                                              | Comma-separated URLs that get [webhooks](webhooks.md)                                                                                                                        |
+| `WEBHOOK_SECRET` | –                                              | Signs webhooks (`X-MiroTalk-Signature`); ≥ 16 chars in prod                                                                                                                  |
+| `WEBHOOK_EVENTS` | all but `participant.*` and `transcript.ready` | `room.started`, `room.ended`, `participant.joined`, `participant.left`, `recording.started`, `recording.finished`, `stream.finished`, `meeting.feedback`, `transcript.ready` |
 
 ## Attendance report
 
