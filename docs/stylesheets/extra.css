@@ -759,3 +759,9 @@
     min-height: 4.8rem;
   }
 }
+
+/* API tables: never split a path or a name such as PASSWORD_REQUIRED mid-word (long paths use <wbr>). */
+.md-content:has(#mirotalk-lk-http-api) .md-typeset td code {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
