@@ -80,7 +80,7 @@ All settings are environment variables, read from `.env` in the project root. [`
 | ------------------- | ------- | ------------------------------------------------------------------ |
 | `RECORDING_ENABLED` | `false` | Let hosts record on the server (requires the egress service)       |
 | `RECORDING_LAYOUT`  | `grid`  | `grid`, `speaker`, `single-speaker`, `grid-light`, `speaker-light` |
-| `RECORDING_QUALITY` | `720p`  | `720p`, `1080p` or `audio` (OGG, no video encoding)                |
+| `RECORDING_QUALITY` | `720p`  | `360p`, `480p`, `720p`, `1080p` or `audio` (OGG, no video encoding), see [Quality and file size](recording.md#quality-and-file-size) |
 | `EGRESS_CPUS`       | `2`     | CPU cap for the egress container (docker-compose)                  |
 | `RECORDING_DIR`     | `/out`  | Local output dir inside the egress container (→ `./recordings`)    |
 
@@ -107,6 +107,7 @@ All settings are environment variables, read from `.env` in the project root. [`
 | ------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `CLIENT_RECORDING_ENABLED`     | `true`         | Let hosts record the meeting in their browser (no egress needed)                                                                                                                            |
 | `CLIENT_RECORDING_UPLOADS`     | `true`         | Let hosts upload in-browser recordings to this server (while recording or when finished)                                                                                                    |
+| `CLIENT_RECORDING_QUALITY`     | `720p`         | `360p`, `480p` or `720p`, see [Quality in the browser](recording.md#quality-in-the-browser)                                                                                                 |
 | `CLIENT_RECORDING_DIR`         | `./recordings` | Where the app saves uploaded in-browser recordings (unless `S3_BUCKET` is set)                                                                                                              |
 | `CLIENT_RECORDING_MAX_MB`      | `4096`         | Largest in-browser recording the server accepts, in MB                                                                                                                                      |
 | `CLIENT_RECORDING_MAX_UPLOADS` | `20`           | Most uploads in progress at once (more are refused until one finishes)                                                                                                                      |

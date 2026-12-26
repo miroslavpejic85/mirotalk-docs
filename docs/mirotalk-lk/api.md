@@ -119,6 +119,7 @@ These only count when the request **starts a new meeting**:
   "captions": false,        // live captions
   "clientRecording": true,  // hosts may record in their browser
   "recordingUploads": true, // …and upload it
+  "clientRecordingQuality": "720p", // 360p, 480p or 720p
   "whiteboard": true,       // hosts may open the whiteboard
   "attendance": true,       // hosts may download who joined
   "feedback": null          // or { minSeconds, url }
