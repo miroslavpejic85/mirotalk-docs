@@ -182,7 +182,7 @@ OG_URL=https://meet.example.com
 HOST_USERS=admin:<a long random password>
 ```
 
-Keep LiveKit's API port off the internet (Nginx proxies it), and create the recordings folder:
+Keep LiveKit's API port off the internet (Nginx proxies it):
 
 ```bash
 cat > docker-compose.override.yml <<'EOF'
@@ -193,8 +193,6 @@ services:
             - '7881:7881'
             - '7882:7882/udp'
 EOF
-
-mkdir -p recordings && chmod 777 recordings
 ```
 
 ### 3. Start

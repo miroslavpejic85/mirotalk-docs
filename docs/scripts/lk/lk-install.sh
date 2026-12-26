@@ -281,10 +281,6 @@ services:
             - '7882:7882/udp'
 EOF
 
-# In-browser recording uploads (app user) and LiveKit Egress recordings (egress user) are written here.
-mkdir -p recordings
-chmod 777 recordings
-
 #---------------------------------------------
 # Build and start containers
 #---------------------------------------------

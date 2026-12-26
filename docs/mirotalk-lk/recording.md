@@ -33,11 +33,19 @@ Egress records from inside Docker, so LiveKit must advertise an IP that containe
 **Production** – set `RECORDING_ENABLED=true` (plus `S3_*` for cloud storage) and start the egress profile:
 
 ```bash
-mkdir -p recordings && chmod 777 recordings   # egress runs as a non-root user
 docker compose --profile recording up -d --build
 ```
 
 Plan for ~2-4 vCPUs per concurrent recording at 1080p, about half at the default `RECORDING_QUALITY=720p`, and very little with `audio`. The egress container is capped at `EGRESS_CPUS` (default `2`) so a recording can't starve live calls on the same server; on a 4 vCPU VPS expect **one recording at a time** (run egress on a separate machine to scale).
+
+### Recordings folder permissions
+
+The app (user `1000`) and egress (user `1001`, group `0`) both write to `./recordings`. With Docker Compose, the `recordings-init` service gives them access when the stack starts, so there's nothing to set up. If it can't (`docker compose logs recordings-init` shows a warning, e.g. on some NFS mounts), or if you run the containers without this `docker-compose.yml`, set it yourself:
+
+```bash
+mkdir -p recordings
+sudo chown 1000:0 recordings && sudo chmod 775 recordings
+```
 
 ## In the host's browser
 
