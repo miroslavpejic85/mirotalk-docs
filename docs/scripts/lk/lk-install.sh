@@ -366,6 +366,12 @@ map \$http_upgrade \$mirotalk_lk_connection_upgrade {
     ''      close;
 }
 
+# Recording download links carry a token that opens them: they're left out of the access log.
+map \$request_uri \$mirotalk_lk_logged {
+    default               1;
+    ~*^/api/downloads/    0;
+}
+
 $HTTP_SERVER
 
 # MiroTalk LK app
@@ -376,6 +382,8 @@ server {
 
     ssl_certificate /etc/letsencrypt/live/$DOMAIN/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/$DOMAIN/privkey.pem;
+
+    access_log /var/log/nginx/access.log combined if=\$mirotalk_lk_logged;
 
     # In-browser recordings are uploaded in 16 MB chunks.
     client_max_body_size 20m;

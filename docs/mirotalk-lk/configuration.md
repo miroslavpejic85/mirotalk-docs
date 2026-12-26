@@ -158,6 +158,12 @@ All settings are environment variables, read from `.env` in the project root. [`
 | -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `ATTENDANCE_ENABLED` | `true`  | Hosts and co-hosts can download who joined and left as a CSV file, see [Attendance report](host-controls.md#attendance-report) |
 
+## Admin API
+
+| Variable        | Default | Description                                                                                                                       |
+| --------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `ADMIN_API_KEY` | –       | Turns on the [admin API](api.md#admin-api) for other servers, which send it as a bearer token; ≥ 32 chars in prod, keep it secret |
+
 ## Metrics
 
 | Variable          | Default | Description                                           |

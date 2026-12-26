@@ -74,3 +74,7 @@ The upload options only appear with `CLIENT_RECORDING_UPLOADS=true` (the default
 **Security**: only hosts and co-hosts can start a recording; the person recording or a host can stop it. Each upload gets its own random token, given only to the host who started it, so nobody else can add to, finish or delete it. Uploaded recordings are not served by the app.
 
 To turn in-browser recording off, set `CLIENT_RECORDING_ENABLED=false`; to allow it only without uploads, `CLIENT_RECORDING_UPLOADS=false`. `CLIENT_RECORDING_MAX_MB` (default `4096`, roughly 3 hours) limits the size of one upload. Since anyone who starts a meeting can upload (unless [host sign-in](host-controls.md#host-sign-in-optional) is on), the server also limits uploads in progress at once (`CLIENT_RECORDING_MAX_UPLOADS`, default `20`) and keeps `CLIENT_RECORDING_MIN_FREE_MB` (default `1024`) of the disk free: while less would remain, pieces are refused and the browser keeps them and retries. With Docker, the app container writes uploads to `./recordings` (mounted in `docker-compose.yml`), which must be writable (`chmod 777 recordings`). With several app instances, uploads in progress collect in S3 or on a disk they all share (`CLIENT_RECORDING_STAGING`, see [Scaling](scaling.md#uploads)).
+
+## Managing recordings from your own app
+
+Another server can list the saved recordings, get links to download or play them, and delete them, on disk or in S3, with the [admin API](api.md#saved-recordings).

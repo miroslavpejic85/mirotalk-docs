@@ -99,6 +99,8 @@ https://meet.example.com/?room=support&name=Alex&mic=1&cam=0
 
 `join=1` only works when the app is shown in an iframe, which only the sites in `EMBED_ALLOWED_ORIGINS` (or the app's own) can do. A link opened on its own always stops at the lobby: anyone can send a link, and joining someone's meeting with your camera on shouldn't take just a click. Passwords, the waiting room and host sign-in apply as usual.
 
+If your app knows who the teacher and the students (or the agent and the customer) are, let your server make [join links](api.md#join-links) instead: they say who is the host, so a guest who comes first never becomes it.
+
 ## Support widget
 
 ![A "Need help?" support widget with Audio call, Video call and Join buttons in the corner of a website](../images/mirotalk-lk/widget.webp){ .product-shot }

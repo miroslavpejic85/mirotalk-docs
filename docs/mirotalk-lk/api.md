@@ -1,13 +1,13 @@
 ---
 title: MiroTalk LK HTTP API
-description: Use the MiroTalk LK HTTP API for LiveKit access tokens, host actions, waiting room decisions, and webhook endpoints.
+description: Use the MiroTalk LK HTTP API for LiveKit access tokens, host actions, waiting room decisions, webhook endpoints, and the admin API for other servers.
 ---
 
 # MiroTalk LK HTTP API
 
 | Method   | Path                               | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | -------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `POST`   | `/api/token`                       | Body `{ "name", "room", "password"?, "hostKey"?, "identity"? }` → `{ token, url, identity, name, room, isHost, locked, attendee, e2ee, recording, streaming, clientRecording, recordingUploads, captions, whiteboard, hostKey? }` (`attendee`: joined a [webinar](host-controls.md#webinar-mode) view-only, without publish rights; `e2ee`: the meeting is [end-to-end encrypted](host-controls.md#end-to-end-encryption-optional), so `recording`, `streaming` and `captions` are `false`; `recording`: the server records; `streaming`: hosts may [stream the meeting live](streaming.md); `clientRecording` / `recordingUploads`: hosts may record in their browser / upload it; `whiteboard`: hosts may open the whiteboard). `identity` (the tab's previous session) lets the host resume it, and lets anyone try again while their last token's session hasn't connected yet (they keep that identity). `401`/`403` with `code: PASSWORD_REQUIRED`/`PASSWORD_INVALID` for locked rooms, `403` with `code: MEETING_NOT_STARTED` when host sign-in is enabled and no host is in the meeting, `409` with `code: NAME_TAKEN` when the name is already in the meeting, or was given to someone else in the last 30 seconds who hasn't connected yet, `403` with `code: ROOM_FULL` when the meeting has reached LiveKit's `room.max_participants` (agents and recorders don't count), `403` with `code: ROOM_CLOSED` when a host locked the meeting (`/api/host/close`; only hosts with their host key get in). With the waiting room on, guests get `202` `{ waiting: true, knock, e2ee }` instead and poll `/api/knock`. `waitingRoom: true` turns the waiting room on, `webinar: true` turns webinar mode on and `moderation` (the settings of `/api/host/moderation` that are on, e.g. `{ "chatOff": true }`) sets the moderation settings and `e2ee: true` makes it end-to-end encrypted (the key never leaves the browser) when starting a new meeting |
+| `POST`   | `/api/token`                       | Body `{ "name", "room", "password"?, "hostKey"?, "identity"?, "ticket"? }` → `{ token, url, identity, name, room, isHost, locked, attendee, e2ee, recording, streaming, clientRecording, recordingUploads, captions, whiteboard, hostKey? }` (`attendee`: joined a [webinar](host-controls.md#webinar-mode) view-only, without publish rights; `e2ee`: the meeting is [end-to-end encrypted](host-controls.md#end-to-end-encryption-optional), so `recording`, `streaming` and `captions` are `false`; `recording`: the server records; `streaming`: hosts may [stream the meeting live](streaming.md); `clientRecording` / `recordingUploads`: hosts may record in their browser / upload it; `whiteboard`: hosts may open the whiteboard). `identity` (the tab's previous session) lets the host resume it, and lets anyone try again while their last token's session hasn't connected yet (they keep that identity). `401`/`403` with `code: PASSWORD_REQUIRED`/`PASSWORD_INVALID` for locked rooms, `403` with `code: MEETING_NOT_STARTED` when host sign-in is enabled and no host is in the meeting, `409` with `code: NAME_TAKEN` when the name is already in the meeting, or was given to someone else in the last 30 seconds who hasn't connected yet, `403` with `code: ROOM_FULL` when the meeting has reached LiveKit's `room.max_participants` (agents and recorders don't count), `403` with `code: ROOM_CLOSED` when a host locked the meeting (`/api/host/close`; only hosts with their host key get in). With the waiting room on, guests get `202` `{ waiting: true, knock, e2ee }` instead and poll `/api/knock`. `waitingRoom: true` turns the waiting room on, `webinar: true` turns webinar mode on and `moderation` (the settings of `/api/host/moderation` that are on, e.g. `{ "chatOff": true }`) sets the moderation settings and `e2ee: true` makes it end-to-end encrypted (the key never leaves the browser) when starting a new meeting |
 | `GET`    | `/api/rooms/:room`                 | `{ started }` – whether guests can join now (polled by waiting guests)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `GET`    | `/api/widget`                      | `?room=` (optional) → `{ embed, online? }`, asked by the [support widget](integration.md#support-widget): whether the site asking (its `Origin`) may show the app in an iframe (`EMBED_ALLOWED_ORIGINS`), and for rooms in `WIDGET_ONLINE_ROOMS` whether a host or co-host is in the room. Any site may call it (`Access-Control-Allow-Origin: *`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `POST`   | `/api/connection-check`            | `{ url, token }` for the lobby's network check: a short-lived token that may only publish a camera track in a throwaway `netcheck.*` room of its own                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -63,3 +63,240 @@ description: Use the MiroTalk LK HTTP API for LiveKit access tokens, host action
 Host endpoints require `Authorization: Bearer <caller's LiveKit token>` and that the caller is in the meeting with the right role (the server-set `role` participant attribute: `host` or `cohost`; webinar attendees have the server-set `attendee` attribute instead, until they're brought on stage); `/api/hand` takes the caller's own LiveKit token the same way. Hosts and co-hosts are told about changes to the waiting room with a LiveKit data message (`mirotalk-lk.host` topic, `type: "waiting"`) sent only to them. Room names: 1–64 chars of `A-Z a-z 0-9 - _`. Display names are sanitized and limited to 32 chars.
 
 Every `/api` answer has an `X-Request-Id` header (a proxy's own `X-Request-Id` is kept); it's in the request log too. Errors are JSON `{ error, code? }`, plus `requestId` for unexpected server errors (`500`). `error` is a message for people, in the language of the request's `Accept-Language` header (one of the [supported languages](features.md#languages), English otherwise; the browser client sends its UI language). `code` (e.g. `PASSWORD_REQUIRED`) is the same in every language, so match on it, never on `error`. Data messages, webhooks and LiveKit signaling carry no translated text.
+
+## Admin API
+
+Lets another server (an LMS, a CRM, your own dashboard...) make join links for hosts and guests, see and manage the running meetings without joining them, and download and delete [recordings](#saved-recordings). It's off (`404`) until you set a key in `.env`:
+
+```bash
+# .env
+ADMIN_API_KEY=<random string, ≥ 32 chars in production>  # e.g. openssl rand -hex 32
+```
+
+Send it with every request as `Authorization: Bearer <ADMIN_API_KEY>` (`401` otherwise):
+
+```bash
+curl -H "Authorization: Bearer $ADMIN_API_KEY" https://meet.example.com/api/admin/meetings
+```
+
+| Method   | Path                                                          | Description                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/api/admin/meetings`                                         | The running meetings → `{ meetings: [meeting] }`. `participants` is LiveKit's own count, which can be several seconds behind                                                                                                                                                                                                                                                                                                                         |
+| `GET`    | `/api/admin/meetings/:room`                                   | One meeting and who is in it right now → `{ meeting, recording, streaming, participants }` (see below)                                                                                                                                                                                                                                                                                                                                               |
+| `PATCH`  | `/api/admin/meetings/:room`                                   | Change its settings. Body: one or more of `{ "password", "closed", "waitingRoom", "webinar", "moderation" }` → `{ meeting }`. `password`: 4-64 chars, or `""` for none; `closed`: nobody new can join; `moderation`: any of the [moderation settings](host-controls.md#moderation), e.g. `{ "chatOff": true }`. As when a host does it, turning the waiting room off lets everyone waiting in, and turning webinar mode off brings everyone on stage |
+| `POST`   | `/api/admin/meetings/:room/links`                             | Make a [join link](#join-links) → `{ role, url, ticket, expiresAt }`. Body `{ "role": "host" \| "guest", "name"?, "expiresIn"? }`. The meeting doesn't have to be running                                                                                                                                                                                                                                                                            |
+| `DELETE` | `/api/admin/meetings/:room`                                   | End the meeting: disconnect everyone and close the room                                                                                                                                                                                                                                                                                                                                                                                              |
+| `DELETE` | `/api/admin/meetings/:room/participants/:identity`            | Remove someone, hosts included. They can join again, as when a host removes them                                                                                                                                                                                                                                                                                                                                                                     |
+| `POST`   | `/api/admin/meetings/:room/participants/:identity/mute`       | Mute their microphone → `{ muted }`. They can unmute themselves                                                                                                                                                                                                                                                                                                                                                                                      |
+| `POST`   | `/api/admin/meetings/:room/participants/:identity/camera-off` | Turn off their camera → `{ stopped }`. They can turn it back on                                                                                                                                                                                                                                                                                                                                                                                      |
+| `POST`   | `/api/admin/meetings/:room/recording/start`                   | Start a [server recording](recording.md); everyone sees that the meeting is recorded → `{ egressId, active }`. `409` if already recording or the meeting is end-to-end encrypted, `503` if recording is disabled or egress is unavailable                                                                                                                                                                                                            |
+| `POST`   | `/api/admin/meetings/:room/recording/stop`                    | Stop the server recording and save the file → `{ stopped, files, finalizing }`. `409` if the server isn't recording                                                                                                                                                                                                                                                                                                                                  |
+
+```jsonc
+// GET /api/admin/meetings/team-sync
+{ "meeting": { "name": "team-sync", "sid": "RM_…", "participants": 1,
+               "startedAt": "2026-01-01T10:00:00.000Z", "endsAt": null, // when MAX_MEETING_MINUTES ends it
+               "locked": false,  // has a password
+               "closed": false,  // a host locked it: nobody new can join
+               "waitingRoom": false, "webinar": false, "moderation": { "joinMuted": false, "chatOff": false /* … */ },
+               "e2ee": false },
+  "recording": { "id": "EG_…", "method": "server", "startedAt": "2026-01-01T10:05:00.000Z" }, // or null; "client" = in a host's browser
+  "streaming": false,
+  "participants": [{ "identity": "alice-1a2b3c4d", "name": "Alice", "role": "host", // host, cohost or null
+                     "attendee": false, // a view-only webinar attendee
+                     "joinedAt": "2026-01-01T10:00:02.000Z", "microphone": true, "camera": true, "screenShare": false }] }
+```
+
+- `404` means the meeting isn't running or the person isn't in it. Starting and stopping a recording can take up to 30 seconds to answer, so give your HTTP client a longer timeout.
+- A meeting exists only while it runs: it starts when its host joins, so there's nothing to create first, and settings can only be changed while it runs. To send people to one, make [join links](#join-links); to follow meetings as they happen, use [webhooks](webhooks.md) rather than asking again and again.
+- Requests are limited to 10 × `RATE_LIMIT_MAX` per `RATE_LIMIT_WINDOW_MS` for each IP address (300 a minute by default).
+- **Keep the key on your server.** Whoever has it controls every meeting, so never put it in a web page or an app. If only your own servers call the API, also block `/api/admin/` for everyone else in your reverse proxy.
+
+### Join links
+
+Without host sign-in, whoever joins a meeting first becomes its host, which in an online class could be a student. A join link says who is who:
+
+```bash
+curl -X POST https://meet.example.com/api/admin/meetings/math-7f3k2/links \
+  -H "Authorization: Bearer $ADMIN_API_KEY" -H "Content-Type: application/json" \
+  -d '{ "role": "host", "name": "Ms. Rossi", "expiresIn": 7200 }'
+# { "role": "host", "url": "https://meet.example.com/?room=math-7f3k2&name=Ms.+Rossi#ticket=…", "ticket": "…", "expiresAt": "…" }
+```
+
+- **`host`** starts the meeting, or joins it as host if it's already running (there can be several). It works without [host sign-in](host-controls.md) even when that's on, and isn't stopped by a password, a lock or the waiting room.
+- **`guest`** never becomes host, even in a browser that is signed in or has hosted this meeting. Someone who comes early waits in the lobby until the meeting starts. The password, the lock and the waiting room apply as for everyone.
+- `name` fills in the lobby; people can still change it. `expiresIn` is in seconds, from 60 to 30 days (24 hours by default). It only limits joining: nobody is disconnected when their link expires.
+- **A link isn't tied to a person.** It works for anyone who has it, as often as they like, until it expires. So make one for each person when they click "Join" in your app, with a short `expiresIn`, rather than sending host links around. Someone you removed can come back with their link.
+- To cancel every link at once, change `ADMIN_API_KEY`.
+- **Once a room has a link, only a `host` link starts its meeting**, until the last of its links expires. Someone who opens the plain meeting address (`/?room=…`), or takes the ticket out of their link, waits like a guest. Make the links before you share the room's name, and use a new room name for each class: once every link has expired, or if the app restarts without Redis (`SCALING_MODE=standalone`), the plain address starts a meeting again. To rule that out completely, turn on [host sign-in](host-controls.md): then only signed-in hosts and `host` links ever start meetings.
+- Links are made for your app's public address: `OG_URL` if it's set, otherwise the address the request came to. Set `OG_URL` if your server calls the app by an internal address.
+- The ticket is after the `#`, which browsers don't send to servers, and the app takes it out of the address bar once the page opens. In an [iframe](integration.md#iframe), use the whole `url` as its `src`; add `&join=1` before the `#` to skip the Join button.
+- Don't turn on end-to-end encryption in these meetings: its key is only in the host's own invite link, so people with join links can't get in.
+- With your own client, send the ticket to `POST /api/token` as `"ticket"` (with `name` and `room`) to get a LiveKit token.
+
+### Saved recordings
+
+| Method   | Path                          | Description                                                                                                                                                                  |
+| -------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/api/admin/recordings`       | The newest first → `{ recordings: [recording], total }`. Optional: `?room=` (one room only), `?limit=` (1-1000, default 100) and `?offset=` (how many to skip)               |
+| `GET`    | `/api/admin/recordings/:file` | One recording and a link to download it → `{ recording, downloadUrl, expiresAt }`. `?expiresIn=`: how long the link works, in seconds, from 60 to 7 days (1 hour by default) |
+| `DELETE` | `/api/admin/recordings/:file` | Delete it for good                                                                                                                                                           |
+
+```jsonc
+// GET /api/admin/recordings/math-7f3k2-2026-01-01T100500.mp4
+{ "recording": { "file": "math-7f3k2-2026-01-01T100500.mp4", "size": 73400320, "room": "math-7f3k2",
+                 "method": "server", // "client" = in a host's browser, then uploaded
+                 "startedAt": "2026-01-01T10:05:00.000Z", "storage": "local" }, // or "s3"
+  "downloadUrl": "https://meet.example.com/api/downloads/math-7f3k2-2026-01-01T100500.mp4?token=…",
+  "expiresAt": "2026-01-01T12:00:00.000Z" }
+```
+
+- `:file` is the last part of the path in the [`recording.finished`](webhooks.md) webhook's `files[].filename`. The recording's duration is only in that webhook, so store it when it arrives.
+- `downloadUrl` works without the key, for anyone who has it, until it expires: redirect a student to it, or put it in a `<video>` on your site (seeking works). Ask for a new one each time instead of storing it. Changing `ADMIN_API_KEY` cancels every link.
+- Recordings are looked for in the S3 bucket when `S3_BUCKET` is set, and in `CLIENT_RECORDING_DIR` (default `./recordings`), where Egress saves its files too in the bundled Docker setup. If Egress runs on another machine, use S3, or its files won't show up here. Downloads from S3 go through the app, so the bucket can stay private.
+- With S3, the key or role in the `S3_*` settings must also be allowed to list the bucket and to read and delete objects (`s3:ListBucket`, `s3:GetObject`, `s3:DeleteObject`).
+- Only files the app named (`<room>-<time>.mp4`, `.webm` or `.ogg`) are listed or deleted. The small `EG_….json` file that Egress saves next to a recording stays when you delete it.
+- Recordings kept only on the host's device never reach the server, so they aren't listed.
+
+### Try it in the browser
+
+Open **`/api/admin/docs`** on your app (`http://localhost:3030/api/admin/docs` in development) to read about every request, see its code in many languages and try it: enter your `ADMIN_API_KEY` as the **Bearer Token** under _Authentication_, click **Test Request** next to a request, then **Send**. The requests are real, so ending a meeting there ends it. The key is only kept until you close or reload the page.
+
+The page opens without the key, which it needs for any request. To hide it, block `/api/admin/` for everyone but your own servers in your reverse proxy.
+
+The same description, an [OpenAPI](https://www.openapis.org/) 3.0 file, is at `/api/admin/openapi.json`: import its address into Postman or Insomnia (and set the base URL to `https://<your app>/api/admin`), or give it to a generator to get a client for your language.
+
+### Examples
+
+A class in four steps: a link for the teacher, one for a student, who is in the meeting, and a download link for each of its recordings. Set `MIROTALK_URL` (e.g. `https://meet.example.com`) and `ADMIN_API_KEY` in your server's environment.
+
+??? example "PHP"
+
+    ```php
+    <?php
+    function mirotalk(string $method, string $path, ?array $body = null): array
+    {
+        $ch = curl_init(getenv('MIROTALK_URL') . '/api/admin' . $path);
+        curl_setopt_array($ch, [
+            CURLOPT_CUSTOMREQUEST => $method,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 60, // starting and stopping a recording can take 30 seconds
+            CURLOPT_HTTPHEADER => [
+                'Authorization: Bearer ' . getenv('ADMIN_API_KEY'),
+                'Content-Type: application/json',
+            ],
+        ]);
+        if ($body !== null) {
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body));
+        }
+        $answer = curl_exec($ch);
+        if ($answer === false) {
+            throw new RuntimeException(curl_error($ch));
+        }
+        $data = json_decode($answer, true) ?? [];
+        $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        if ($status >= 400) {
+            throw new RuntimeException($data['error'] ?? "HTTP $status", $status);
+        }
+        return $data;
+    }
+
+    $room = 'math-7f3k2';
+    $teacher = mirotalk('POST', "/meetings/$room/links", ['role' => 'host', 'name' => 'Ms. Rossi', 'expiresIn' => 7200]);
+    $student = mirotalk('POST', "/meetings/$room/links", ['role' => 'guest', 'name' => 'Sam', 'expiresIn' => 7200]);
+    echo "Teacher: {$teacher['url']}\nStudent: {$student['url']}\n";
+
+    try {
+        foreach (mirotalk('GET', "/meetings/$room")['participants'] as $person) {
+            echo "{$person['name']} is in the meeting\n";
+        }
+    } catch (RuntimeException $e) {
+        if ($e->getCode() !== 404) throw $e;
+        echo "The meeting isn't running\n";
+    }
+
+    foreach (mirotalk('GET', "/recordings?room=$room")['recordings'] as $recording) {
+        echo mirotalk('GET', "/recordings/{$recording['file']}")['downloadUrl'], "\n";
+    }
+    ```
+
+??? example "JavaScript (Node.js 18 or newer)"
+
+    ```js
+    async function mirotalk(method, path, body) {
+        const res = await fetch(`${process.env.MIROTALK_URL}/api/admin${path}`, {
+            method,
+            headers: {
+                Authorization: `Bearer ${process.env.ADMIN_API_KEY}`,
+                'Content-Type': 'application/json',
+            },
+            body: body && JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) throw Object.assign(new Error(data.error), { status: res.status });
+        return data;
+    }
+
+    async function main() {
+        const room = 'math-7f3k2';
+        const teacher = await mirotalk('POST', `/meetings/${room}/links`, { role: 'host', name: 'Ms. Rossi', expiresIn: 7200 });
+        const student = await mirotalk('POST', `/meetings/${room}/links`, { role: 'guest', name: 'Sam', expiresIn: 7200 });
+        console.log(`Teacher: ${teacher.url}\nStudent: ${student.url}`);
+
+        try {
+            const { participants } = await mirotalk('GET', `/meetings/${room}`);
+            for (const person of participants) console.log(`${person.name} is in the meeting`);
+        } catch (err) {
+            if (err.status !== 404) throw err;
+            console.log("The meeting isn't running");
+        }
+
+        const { recordings } = await mirotalk('GET', `/recordings?room=${room}`);
+        for (const { file } of recordings) {
+            console.log((await mirotalk('GET', `/recordings/${file}`)).downloadUrl);
+        }
+    }
+
+    main();
+    ```
+
+??? example "Python"
+
+    ```python
+    import json
+    import os
+    import urllib.error
+    import urllib.request
+
+
+    def mirotalk(method, path, body=None):
+        request = urllib.request.Request(
+            f"{os.environ['MIROTALK_URL']}/api/admin{path}",
+            method=method,
+            data=None if body is None else json.dumps(body).encode(),
+            headers={
+                "Authorization": f"Bearer {os.environ['ADMIN_API_KEY']}",
+                "Content-Type": "application/json",
+            },
+        )
+        # Starting and stopping a recording can take 30 seconds.
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.load(response)
+
+
+    room = "math-7f3k2"
+    teacher = mirotalk("POST", f"/meetings/{room}/links", {"role": "host", "name": "Ms. Rossi", "expiresIn": 7200})
+    student = mirotalk("POST", f"/meetings/{room}/links", {"role": "guest", "name": "Sam", "expiresIn": 7200})
+    print(f"Teacher: {teacher['url']}\nStudent: {student['url']}")
+
+    try:
+        for person in mirotalk("GET", f"/meetings/{room}")["participants"]:
+            print(f"{person['name']} is in the meeting")
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        print("The meeting isn't running")
+
+    for recording in mirotalk("GET", f"/recordings?room={room}")["recordings"]:
+        print(mirotalk("GET", f"/recordings/{recording['file']}")["downloadUrl"])
+    ```
