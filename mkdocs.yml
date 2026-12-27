@@ -98,6 +98,8 @@ nav:
     - Security and operations:
       - SFU host protection: mirotalk-sfu/host-protection.md
       - P2P host protection: mirotalk-p2p/host-protection.md
+      - SFU guest permissions: mirotalk-sfu/guest-permissions.md
+      - P2P guest permissions: mirotalk-p2p/guest-permissions.md
       - LK host controls & room access: mirotalk-lk/host-controls.md
       - SFU SIP phone (experimental): mirotalk-sfu/sip.md
       - Update SFU: mirotalk-sfu/updates.md

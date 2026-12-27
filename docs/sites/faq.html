@@ -264,7 +264,7 @@
       <p class="lead">Quick answers about MiroTalk products, self-hosting, licensing, and troubleshooting.</p>
       <div class="searchbox">
         <i data-lucide="search"></i>
-        <input class="search" id="search" type="search" placeholder="Search 76 questions..." aria-label="Search questions" autocomplete="off">
+        <input class="search" id="search" type="search" placeholder="Search 77 questions..." aria-label="Search questions" autocomplete="off">
         <button class="clear" id="clear" type="button" aria-label="Clear search"><i data-lucide="x"></i></button>
       </div>
       <p class="kbd-hint">Tip: press <kbd>/</kbd> to jump to search and <kbd>Esc</kbd> to clear it quickly.</p>
@@ -286,7 +286,7 @@
 <button class="topic" type="button" data-section="stun-turn-servers" aria-pressed="false"><i data-lucide="network"></i><span class="name">STUN &amp; TURN Servers</span><span class="num">2</span></button>
 <button class="topic" type="button" data-section="configuration" aria-pressed="false"><i data-lucide="settings"></i><span class="name">Configuration</span><span class="num">3</span></button>
 <button class="topic" type="button" data-section="api-integration" aria-pressed="false"><i data-lucide="plug"></i><span class="name">API &amp; Integration</span><span class="num">2</span></button>
-<button class="topic" type="button" data-section="features" aria-pressed="false"><i data-lucide="sparkles"></i><span class="name">Features</span><span class="num">10</span></button>
+<button class="topic" type="button" data-section="features" aria-pressed="false"><i data-lucide="sparkles"></i><span class="name">Features</span><span class="num">11</span></button>
 <button class="topic" type="button" data-section="licensing" aria-pressed="false"><i data-lucide="key-round"></i><span class="name">Licensing</span><span class="num">4</span></button>
 <button class="topic" type="button" data-section="room-customization" aria-pressed="false"><i data-lucide="sliders-horizontal"></i><span class="name">Room Customization</span><span class="num">5</span></button>
 <button class="topic" type="button" data-section="scaling-architecture" aria-pressed="false"><i data-lucide="trending-up"></i><span class="name">Scaling &amp; Architecture</span><span class="num">9</span></button>
@@ -302,7 +302,7 @@
 <option value="stun-turn-servers" data-name="STUN &amp; TURN Servers">STUN &amp; TURN Servers (2)</option>
 <option value="configuration" data-name="Configuration">Configuration (3)</option>
 <option value="api-integration" data-name="API &amp; Integration">API &amp; Integration (2)</option>
-<option value="features" data-name="Features">Features (10)</option>
+<option value="features" data-name="Features">Features (11)</option>
 <option value="licensing" data-name="Licensing">Licensing (4)</option>
 <option value="room-customization" data-name="Room Customization">Room Customization (5)</option>
 <option value="scaling-architecture" data-name="Scaling &amp; Architecture">Scaling &amp; Architecture (9)</option>
@@ -314,7 +314,7 @@
     </aside>
     <main class="content">
       <div class="status">
-        <span id="count" role="status" aria-live="polite">Showing 76 results</span>
+        <span id="count" role="status" aria-live="polite">Showing 77 results</span>
         <span class="actions"><button class="link-button" id="expand" type="button">Expand visible</button><button class="link-button" id="collapse" type="button">Collapse visible</button></span>
       </div>
       <div class="active-filters" id="active-filters" aria-live="polite" hidden>
@@ -904,6 +904,18 @@ REMOTE_CONTROL_SERVER_KEY=&lt;contents of id_ed25519.pub&gt;  # PUBLIC key only
 <p>See the host protection guides for <a href="/mirotalk-p2p/host-protection/">P2P</a> and <a href="/mirotalk-sfu/host-protection/">SFU</a>.</p>
 <p><strong>MiroTalk LK</strong> uses <strong>host sign-in</strong> instead: only users in <code>HOST_USERS</code> and/or users signed in with <strong>single sign-on (OpenID Connect)</strong> can start meetings, while guests join from the invite link without an account. Combine it with room passwords, a waiting room, and optional end-to-end encryption. See <a href="/mirotalk-lk/host-controls/">LK host controls &amp; room access</a>.</p>
 <div class="answer-foot"><button class="copy" type="button" data-id="what-is-host-protection"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
+</details>
+<details class="qa" id="can-i-choose-what-guests-can-use-in-a-meeting-or-lock-features-for-privacy">
+<summary><span class="qwrap"><span class="q" data-text="Can I choose what guests can use in a meeting, or lock features for privacy?">Can I choose what guests can use in a meeting, or lock features for privacy?</span><span class="snippet" hidden></span></span></summary>
+<div class="answer">
+<p>Yes, in <strong>MiroTalk SFU</strong> and <strong>MiroTalk P2P</strong>:</p>
+<ul>
+<li><strong>Presenters</strong> choose what guests can use (chat, screen sharing, files, recording, transcription and more) in the moderator settings, or pick a preset: <strong>Open</strong>, <strong>Webinar</strong> or <strong>Private</strong>.</li>
+<li><strong>Server owners</strong> lock features for every room with <code>POLICY_*</code> in the <code>.env</code>, or from the <strong>Feature Policy</strong> page of <a href="/mirotalk-admin/#feature-policy">MiroTalk Admin</a>. A locked feature can't be changed by the presenters.</li>
+<li><strong>Developers</strong> set the permissions of a room in the API token.</li>
+</ul>
+<p>See the guest permissions guides for <a href="/mirotalk-sfu/guest-permissions/">SFU</a> and <a href="/mirotalk-p2p/guest-permissions/">P2P</a>. For <strong>MiroTalk LK</strong>, see <a href="/mirotalk-lk/host-controls/#moderation">Moderation</a>.</p>
+<div class="answer-foot"><button class="copy" type="button" data-id="can-i-choose-what-guests-can-use-in-a-meeting-or-lock-features-for-privacy"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
 </details>
 <details class="qa" id="does-mirotalk-support-webhooks">
 <summary><span class="qwrap"><span class="q" data-text="Does MiroTalk support Webhooks?">Does MiroTalk support Webhooks?</span><span class="snippet" hidden></span></span></summary>

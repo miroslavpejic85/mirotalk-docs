@@ -381,6 +381,8 @@ curl $MIROTALK_URL \
 
 Upon a successful request, the API response will provide a Meeting Entry Point for the direct join to the room. The authorization for this request is determined by the `API_KEY_SECRET` configuration specified in your `.env` file.
 
+The `token` can also set what guests can use in the room, see [Guest permissions](#guest-permissions).
+
 ### JavaScript Join example
 
 ```javascript
@@ -578,6 +580,22 @@ curl -X POST "$MIROTALK_URL" \
 ## `POST /token`
 
 Upon a successful request, the API response will provide a valid Token for the meeting. The authorization for this request is determined by the `API_KEY_SECRET` configuration specified in your `.env` file.
+
+### Guest permissions
+
+Add the optional `permissions` to the token to choose what guests, everyone who is not a presenter, can use in the room:
+
+```json
+{
+  "username": "username",
+  "password": "password",
+  "presenter": true,
+  "expire": "1h",
+  "permissions": { "preset": "webinar", "chat": false }
+}
+```
+
+Use a preset name (`"open"`, `"webinar"`, `"private"`), an object with the single permissions, or both. An unknown name returns `400`. See [Guest permissions](guest-permissions.md#set-the-permissions-with-the-api) for all the names and how they apply.
 
 ### JavaScript Token example
 

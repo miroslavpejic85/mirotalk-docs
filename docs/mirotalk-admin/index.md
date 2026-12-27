@@ -17,6 +17,7 @@ A self-hosted control plane for operators who manage MiroTalk services. Admin ce
 
 - MiroTalk service configuration and environment settings
 - Application updates and process lifecycle operations
+- [Feature policy](#feature-policy) of MiroTalk SFU and P2P: what guests can use in every room
 - Multiple deployed instances from one dashboard
 - User and credential administration
 - Operational status and process monitoring
@@ -30,6 +31,21 @@ A self-hosted control plane for operators who manage MiroTalk services. Admin ce
 | PM2 | Node.js services use PM2 | Admin controls application processes and configuration |
 
 Choose the least-privileged mode that supports your deployment. Restrict dashboard access and protect all credentials used to manage infrastructure.
+
+## Feature Policy
+
+Open **Feature Policy** to choose who can use each feature in every room of the selected project, without editing files:
+
+| Choice | Meaning |
+| --- | --- |
+| Host decides | The presenters choose in each room (default) |
+| Always on for guests | Guests can always use it, hosts can't change it |
+| Presenters only | Guests can't use it, hosts can't change it |
+| Off for everyone | Nobody can use it, presenters included |
+
+Saving changes only the `POLICY_*` lines of the project `.env`, then Admin offers to restart the instance, which is needed to apply them. **Unlock all** gives every choice back to the hosts.
+
+The page needs a version of [MiroTalk SFU](../mirotalk-sfu/guest-permissions.md) or [MiroTalk P2P](../mirotalk-p2p/guest-permissions.md) with `POLICY_*` in its `.env.template`. Update the project first if the list is empty.
 
 ## Start and deploy
 

@@ -38,6 +38,7 @@ Run MiroTalk on infrastructure you control. Choose the product architecture firs
 - Follow the [SFU scalability guide](../mirotalk-sfu/scalability.md) before planning larger deployments.
 - Use the product-specific update guide or script and prepare backups before changing a deployment.
 - Review host protection for [SFU](../mirotalk-sfu/host-protection.md) or [P2P](../mirotalk-p2p/host-protection.md) where applicable.
+- Lock the features you don't want in your rooms with the guest permissions of [SFU](../mirotalk-sfu/guest-permissions.md) or [P2P](../mirotalk-p2p/guest-permissions.md).
 
 ## Prefer a managed service?
 

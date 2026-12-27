@@ -551,6 +551,16 @@ Need more than a quick answer? These guides cover the details.
 
     **MiroTalk LK** uses **host sign-in** instead: only users in `HOST_USERS` and/or users signed in with **single sign-on (OpenID Connect)** can start meetings, while guests join from the invite link without an account. Combine it with room passwords, a waiting room, and optional end-to-end encryption. See [LK host controls & room access](../mirotalk-lk/host-controls.md).
 
+??? question "Can I choose what guests can use in a meeting, or lock features for privacy?"
+
+    Yes, in **MiroTalk SFU** and **MiroTalk P2P**:
+
+    - **Presenters** choose what guests can use (chat, screen sharing, files, recording, transcription and more) in the moderator settings, or pick a preset: **Open**, **Webinar** or **Private**.
+    - **Server owners** lock features for every room with `POLICY_*` in the `.env`, or from the **Feature Policy** page of [MiroTalk Admin](../mirotalk-admin/index.md#feature-policy). A locked feature can't be changed by the presenters.
+    - **Developers** set the permissions of a room in the API token.
+
+    See the guest permissions guides for [SFU](../mirotalk-sfu/guest-permissions.md) and [P2P](../mirotalk-p2p/guest-permissions.md). For **MiroTalk LK**, see [Moderation](../mirotalk-lk/host-controls.md#moderation).
+
 ??? question "Does MiroTalk support Webhooks?"
 
     Yes. MiroTalk can send HTTP POST notifications to a configured endpoint on events such as:

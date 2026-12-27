@@ -35,6 +35,7 @@ P2P is best when privacy, direct media paths, and modest infrastructure matter m
 - Group and private chat, reactions, and file transfer
 - Collaborative whiteboard and local recording
 - Host protection and direct room links
+- [Guest permissions](guest-permissions.md) per room, with features the server owner can lock
 - Responsive browser interface without a required plugin
 
 Feature availability can depend on configuration and release. Follow the linked guides for current options.
@@ -55,6 +56,7 @@ Feature availability can depend on configuration and release. Follow the linked 
 | Install | [Self-hosting guide](self-hosting.md) |
 | Configure | [Configuration reference](configurations.md) |
 | Protect hosts | [Host protection](host-protection.md) |
+| Control features | [Guest permissions](guest-permissions.md) |
 | Update safely | [Update guide](updates.md) |
 | Develop locally | [Ngrok guide](ngrok.md) |
 | Customize branding | [Rebranding guide](rebranding.md) |

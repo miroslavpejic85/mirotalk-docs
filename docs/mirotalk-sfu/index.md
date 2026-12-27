@@ -47,6 +47,7 @@ This architecture reduces distribution work on participant devices, but server c
 
 - Lobby and room locking
 - Host protection and moderation controls
+- [Guest permissions](guest-permissions.md) per room, with features the server owner can lock
 - Polls, webinar roles, and presenter controls
 - Direct room links with configurable join options
 - Multiple rooms without a fixed meeting duration imposed by the application
@@ -83,6 +84,7 @@ Capabilities can require additional services or configuration. Use the linked gu
 | Install | [Self-hosting guide](self-hosting.md) | Deploy with Node.js, PM2, or Docker behind HTTPS |
 | Configure | [Configuration reference](configurations.md) | Set server and client behavior |
 | Protect hosts | [Host protection](host-protection.md) | Restrict host capabilities and room creation |
+| Control features | [Guest permissions](guest-permissions.md) | Choose what guests can use, and lock features for every room |
 | Scale | [Scalability guide](scalability.md) | Plan vertical or multi-server deployment |
 | Kubernetes | [Kubernetes (k3s) guide](kubernetes.md) | Run cluster mode on bare-metal / VDS servers with k3s |
 | Monitor call quality | [RTCStats guide](rtcstats.md) | Collect WebRTC stats dumps and diagnose calls with the built-in viewer |
