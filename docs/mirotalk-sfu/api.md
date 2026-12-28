@@ -1,20 +1,23 @@
 ---
 title: MiroTalk SFU REST API
-description: Query meetings, create, join, end, or authorize meetings, and issue WHIP ingest tokens with the MiroTalk SFU REST API.
+description: Query, create, join, end, or authorize meetings, manage participants, and issue WHIP ingest tokens with the MiroTalk SFU REST API.
 ---
 
 # MiroTalk SFU REST API
 
 ![MiroTalk SFU REST API documentation](../images/api.png)
 
-The deployed [SFU Swagger specification](https://sfu.mirotalk.com/api/v1/docs) identifies itself as MiroTalk SFU API 1.0.1 using OAS 2.0. A self-hosted instance exposes the same interface at `https://YOUR-DOMAIN-NAME/api/v1/docs`.
+Read and try every request in the [interactive API reference](https://sfu.mirotalk.com/api/v1/docs/). A self-hosted instance has the same page at `https://YOUR-DOMAIN-NAME/api/v1/docs`.
 
 | Method | Path | Authentication | Purpose |
 | --- | --- | --- | --- |
 | `GET` | `/stats` | `Authorization: YOUR_API_KEY_SECRET` | Return aggregate meeting and participant statistics. |
 | `GET` | `/meetings` | `Authorization: YOUR_API_KEY_SECRET` | List active meetings. |
 | `POST` | `/meeting` | `Authorization: YOUR_API_KEY_SECRET` | Create a meeting URL. |
+| `GET` | `/meeting/{room}` | `Authorization: YOUR_API_KEY_SECRET` | Check if a meeting is active and who is in it. |
 | `DELETE` | `/meeting/{room}` | `Authorization: YOUR_API_KEY_SECRET` | End an active meeting. |
+| `DELETE` | `/meeting/{room}/peer/{peerId}` | `Authorization: YOUR_API_KEY_SECRET` | Remove a participant. |
+| `POST` | `/meeting/{room}/peer/{peerId}/action` | `Authorization: YOUR_API_KEY_SECRET` | Mute a participant, or stop their camera or screen share. |
 | `POST` | `/join` | `Authorization: YOUR_API_KEY_SECRET` | Create a direct meeting join URL. |
 | `POST` | `/token` | `Authorization: YOUR_API_KEY_SECRET` | Create a meeting token. |
 | `POST` | `/whip` | `Authorization: YOUR_API_KEY_SECRET` | Create a WHIP ingest URL and per-room token. |
@@ -378,6 +381,150 @@ curl $MIROTALK_URL \
 
 ---
 
+## `GET /meeting/{room}`
+
+Check if a meeting is active and who is in it. Disabled by default: set `API_ALLOW_MEETINGS=true` in the `.env` to use it.
+
+```json
+{
+  "success": true,
+  "meeting": {
+    "roomId": "test",
+    "peers": [
+      {
+        "id": "ERF-C7SRwCwfyoNtAbev",
+        "name": "Guest",
+        "presenter": false,
+        "video": true,
+        "audio": true,
+        "screen": false,
+        "hand": false,
+        "lobby": false,
+        "os": "macOS 10.15.7",
+        "browser": "Chrome 143"
+      }
+    ]
+  }
+}
+```
+
+Use the `id` to [remove a participant](#remove-participant) or [mute them](#participant-action). It changes when they rejoin. `lobby` is `true` while they wait to be let in. A room that is not active returns `404`.
+
+### JavaScript Example
+
+```javascript
+'use strict';
+
+async function getMeeting() {
+    try {
+        // Use dynamic import with await
+        const { default: fetch } = await import('node-fetch');
+
+        const API_KEY_SECRET = 'YOUR_API_KEY_SECRET';
+        const MIROTALK_URL = 'https://sfu.mirotalk.com/api/v1/meeting';
+        // const MIROTALK_URL = 'http://localhost:3010/api/v1/meeting';
+
+        const ROOM = 'test';
+
+        const response = await fetch(`${MIROTALK_URL}/${ROOM}`, {
+            method: 'GET',
+            headers: {
+                authorization: API_KEY_SECRET,
+                'Content-Type': 'application/json',
+            },
+        });
+        const data = await response.json();
+        if (data.error) {
+            console.log('Error:', data.error);
+        } else {
+            console.log('result:', JSON.stringify(data, null, 2));
+        }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+    }
+}
+
+getMeeting();
+```
+
+### PHP Example
+
+```php
+<?php
+
+$API_KEY_SECRET = "YOUR_API_KEY_SECRET";
+$MIROTALK_URL = "https://sfu.mirotalk.com/api/v1/meeting";
+// $MIROTALK_URL = "http://localhost:3010/api/v1/meeting";
+
+$ROOM = "test";
+
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, "$MIROTALK_URL/$ROOM");
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
+
+$headers = [
+    'authorization:' . $API_KEY_SECRET,
+    'Content-Type: application/json'
+];
+
+curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+$response = curl_exec($ch);
+$httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+curl_close($ch);
+
+echo "Status code: $httpcode \n";
+echo "result: ";
+print_r(json_decode($response));
+echo "\n";
+```
+
+### Python Example
+
+```python
+# pip3 install requests
+import requests
+
+API_KEY_SECRET = "YOUR_API_KEY_SECRET"
+MIROTALK_URL = "https://sfu.mirotalk.com/api/v1/meeting"
+# MIROTALK_URL = "http://localhost:3010/api/v1/meeting"
+
+ROOM = "test"
+
+headers = {
+    "authorization": API_KEY_SECRET,
+    "Content-Type": "application/json",
+}
+
+response = requests.get(
+    f"{MIROTALK_URL}/{ROOM}",
+    headers=headers,
+)
+
+print("Status code:", response.status_code)
+print("result:", response.json())
+```
+
+### Bash Example
+
+```bash
+#!/bin/bash
+
+API_KEY_SECRET="YOUR_API_KEY_SECRET"
+MIROTALK_URL="https://sfu.mirotalk.com/api/v1/meeting"
+# MIROTALK_URL="http://localhost:3010/api/v1/meeting"
+
+ROOM="test"
+
+curl "$MIROTALK_URL/$ROOM" \
+    --header "authorization: $API_KEY_SECRET" \
+    --header "Content-Type: application/json" \
+    --request GET
+```
+
+---
+
 ## `DELETE /meeting/{room}`
 
 End an active meeting by room name. All connected peers will be disconnected and redirected to the specified URL or home page.
@@ -516,6 +663,298 @@ curl "$MIROTALK_URL/$ROOM" \
     --header "Content-Type: application/json" \
     --data "$BODY" \
     --request DELETE
+```
+
+---
+
+## `DELETE /meeting/{room}/peer/{peerId}` { #remove-participant }
+
+Remove a participant from an active meeting. Get the `peerId` from [`GET /meeting/{room}`](#get-meetingroom). Disabled by default: set `API_ALLOW_MEETING_PEERS=true` in the `.env` to use it. It is refused while `API_KEY_SECRET` is the default one.
+
+The optional `message` (max 200 characters) is shown to the participant as the reason. They are not banned and can join again. WHIP and IP camera participants are stopped.
+
+### JavaScript Example
+
+```javascript
+'use strict';
+
+async function removePeer() {
+    try {
+        // Use dynamic import with await
+        const { default: fetch } = await import('node-fetch');
+
+        const API_KEY_SECRET = 'YOUR_API_KEY_SECRET';
+        const MIROTALK_URL = 'https://sfu.mirotalk.com/api/v1/meeting';
+        // const MIROTALK_URL = 'http://localhost:3010/api/v1/meeting';
+
+        const ROOM = 'test';
+        const PEER_ID = 'participant_id'; // The id returned by GET /meeting/{room}
+
+        const response = await fetch(`${MIROTALK_URL}/${ROOM}/peer/${PEER_ID}`, {
+            method: 'DELETE',
+            headers: {
+                authorization: API_KEY_SECRET,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                message: 'Class is over', // Optional: reason shown to the participant
+            }),
+        });
+        const data = await response.json();
+        if (data.error) {
+            console.log('Error:', data.error);
+        } else {
+            console.log('result:', JSON.stringify(data, null, 2));
+        }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+    }
+}
+
+removePeer();
+```
+
+### PHP Example
+
+```php
+<?php
+
+$API_KEY_SECRET = "YOUR_API_KEY_SECRET";
+$MIROTALK_URL = "https://sfu.mirotalk.com/api/v1/meeting";
+// $MIROTALK_URL = "http://localhost:3010/api/v1/meeting";
+
+$ROOM = "test";
+$PEER_ID = "participant_id"; // The id returned by GET /meeting/{room}
+
+// Optional: reason shown to the participant
+$data = json_encode([
+    'message' => 'Class is over',
+]);
+
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, "$MIROTALK_URL/$ROOM/peer/$PEER_ID");
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'DELETE');
+curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+
+$headers = [
+    'authorization:' . $API_KEY_SECRET,
+    'Content-Type: application/json'
+];
+
+curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+$response = curl_exec($ch);
+$httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+curl_close($ch);
+
+echo "Status code: $httpcode \n";
+echo "result: ";
+print_r(json_decode($response));
+echo "\n";
+```
+
+### Python Example
+
+```python
+# pip3 install requests
+import requests
+
+API_KEY_SECRET = "YOUR_API_KEY_SECRET"
+MIROTALK_URL = "https://sfu.mirotalk.com/api/v1/meeting"
+# MIROTALK_URL = "http://localhost:3010/api/v1/meeting"
+
+ROOM = "test"
+PEER_ID = "participant_id"  # The id returned by GET /meeting/{room}
+
+headers = {
+    "authorization": API_KEY_SECRET,
+    "Content-Type": "application/json",
+}
+
+data = {
+    "message": "Class is over",  # Optional: reason shown to the participant
+}
+
+response = requests.delete(
+    f"{MIROTALK_URL}/{ROOM}/peer/{PEER_ID}",
+    headers=headers,
+    json=data,
+)
+
+print("Status code:", response.status_code)
+print("result:", response.json())
+```
+
+### Bash Example
+
+```bash
+#!/bin/bash
+
+API_KEY_SECRET="YOUR_API_KEY_SECRET"
+MIROTALK_URL="https://sfu.mirotalk.com/api/v1/meeting"
+# MIROTALK_URL="http://localhost:3010/api/v1/meeting"
+
+ROOM="test"
+PEER_ID="participant_id" # The id returned by GET /meeting/{room}
+
+# Optional: reason shown to the participant
+BODY='{"message": "Class is over"}'
+
+curl "$MIROTALK_URL/$ROOM/peer/$PEER_ID" \
+    --header "authorization: $API_KEY_SECRET" \
+    --header "Content-Type: application/json" \
+    --data "$BODY" \
+    --request DELETE
+```
+
+---
+
+## `POST /meeting/{room}/peer/{peerId}/action` { #participant-action }
+
+Mute a participant, or stop their camera or screen share. Get the `peerId` from [`GET /meeting/{room}`](#get-meetingroom). Disabled by default: set `API_ALLOW_MEETING_PEERS=true` in the `.env` to use it. It is refused while `API_KEY_SECRET` is the default one.
+
+| `action` | What it does |
+| --- | --- |
+| `mute` | Turn off the microphone |
+| `stopVideo` | Turn off the camera |
+| `stopScreen` | Stop the screen share |
+
+It works like the same action from a presenter: the participant's app applies it, and the participant can turn it back on. WHIP and IP camera participants can only be removed, so they return `409`.
+
+### JavaScript Example
+
+```javascript
+'use strict';
+
+async function peerAction() {
+    try {
+        // Use dynamic import with await
+        const { default: fetch } = await import('node-fetch');
+
+        const API_KEY_SECRET = 'YOUR_API_KEY_SECRET';
+        const MIROTALK_URL = 'https://sfu.mirotalk.com/api/v1/meeting';
+        // const MIROTALK_URL = 'http://localhost:3010/api/v1/meeting';
+
+        const ROOM = 'test';
+        const PEER_ID = 'participant_id'; // The id returned by GET /meeting/{room}
+
+        const response = await fetch(`${MIROTALK_URL}/${ROOM}/peer/${PEER_ID}/action`, {
+            method: 'POST',
+            headers: {
+                authorization: API_KEY_SECRET,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                action: 'mute', // mute, stopVideo or stopScreen
+            }),
+        });
+        const data = await response.json();
+        if (data.error) {
+            console.log('Error:', data.error);
+        } else {
+            console.log('result:', JSON.stringify(data, null, 2));
+        }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+    }
+}
+
+peerAction();
+```
+
+### PHP Example
+
+```php
+<?php
+
+$API_KEY_SECRET = "YOUR_API_KEY_SECRET";
+$MIROTALK_URL = "https://sfu.mirotalk.com/api/v1/meeting";
+// $MIROTALK_URL = "http://localhost:3010/api/v1/meeting";
+
+$ROOM = "test";
+$PEER_ID = "participant_id"; // The id returned by GET /meeting/{room}
+
+// mute, stopVideo or stopScreen
+$data = json_encode([
+    'action' => 'mute',
+]);
+
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, "$MIROTALK_URL/$ROOM/peer/$PEER_ID/action");
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+
+$headers = [
+    'authorization:' . $API_KEY_SECRET,
+    'Content-Type: application/json'
+];
+
+curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+$response = curl_exec($ch);
+$httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+curl_close($ch);
+
+echo "Status code: $httpcode \n";
+echo "result: ";
+print_r(json_decode($response));
+echo "\n";
+```
+
+### Python Example
+
+```python
+# pip3 install requests
+import requests
+
+API_KEY_SECRET = "YOUR_API_KEY_SECRET"
+MIROTALK_URL = "https://sfu.mirotalk.com/api/v1/meeting"
+# MIROTALK_URL = "http://localhost:3010/api/v1/meeting"
+
+ROOM = "test"
+PEER_ID = "participant_id"  # The id returned by GET /meeting/{room}
+
+headers = {
+    "authorization": API_KEY_SECRET,
+    "Content-Type": "application/json",
+}
+
+data = {
+    "action": "mute",  # mute, stopVideo or stopScreen
+}
+
+response = requests.post(
+    f"{MIROTALK_URL}/{ROOM}/peer/{PEER_ID}/action",
+    headers=headers,
+    json=data,
+)
+
+print("Status code:", response.status_code)
+print("result:", response.json())
+```
+
+### Bash Example
+
+```bash
+#!/bin/bash
+
+API_KEY_SECRET="YOUR_API_KEY_SECRET"
+MIROTALK_URL="https://sfu.mirotalk.com/api/v1/meeting"
+# MIROTALK_URL="http://localhost:3010/api/v1/meeting"
+
+ROOM="test"
+PEER_ID="participant_id" # The id returned by GET /meeting/{room}
+
+# mute, stopVideo or stopScreen
+BODY='{"action": "mute"}'
+
+curl "$MIROTALK_URL/$ROOM/peer/$PEER_ID/action" \
+    --header "authorization: $API_KEY_SECRET" \
+    --header "Content-Type: application/json" \
+    --data "$BODY" \
+    --request POST
 ```
 
 ---
