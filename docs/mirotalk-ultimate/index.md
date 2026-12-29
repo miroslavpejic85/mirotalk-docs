@@ -13,7 +13,7 @@ description: Get nine self-hosted WebRTC applications, source code, deployment t
         <a class="md-button" href="../sites/ultimate.html">View product page</a>
         <a class="md-button" href="/license/">Compare licenses</a>
     </div>
-    <img class="ultimate-hero-image" src="/images/mirotalk/preview.png" alt="MiroTalk video meetings displayed across desktop and laptop devices" width="590" height="242" fetchpriority="high">
+    <img class="ultimate-hero-image" src="/images/mirotalk/preview.png" alt="MiroTalk video meetings displayed on three screens" width="590" height="242" fetchpriority="high">
 </header>
 
 <div class="ultimate-proof" aria-label="Bundle highlights">

@@ -62,7 +62,7 @@ Start with what you want to do, how people participate, and how much infrastruct
 
 Do not want to operate the service yourself? [Start with MiroTalk Cloud](../cloud/index.md), the managed service powered by MiroTalk WEB.
 
-![MiroTalk video communication products on desktop and laptop](../images/mirotalk/preview.png){ .chooser-preview }
+![MiroTalk video communication products across three screens](../images/mirotalk/preview.png){ .chooser-preview }
 
 ## Understand the three product layers
 

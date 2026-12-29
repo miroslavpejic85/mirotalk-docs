@@ -12,7 +12,7 @@ description: Explore the MiroTalk suite for meetings, private calls, broadcastin
 		<a class="md-button" href="/overview/">Compare architectures</a>
 		<a class="md-button" href="/build/">Build with MiroTalk</a>
 	</div>
-	<img class="editorial-hero-image" src="/images/mirotalk/preview.png" alt="MiroTalk communication products running across desktop and laptop screens" width="590" height="242" loading="eager">
+	<img class="editorial-hero-image" src="/images/mirotalk/preview.png" alt="MiroTalk communication products running on three screens" width="590" height="242" loading="eager">
 </header>
 
 ## The suite at a glance
