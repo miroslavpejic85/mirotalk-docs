@@ -106,10 +106,61 @@ Harden your Coturn server to prevent abuse. See the [Coturn Security Configurati
 Key recommendations:
 
 - Use `denied-peer-ip` to block private IP ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`)
-- Enable `lt-cred-mech` with strong credentials
+- Enable `lt-cred-mech` with strong credentials, or use [temporary credentials](#temporary-credentials)
 - Set `no-multicast-peers` and `no-loopback-peers`
 - Limit quotas with `user-quota` and `total-quota`
 - Enable TLS with strong cipher lists
+
+---
+
+## Temporary Credentials (optional) { #temporary-credentials }
+
+The browser needs the TURN login to connect, so everyone in a call can read it. With a fixed `user`, someone can copy it and use your server for their own traffic until you change the password.
+
+With a **shared secret**, the app gives each participant a login that expires instead (after 24 hours in P2P and C2C). The secret itself never leaves your servers.
+
+| | Fixed user (default) | Temporary credentials |
+| :--- | :--- | :--- |
+| **Coturn** | `lt-cred-mech` + `user` | `use-auth-secret` + `static-auth-secret` |
+| **P2P, C2C** | `TURN_SERVER_USERNAME` + `TURN_SERVER_CREDENTIAL` | `TURN_SERVER_SECRET` |
+| **LK** | `TURN_USERNAME` + `TURN_PASSWORD` | `TURN_SECRET`, see [LK TURN relay](../mirotalk-lk/deployment.md#turn) |
+
+!!! warning "The fixed user stops working"
+    Once Coturn uses a shared secret, every app that still uses the fixed user loses TURN. If you share one Coturn server with an app that isn't in the table, keep the fixed user or run a second Coturn server.
+
+**1. Generate a secret**
+
+```bash
+openssl rand -hex 32
+```
+
+**2. Configure Coturn**
+
+In `/etc/turnserver.conf`, remove `lt-cred-mech` and `user=...`, then add:
+
+```ini
+use-auth-secret
+static-auth-secret=YOUR.SECRET
+```
+
+**3. Configure MiroTalk P2P or C2C**
+
+Set the same secret in `.env`. It replaces `TURN_SERVER_USERNAME` and `TURN_SERVER_CREDENTIAL`:
+
+```ini
+TURN_SERVER_ENABLED=true
+TURN_SERVER_URL=turn:YOUR.DOMAIN.NAME:3478
+TURN_SERVER_SECRET=YOUR.SECRET
+```
+
+!!! note "Updating an existing P2P install"
+    If you have your own `app/src/config.js`, it must also contain this line under `webrtc.turn`, otherwise the secret is ignored:
+
+    ```js
+    secret: process.env.TURN_SERVER_SECRET,
+    ```
+
+**4. Restart Coturn and the app**, then [test it](#testing-temporary-credentials).
 
 ---
 
@@ -188,6 +239,20 @@ https://p2p.mirotalk.com/icetest?iceServers=[{"urls":"stun:YOUR.DOMAIN.NAME:3478
 # TLS port (5349)
 https://p2p.mirotalk.com/icetest?iceServers=[{"urls":"stuns:YOUR.DOMAIN.NAME:5349"},{"urls":"turns:YOUR.DOMAIN.NAME:5349","username":"your.username","credential":"your.password"}]
 ```
+
+### Temporary credentials { #testing-temporary-credentials }
+
+With `use-auth-secret` there is no fixed login to test with. Generate one that is valid for an hour:
+
+```bash
+SECRET="YOUR.SECRET"
+TURN_USER=$(( $(date +%s) + 3600 ))
+TURN_PASS=$(printf '%s' "$TURN_USER" | openssl dgst -sha1 -hmac "$SECRET" -binary | base64)
+echo "username: $TURN_USER"
+echo "password: $TURN_PASS"
+```
+
+Enter `turn:YOUR.DOMAIN.NAME:3478` and these values in [Trickle ICE](https://webrtc.github.io/samples/src/content/peerconnection/trickle-ice/). A `relay` candidate in the results means it works.
 
 ## STUN vs. STUNS
 

@@ -964,7 +964,7 @@ Need more than a quick answer? These guides cover the details.
 
     - **Block private IP ranges** using `denied-peer-ip` (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`)
     - **Enable TLS** with strong cipher lists on port `5349`
-    - **Use strong credentials** with `lt-cred-mech`
+    - **Use strong credentials** with `lt-cred-mech`, or [temporary credentials](../coturn/installation.md#temporary-credentials) that expire (P2P, C2C and LK)
     - **Set `no-multicast-peers` and `no-loopback-peers`**
     - **Limit quotas** with `user-quota` and `total-quota`
     - **Run as a dedicated user** (avoid running as root in production)

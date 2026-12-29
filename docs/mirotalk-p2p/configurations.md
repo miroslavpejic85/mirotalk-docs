@@ -25,3 +25,4 @@ MiroTalk P2P uses `app/src/config.js` for application configuration and `.env` f
 - Keep `config.js` based on the current template and use it for application configuration that is not exposed as an environment variable.
 - Consult the comments in both templates for available settings and defaults.
 - Restrict access to `.env` and ensure it is not committed to version control.
+- If you run your own Coturn server, set `TURN_SERVER_SECRET` to give participants [temporary TURN credentials](../coturn/installation.md#temporary-credentials) instead of a fixed username and password.
