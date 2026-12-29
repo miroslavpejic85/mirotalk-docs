@@ -86,6 +86,7 @@ Multi-instance matchmaking is optional and disabled by default. Set the same `RE
 | `TURN_URLS` | Comma-separated TURN server URLs |
 | `TURN_USERNAME` | TURN username |
 | `TURN_PASSWORD` | TURN password |
+| `TURN_SECRET` | Optional, replaces the username and password with [temporary credentials](../coturn/installation.md#temporary-credentials) for your own Coturn server |
 
 ## Sentry error reporting
 

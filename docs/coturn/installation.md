@@ -117,16 +117,17 @@ Key recommendations:
 
 The browser needs the TURN login to connect, so everyone in a call can read it. With a fixed `user`, someone can copy it and use your server for their own traffic until you change the password.
 
-With a **shared secret**, the app gives each participant a login that expires instead (after 24 hours in P2P and C2C). The secret itself never leaves your servers.
+With a **shared secret**, the app gives each participant a login that expires instead (after 24 hours in P2P, C2C, BRO, CME and RND). The secret itself never leaves your servers.
 
 | | Fixed user (default) | Temporary credentials |
 | :--- | :--- | :--- |
 | **Coturn** | `lt-cred-mech` + `user` | `use-auth-secret` + `static-auth-secret` |
-| **P2P, C2C** | `TURN_SERVER_USERNAME` + `TURN_SERVER_CREDENTIAL` | `TURN_SERVER_SECRET` |
+| **P2P, C2C, BRO, CME** | `TURN_SERVER_USERNAME` + `TURN_SERVER_CREDENTIAL` | `TURN_SERVER_SECRET` |
+| **RND** | `TURN_USERNAME` + `TURN_PASSWORD` | `TURN_SECRET` |
 | **LK** | `TURN_USERNAME` + `TURN_PASSWORD` | `TURN_SECRET`, see [LK TURN relay](../mirotalk-lk/deployment.md#turn) |
 
 !!! warning "The fixed user stops working"
-    Once Coturn uses a shared secret, every app that still uses the fixed user loses TURN. If you share one Coturn server with an app that isn't in the table, keep the fixed user or run a second Coturn server.
+    Once Coturn uses a shared secret, every app that still uses the fixed user loses TURN. Update all your MiroTalk apps first, then set the secret in Coturn and in every app at the same time. If you share the server with an app that isn't in the table, keep the fixed user or run a second Coturn server.
 
 **1. Generate a secret**
 
@@ -143,14 +144,21 @@ use-auth-secret
 static-auth-secret=YOUR.SECRET
 ```
 
-**3. Configure MiroTalk P2P or C2C**
+**3. Configure MiroTalk**
 
-Set the same secret in `.env`. It replaces `TURN_SERVER_USERNAME` and `TURN_SERVER_CREDENTIAL`:
+Set the same secret in `.env` of P2P, C2C, BRO (`BROADCASTING=p2p`) or CME. It replaces `TURN_SERVER_USERNAME` and `TURN_SERVER_CREDENTIAL`:
 
 ```ini
 TURN_SERVER_ENABLED=true
 TURN_SERVER_URL=turn:YOUR.DOMAIN.NAME:3478
 TURN_SERVER_SECRET=YOUR.SECRET
+```
+
+In RND the names are shorter:
+
+```ini
+TURN_URLS=turn:YOUR.DOMAIN.NAME:3478
+TURN_SECRET=YOUR.SECRET
 ```
 
 !!! note "Updating an existing P2P install"

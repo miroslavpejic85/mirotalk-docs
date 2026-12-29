@@ -25,3 +25,4 @@ This system relies on two primary configuration files for customization:
 - Store secrets and environment-specific variables exclusively in `.env`.  
 - Consult the documentation comments within `config.js` for detailed configuration guidance.  
 - Secure the `.env` file by restricting access and including it in `.gitignore`.
+- If you run your own Coturn server, set `TURN_SERVER_SECRET` to give participants [temporary TURN credentials](../coturn/installation.md#temporary-credentials) instead of a fixed username and password.
