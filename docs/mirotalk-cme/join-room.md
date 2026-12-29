@@ -7,6 +7,8 @@
 **URL**: [https://YOUR-DOMAIN-NAME](https://cme.mirotalk.com)
 
 Users can access the homepage to sign in with a username. Once signed in, they can see connected users and initiate a video call with a single click.
+
+To show only a `Call Now` button instead of the sign-in form, see [Call Now Page](integration.md#call-now-page).
  
 ---
 

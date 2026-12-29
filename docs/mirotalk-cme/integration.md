@@ -30,6 +30,38 @@ Easily integrate MiroTalk CME into your website by embedding it with a simple `i
 
 ---
 
+## Call Now Page
+
+Turn the home page into a simple contact page: visitors only see the `Call Now` button, with optional `Video` and `Email` buttons below it. There is no name or room to fill in, they join as a random guest and call the user you choose.
+
+Set `callNow` in your `public/config.js`:
+
+```js
+callNow: {
+    enable: true,
+    user: 'support', // name to call, required
+    room: 'Support', // room of the called user, empty for the default Public room
+    video: true, // add a "Video" button
+    email: 'support@example.com', // add an "Email" button, empty hides it
+},
+```
+
+| Button     | Action                                                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------------------------- |
+| `Call Now` | Calls `user` with voice only. Without the `Video` button, visitors choose with the microphone and camera switches. |
+| `Video`    | Calls `user` with the camera on.                                                                            |
+| `Email`    | Opens the visitor's email app, addressed to `email`.                                                        |
+
+To receive the calls, `user` must be online in the same `room`. Sign in with a [direct link](join-room.md):
+
+`https://YOUR-DOMAIN-NAME/join?user=support&room=Support`
+
+> **Note:** Room names are case-sensitive. Links with a `user` or `room` parameter keep the full sign-in form, so invite links still work. This only simplifies the page, it is not a security feature.
+
+**Use Case:** Contact pages, support desks, or an embedded [iframe](#iframe) where visitors should reach one person or team in one click.
+
+---
+
 ## Click-to-Call Widget
 
 Add a **click-to-call widget** to your website so visitors can start or join a call in one click. The call opens inside an embedded `iframe`.
