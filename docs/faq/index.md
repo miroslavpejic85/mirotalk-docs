@@ -1006,7 +1006,7 @@ Need more than a quick answer? These guides cover the details.
     1. **`SFU_ANNOUNCED_IP`:** Set it to the server **public IPv4** (or a non-proxied domain), not a Docker/LAN IP.
     2. **Open the ports:** `40000-40100` TCP **and** UDP in the host firewall, cloud security group, and router.
     3. **Docker networking:** Use `network_mode: 'host'` (Linux) **or** publish `3010/tcp` and `40000-40100/tcp+udp` with `ports:`. The range must match `.env`.
-    4. **Reverse proxy:** Terminate SSL at the proxy and forward to `http://<host>:3010` with **WebSockets enabled**. Set `TRUST_PROXY=true` and `SERVER_HOST_URL=https://your.domain`. Don't proxy the media ports.
+    4. **Reverse proxy:** Terminate SSL at the proxy and forward to `http://<host>:3010` with **WebSockets enabled**. Set `TRUST_PROXY=1` (number of proxies in front) and `SERVER_HOST_URL=https://your.domain`. Don't proxy the media ports.
     5. **Cloudflare:** Don't proxy the `SFU_ANNOUNCED_IP` domain (use DNS-only), because Cloudflare doesn't forward WebRTC media.
     6. **TURN:** Not required for SFU to work. Add [coturn](../coturn/installation.md) only for users behind restrictive firewalls.
 
