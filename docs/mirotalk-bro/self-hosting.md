@@ -71,6 +71,7 @@ Verify the installation: [http://YOUR.DOMAIN.NAME:3016](http://YOUR.DOMAIN.NAME:
 
 !!! note
 
+    - Set your own `API_KEY_SECRET` in `.env` (`openssl rand -hex 32`) if you use the [REST API](api.md#api-key), every request is refused without it.
     - Edit `.env` for server settings and `public/js/config.js` to customize the UI (buttons, options, simulcast, SFU tuning).
     - `public/js/config.js` is git-ignored, so your changes are preserved on `git pull`. If it is missing, `public/js/config.template.js` is served instead.
 
@@ -410,6 +411,12 @@ To update your MiroTalk BRO instance to the latest version, run the script:
 ```bash
 ./broUpdate.sh
 ```
+
+---
+
+### Set your own API key
+
+The [REST API](api.md#api-key) no longer accepts the default `API_KEY_SECRET`. If your `.env` still has `API_KEY_SECRET=mirotalkbro_default_secret` (or it is empty) and you use the API, set your own key (`openssl rand -hex 32`), restart MiroTalk BRO, and use the same key in every app or script that calls the API. Everything else keeps working without it.
 
 ---
 

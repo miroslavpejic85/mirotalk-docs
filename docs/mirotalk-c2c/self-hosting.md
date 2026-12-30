@@ -66,6 +66,7 @@ Verify the installation: [http://YOUR.DOMAIN.NAME:8080](http://YOUR.DOMAIN.NAME:
 
 !!! note
 
+    - Set your own `API_KEY_SECRET` in `.env` (`openssl rand -hex 32`) if you use the [REST API](api.md#api-key), every request is refused without it.
     - Edit `.env` for server settings and `frontend/js/config.js` to customize the UI (app name, copyright, about link).
     - `frontend/js/config.js` is sent to the browser, so never put secrets in it.
     - `frontend/js/config.js` is git-ignored, so your changes are preserved on `git pull`. If it is missing, `frontend/js/config.template.js` is served instead.
@@ -376,6 +377,12 @@ To update your MiroTalk C2C instance to the latest version, run the script:
 ```bash
 ./c2cUpdate.sh
 ```
+
+---
+
+### Set your own API key
+
+The [REST API](api.md#api-key) no longer accepts the default `API_KEY_SECRET`. If your `.env` still has `API_KEY_SECRET=mirotalkc2c_default_secret` (or it is empty) and you use the API, set your own key (`openssl rand -hex 32`), restart MiroTalk C2C, and use the same key in every app or script that calls the API. Everything else keeps working without it.
 
 ---
 

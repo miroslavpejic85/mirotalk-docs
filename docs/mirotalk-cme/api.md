@@ -12,7 +12,7 @@ Use the CME REST API to inspect active users, rooms, and calls from a trusted ba
 ## Before you begin
 
 - Set `YOUR-DOMAIN-NAME` to the hostname of your CME deployment.
-- Set `YOUR_API_KEY_SECRET` to the API secret configured on that deployment.
+- Set `YOUR_API_KEY_SECRET` to [your own API key](#api-key), configured on that deployment.
 - Send the secret in the `Authorization` request header for protected endpoints.
 - Keep production secrets on the server. Do not expose them in browser-delivered JavaScript.
 
@@ -26,6 +26,23 @@ All endpoints below use the base URL `https://YOUR-DOMAIN-NAME/api/v1` and retur
 | `GET /rooms` | Required | None | `RoomsResponse` | `403 Unauthorized` |
 | `GET /calls` | Required | `room` optional | `CallsResponse` | `403 Unauthorized` |
 | `GET /stats` | Required | None | `StatsResponse` | `403 Unauthorized` |
+
+### Set your API key { #api-key }
+
+Generate a random key with `openssl rand -hex 32`, set it in `.env` and restart the server:
+
+```bash
+API_KEY_SECRET=your_generated_key
+```
+
+!!! danger "The default key is refused"
+    While `API_KEY_SECRET` is empty or still the old default `call_me_api_key_secret`, every protected endpoint in the table above answers `403`:
+
+    ```json
+    { "error": "Set your own API_KEY_SECRET to use the REST API." }
+    ```
+
+    The server also logs a warning at startup. If your integration used the default key, set your own in `.env` and use the same value in your requests.
 
 ---
 

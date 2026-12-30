@@ -73,6 +73,6 @@ Ready-to-use examples are available in the repository:
 - [widget.html](https://github.com/miroslavpejic85/call-me/blob/main/integration/widget.html) — the caller types the username to call.
 - [widgetHttps.html](https://github.com/miroslavpejic85/call-me/blob/main/integration/widgetHttps.html) — auto-fetches connected users from the [REST API](api.md) (requires HTTPS) and shows them in a dropdown.
 
-> **Important:** Replace the `domain` value with your actual MiroTalk CME server URL, and keep your `call_me_api_key_secret` in sync with your server. Never expose a production API key in publicly accessible client code, use a backend proxy when appropriate.
+> **Important:** Replace the `domain` value with your actual MiroTalk CME server URL, and replace `your_api_key_secret` with [your own API key](api.md#api-key). Never expose a production API key in publicly accessible client code, use a backend proxy when appropriate.
 
 **Use Case:** Support desks, call centers, or any landing page where visitors should start or join a call with an available agent.

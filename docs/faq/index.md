@@ -433,7 +433,7 @@ Need more than a quick answer? These guides cover the details.
 
     Requests are authenticated with your `API_KEY_SECRET` in the `authorization` header. Code examples are provided in JavaScript, PHP, Python, and Bash.
 
-    **MiroTalk SFU** and **P2P** refuse every request with `403` while `API_KEY_SECRET` is empty or still the default one. Set your own key first ([SFU](../mirotalk-sfu/api.md#api-key), [P2P](../mirotalk-p2p/api.md#api-key)).
+    **MiroTalk SFU**, **P2P**, **C2C**, **BRO** and **CME** refuse every request with `403` while `API_KEY_SECRET` is empty or still the default one. Set your own key first ([SFU](../mirotalk-sfu/api.md#api-key), [P2P](../mirotalk-p2p/api.md#api-key), [C2C](../mirotalk-c2c/api.md#api-key), [BRO](../mirotalk-bro/api.md#api-key), [CME](../mirotalk-cme/api.md#api-key)).
 
     **MiroTalk LK** has its own HTTP API: `POST /api/token` issues LiveKit access tokens, and `/api/host/*` endpoints run host actions (mute, remove, lock, waiting room, webinar mode, recording, live streaming, captions). Host endpoints are authorized with the caller's LiveKit token and role. See the [LK HTTP API](../mirotalk-lk/api.md).
 

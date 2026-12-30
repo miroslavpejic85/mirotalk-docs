@@ -497,6 +497,19 @@ To update your MiroTalk WEB instance to the latest version, run the script:
 
 ---
 
+### SFU tokens and API keys
+
+MiroTalk apps refuse their old default API keys. To let MiroTalk WEB create SFU tokens, use the same private key on both sides and restart both apps:
+
+| App | `.env` setting |
+| --- | --- |
+| MiroTalk SFU | `API_KEY_SECRET=your_generated_key` and `API_ALLOW_TOKEN=true` |
+| MiroTalk WEB | `MIROTALK_SFU_API_KEY_SECRET=your_generated_key` |
+
+Generate the key with `openssl rand -hex 32`. See [Set your API key](../mirotalk-sfu/api.md#api-key).
+
+---
+
 ## Changelogs
 
 Stay informed about project updates by following the commits of the MiroTalk WEB project [here](https://github.com/miroslavpejic85/mirotalkwebrtc/commits/master)

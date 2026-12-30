@@ -64,6 +64,10 @@ $ npm start
 
 Verify the installation: [http://YOUR.DOMAIN.NAME:8000](http://YOUR.DOMAIN.NAME:8000)
 
+!!! note
+
+    Set your own `API_KEY_SECRET` in `.env` (`openssl rand -hex 32`) if you use the [REST API](api.md#api-key), every request is refused without it.
+
 ---
 
 ## Using [PM2](https://pm2.keymetrics.io) (Process Manager)
@@ -358,6 +362,12 @@ To update your MiroTalk CME instance to the latest version, run the script:
 ```bash
 ./cmeUpdate.sh
 ```
+
+---
+
+### Set your own API key
+
+The [REST API](api.md#api-key) no longer accepts the default `API_KEY_SECRET`. If your `.env` still has `API_KEY_SECRET=call_me_api_key_secret` (or it is empty) and you use the API, set your own key (`openssl rand -hex 32`), restart MiroTalk CME, and use the same key in every app or script that calls the API. Everything else keeps working without it.
 
 ---
 

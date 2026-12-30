@@ -16,11 +16,28 @@ The deployed [BRO Swagger specification](https://bro.mirotalk.com/api/v1/docs) i
 !!! warning "Protect the API secret"
   Replace `YOUR_API_KEY_SECRET` with the value configured in `.env`. Keep it on a trusted backend and never ship it in public browser code.
 
+### Set your API key { #api-key }
+
+Generate a random key with `openssl rand -hex 32`, set it in `.env` and restart the server:
+
+```bash
+API_KEY_SECRET=your_generated_key
+```
+
+!!! danger "The default key is refused"
+    While `API_KEY_SECRET` is empty or still the old default `mirotalkbro_default_secret`, every protected endpoint in the table above answers `403`:
+
+    ```json
+    { "error": "Set your own API_KEY_SECRET to use the REST API." }
+    ```
+
+    The server also logs a warning at startup. If your integration used the default key, set your own in `.env` and use the same value in your requests.
+
 ---
 
 ## `POST /join`
 
-Upon a successful request, the API response will provide a Meeting Entry Point for the direct join to the room. The authorization for this request is determined by the `API_KEY_SECRET` configuration specified in your `.env` file.
+Upon a successful request, the API response will provide a Meeting Entry Point for the direct join to the room. The authorization for this request is determined by [`API_KEY_SECRET`](#api-key) in your `.env` file.
 
 ### JavaScript Join example
 
