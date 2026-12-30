@@ -223,6 +223,7 @@ API_KEY_SECRET="$(openssl rand -hex 32)"
 sed -i "s|NODE_ENV=.*|NODE_ENV=production|" .env
 sed -i "s|SFU_ANNOUNCED_IP=.*|SFU_ANNOUNCED_IP=$SERVER_IP|" .env
 sed -i "s|SERVER_LISTEN_PORT=.*|SERVER_LISTEN_PORT=$SERVER_PORT|" .env
+sed -i "s|^TRUST_PROXY=.*|TRUST_PROXY=1|" .env
 sed -i "s|JWT_SECRET=.*|JWT_SECRET=$JWT_SECRET|" .env
 sed -i "s|API_KEY_SECRET=.*|API_KEY_SECRET=$API_KEY_SECRET|" .env
 

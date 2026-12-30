@@ -180,6 +180,7 @@ API_KEY_SECRET="$(openssl rand -hex 32)"
 
 sed -i "s|NODE_ENV=.*|NODE_ENV=production|" .env
 sed -i "s|PORT=.*|PORT=$SERVER_PORT|" .env
+sed -i "s|^TRUST_PROXY=.*|TRUST_PROXY=1|" .env
 sed -i "s|JWT_KEY=.*|JWT_KEY=$JWT_KEY|" .env
 sed -i "s|API_KEY_SECRET=.*|API_KEY_SECRET=$API_KEY_SECRET|" .env
 

@@ -243,6 +243,14 @@ sudo certbot renew --dry-run --cert-name YOUR.DOMAIN.NAME
 sudo certbot certificates
 ```
 
+Set the number of proxies in `.env`, then restart MiroTalk. Without it all visitors share the proxy IP, so with `HOST_PROTECTED=true` one host login would let everyone in:
+
+```bash
+TRUST_PROXY=1
+```
+
+`1` is for this Nginx only, use `2` with Cloudflare in front of it.
+
 Verify your MiroTalk P2P instance: [https://YOUR.DOMAIN.NAME](https://YOUR.DOMAIN.NAME)
 
 ---

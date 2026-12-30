@@ -306,7 +306,7 @@ SERVER_HOST_URL=https://your.domain.name
 TRUST_PROXY=1
 ```
 
-- `TRUST_PROXY` is the **number of proxies** in front of MiroTalk: `1` for a single reverse proxy, `2` for Cloudflare + Nginx. Avoid `true`: it uses the first `X-Forwarded-For` entry, which clients can forge unless the proxy overwrites the header.
+- `TRUST_PROXY` is the **number of proxies** in front of MiroTalk: `1` for a single reverse proxy, `2` for Cloudflare + Nginx. `true` is the same as `1`, but avoid it on older versions: clients could forge their IP.
 - Keep the media ports (`40000-40100` TCP + UDP) open and **not** proxied.
 - A TURN server is **not** required for SFU to work. It is only recommended for clients behind restrictive firewalls, see [STUN & TURN](../coturn/stun-turn.md).
 
@@ -406,6 +406,14 @@ sudo certbot renew --dry-run --cert-name YOUR.DOMAIN.NAME
 # Show certificates
 sudo certbot certificates
 ```
+
+Set the number of proxies in `.env`, then restart MiroTalk. Without it all visitors share the proxy IP, so with `HOST_PROTECTED=true` one host login would let everyone in:
+
+```bash
+TRUST_PROXY=1
+```
+
+`1` is for this Nginx only, use `2` with Cloudflare in front of it.
 
 Verify your MiroTalk SFU instance: [https://YOUR.DOMAIN.NAME](https://YOUR.DOMAIN.NAME)
 
