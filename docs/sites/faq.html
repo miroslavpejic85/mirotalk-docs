@@ -754,7 +754,8 @@ SFU_MIN_PORT=40000
 SFU_MAX_PORT=40100
 SFU_NUM_WORKERS=&lt;CPU_core_count&gt;
 SFU_SERVER=true
-API_KEY_SECRET=your_secret
+JWT_SECRET=your_random_secret       # required: openssl rand -hex 32
+API_KEY_SECRET=your_own_api_key     # required to use the REST API: openssl rand -hex 32
 </code></pre>
 <p>Ensure firewall rules allow:</p>
 <ul>
@@ -790,7 +791,8 @@ HOST_USERS=alice:StrongPassword   # optional: only these hosts can start meeting
 <li><code>/api/v1/whip</code> — Create a WHIP endpoint and token for a room (SFU)</li>
 <li>Swagger docs at <code>/api/v1/docs</code></li>
 </ul>
-<p>Authentication uses an <code>API_KEY_SECRET</code> header. Code examples are provided in JavaScript, PHP, Python, and Bash.</p>
+<p>Requests are authenticated with your <code>API_KEY_SECRET</code> in the <code>authorization</code> header. Code examples are provided in JavaScript, PHP, Python, and Bash.</p>
+<p><strong>MiroTalk SFU</strong> refuses every request with <code>403</code> while <code>API_KEY_SECRET</code> is empty or still the default one. <a href="/mirotalk-sfu/api/#api-key">Set your own key</a> first.</p>
 <p><strong>MiroTalk LK</strong> has its own HTTP API: <code>POST /api/token</code> issues LiveKit access tokens, and <code>/api/host/*</code> endpoints run host actions (mute, remove, lock, waiting room, webinar mode, recording, live streaming, captions). Host endpoints are authorized with the caller's LiveKit token and role. See the <a href="/mirotalk-lk/api/">LK HTTP API</a>.</p>
 <div class="answer-foot"><button class="copy" type="button" data-id="does-mirotalk-have-a-rest-api"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
 </details>
@@ -1547,7 +1549,7 @@ EMAIL_FROM=yourEmailFrom
 <li><strong><code>SFU_ANNOUNCED_IP</code>:</strong> Set it to the server <strong>public IPv4</strong> (or a non-proxied domain), not a Docker/LAN IP.</li>
 <li><strong>Open the ports:</strong> <code>40000-40100</code> TCP <strong>and</strong> UDP in the host firewall, cloud security group, and router.</li>
 <li><strong>Docker networking:</strong> Use <code>network_mode: 'host'</code> (Linux) <strong>or</strong> publish <code>3010/tcp</code> and <code>40000-40100/tcp+udp</code> with <code>ports:</code>. The range must match <code>.env</code>.</li>
-<li><strong>Reverse proxy:</strong> Terminate SSL at the proxy and forward to <code>http://&lt;host&gt;:3010</code> with <strong>WebSockets enabled</strong>. Set <code>TRUST_PROXY=true</code> and <code>SERVER_HOST_URL=https://your.domain</code>. Don't proxy the media ports.</li>
+<li><strong>Reverse proxy:</strong> Terminate SSL at the proxy and forward to <code>http://&lt;host&gt;:3010</code> with <strong>WebSockets enabled</strong>. Set <code>TRUST_PROXY=1</code> (number of proxies in front) and <code>SERVER_HOST_URL=https://your.domain</code>. Don't proxy the media ports.</li>
 <li><strong>Cloudflare:</strong> Don't proxy the <code>SFU_ANNOUNCED_IP</code> domain (use DNS-only), because Cloudflare doesn't forward WebRTC media.</li>
 <li><strong>TURN:</strong> Not required for SFU to work. Add <a href="/coturn/installation/">coturn</a> only for users behind restrictive firewalls.</li>
 </ol>

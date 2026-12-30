@@ -96,6 +96,8 @@ SFU_ANNOUNCED_IP=Your-Server-Public-IPv4-or-Domain
 SFU_MIN_PORT=40000
 SFU_MAX_PORT=40100              # With 40000-40100 (~100 ports), supports about ~50 participants
 SFU_NUM_WORKERS=4               # Optional: if unset, defaults to CPU core count (`nproc`)
+JWT_SECRET=                     # Required, generate it with: openssl rand -hex 32
+API_KEY_SECRET=                 # Required to use the REST API, generate another one with: openssl rand -hex 32
 ```
 
 | Setting                         | What it does                                                                                                                                                                                                                                                                                    |
@@ -104,6 +106,8 @@ SFU_NUM_WORKERS=4               # Optional: if unset, defaults to CPU core count
 | `SFU_ANNOUNCED_IP`              | Public IPv4 address or domain name announced to clients for ICE/WebRTC connectivity. Required when the server is behind NAT, Docker, or cloud infrastructure.                                                                                                                                   |
 | `SFU_NUM_WORKERS`               | Number of parallel media workers. Typically set to the number of CPU cores for best performance. As a rough estimate, 1 worker can handle ~100 participants depending on video quality, bandwidth, and system load.                                                                             |
 | `SFU_MIN_PORT` / `SFU_MAX_PORT` | UDP port range used for WebRTC media traffic. Each participant consumes multiple dynamic ports for audio/video streams. A larger range allows more concurrent participants and connections. For reduced port exposure and easier scaling, you can enable `SFU_SERVER=true` ([WebRTCServer mode](#webrtcserver-optional)). |
+| `JWT_SECRET`                    | Signs login and meeting tokens, at least 32 characters. The server won't start without it. |
+| `API_KEY_SECRET`                | Key for the [REST API](api.md#api-key). While it is empty or still the old default, the server starts but every REST API request is refused. |
 
 ### Firewall
 
@@ -231,7 +235,7 @@ cd mirotalksfu
 # Copy and customize the config template
 cp app/src/config.template.js app/src/config.js
 
-# Copy and customize the environment template
+# Copy and customize the environment template (set JWT_SECRET and API_KEY_SECRET, see the table above)
 cp .env.template .env
 
 # Copy and customize the Docker Compose template

@@ -394,7 +394,8 @@ Need more than a quick answer? These guides cover the details.
     SFU_MAX_PORT=40100
     SFU_NUM_WORKERS=<CPU_core_count>
     SFU_SERVER=true
-    API_KEY_SECRET=your_secret
+    JWT_SECRET=your_random_secret       # required: openssl rand -hex 32
+    API_KEY_SECRET=your_own_api_key     # required to use the REST API: openssl rand -hex 32
     ```
 
     Ensure firewall rules allow:
@@ -430,7 +431,9 @@ Need more than a quick answer? These guides cover the details.
     - `/api/v1/whip` — Create a WHIP endpoint and token for a room (SFU)
     - Swagger docs at `/api/v1/docs`
 
-    Authentication uses an `API_KEY_SECRET` header. Code examples are provided in JavaScript, PHP, Python, and Bash.
+    Requests are authenticated with your `API_KEY_SECRET` in the `authorization` header. Code examples are provided in JavaScript, PHP, Python, and Bash.
+
+    **MiroTalk SFU** refuses every request with `403` while `API_KEY_SECRET` is empty or still the default one. [Set your own key](../mirotalk-sfu/api.md#api-key) first.
 
     **MiroTalk LK** has its own HTTP API: `POST /api/token` issues LiveKit access tokens, and `/api/host/*` endpoints run host actions (mute, remove, lock, waiting room, webinar mode, recording, live streaming, captions). Host endpoints are authorized with the caller's LiveKit token and role. See the [LK HTTP API](../mirotalk-lk/api.md).
 

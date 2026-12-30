@@ -59,6 +59,17 @@ If Node.js is installed, you can also use `npm run sync-env` and `npm run sync-e
 !!! note
     A new option missing from `.env` simply uses its default, so syncing is only needed when you want to change one.
 
+## ⚠️ Set your own API key
+
+The REST API no longer accepts the default `API_KEY_SECRET`. `sync-env.sh` never changes your existing values, so if your `.env` still has `API_KEY_SECRET=mirotalksfu_default_secret` (or it is empty) and you use the [REST API](api.md#api-key):
+
+1. Generate a key: `openssl rand -hex 32`
+2. Set it as `API_KEY_SECRET` in `.env`
+3. Restart MiroTalk SFU
+4. Use the same key in every app or script that calls the API
+
+Meetings keep working without it, only the REST API and the server dumps in the [RTCStats viewer](rtcstats.md) need the key.
+
 ## Customized frontend files
 
 If you edit the frontend files directly (`BRAND_HTML_INJECTION=false`, files in `public/views`), the update replaces the base code and overwrites those edits. In that case, preserve your edits with one of these options:

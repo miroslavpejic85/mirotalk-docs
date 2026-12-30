@@ -375,8 +375,8 @@ SCALING_MAX_PEERS_PER_NODE=0                      # e.g. 800 to stop placing new
 SCALING_MULTI_WORKER_ROOMS=true
 
 # Shared secrets: MUST be identical on all nodes
-JWT_KEY=...
-API_KEY_SECRET=...
+JWT_SECRET=...
+API_KEY_SECRET=...                                # your own, the default one is refused
 # HOST_PROTECTED / HOST_USERS / PRESENTERS / OIDC_* ... identical as well
 ```
 

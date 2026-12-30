@@ -25,11 +25,28 @@ Read and try every request in the [interactive API reference](https://sfu.mirota
 !!! warning "Protect the API secret"
   Replace `YOUR_API_KEY_SECRET` with the value configured in `.env`. Keep it on a trusted backend and never ship it in public browser code.
 
+### Set your API key { #api-key }
+
+Generate a random key with `openssl rand -hex 32`, set it in `.env` and restart the server:
+
+```bash
+API_KEY_SECRET=your_generated_key
+```
+
+!!! danger "The default key is refused"
+    While `API_KEY_SECRET` is empty or still the old default `mirotalksfu_default_secret`, every endpoint in the table above answers `403`:
+
+    ```json
+    { "error": "Set your own API_KEY_SECRET to use the REST API." }
+    ```
+
+    The server also logs a warning at startup. If your integration used the default key, set your own in `.env` and use the same value in your requests.
+
 ---
 
 ## `GET /stats`
 
-Upon a successful request, the API response will provide the total of Rooms and Users. The authorization for this request is determined by the `api.keySecret` configuration specified in your `config.js` file.
+Upon a successful request, the API response will provide the total of Rooms and Users. The authorization for this request is determined by [`API_KEY_SECRET`](#api-key) in your `.env` file.
 
 ### JavaScript Example
 
@@ -151,7 +168,7 @@ curl $MIROTALK_URL \
 
 ## `GET /meetings`
 
-Upon a successful request, the API response will provide the active Meetings. The authorization for this request is determined by the `api.keySecret` configuration specified in your `config.js` file.
+Upon a successful request, the API response will provide the active Meetings. The authorization for this request is determined by [`API_KEY_SECRET`](#api-key) in your `.env` file.
 
 ### JavaScript Example
 
@@ -274,7 +291,7 @@ curl $MIROTALK_URL \
 
 ## `POST /meeting`
 
-Upon a successful request, the API response will provide a Meeting Entry Point or Room URL. The authorization for this request is determined by the `api.keySecret` configuration specified in your `config.js` file.
+Upon a successful request, the API response will provide a Meeting Entry Point or Room URL. The authorization for this request is determined by [`API_KEY_SECRET`](#api-key) in your `.env` file.
 
 ### JavaScript Example
 
@@ -669,7 +686,7 @@ curl "$MIROTALK_URL/$ROOM" \
 
 ## `DELETE /meeting/{room}/peer/{peerId}` { #remove-participant }
 
-Remove a participant from an active meeting. Get the `peerId` from [`GET /meeting/{room}`](#get-meetingroom). Disabled by default: set `API_ALLOW_MEETING_PEERS=true` in the `.env` to use it. It is refused while `API_KEY_SECRET` is the default one.
+Remove a participant from an active meeting. Get the `peerId` from [`GET /meeting/{room}`](#get-meetingroom). Disabled by default: set `API_ALLOW_MEETING_PEERS=true` in the `.env` to use it.
 
 The optional `message` (max 200 characters) is shown to the participant as the reason. They are not banned and can join again. WHIP and IP camera participants are stopped.
 
@@ -812,7 +829,7 @@ curl "$MIROTALK_URL/$ROOM/peer/$PEER_ID" \
 
 ## `POST /meeting/{room}/peer/{peerId}/action` { #participant-action }
 
-Mute a participant, or stop their camera or screen share. Get the `peerId` from [`GET /meeting/{room}`](#get-meetingroom). Disabled by default: set `API_ALLOW_MEETING_PEERS=true` in the `.env` to use it. It is refused while `API_KEY_SECRET` is the default one.
+Mute a participant, or stop their camera or screen share. Get the `peerId` from [`GET /meeting/{room}`](#get-meetingroom). Disabled by default: set `API_ALLOW_MEETING_PEERS=true` in the `.env` to use it.
 
 | `action` | What it does |
 | --- | --- |
@@ -961,7 +978,7 @@ curl "$MIROTALK_URL/$ROOM/peer/$PEER_ID/action" \
 
 ## `POST /join`
 
-Upon a successful request, the API response will provide a Meeting Entry Point for the direct join to the room. The authorization for this request is determined by the `api.keySecret` configuration specified in your `config.js` file.
+Upon a successful request, the API response will provide a Meeting Entry Point for the direct join to the room. The authorization for this request is determined by [`API_KEY_SECRET`](#api-key) in your `.env` file.
 
 The `token` can also set what guests can use in the room, see [Guest permissions](#guest-permissions).
 
@@ -1165,7 +1182,7 @@ curl -X POST "$MIROTALK_URL" \
 
 ## `POST /token`
 
-Upon a successful request, the API response will provide a valid Token for the meeting. The authorization for this request is determined by the `api.keySecret` configuration specified in your `config.js` file.
+Upon a successful request, the API response will provide a valid Token for the meeting. The authorization for this request is determined by [`API_KEY_SECRET`](#api-key) in your `.env` file.
 
 ### Guest permissions
 
@@ -1321,7 +1338,7 @@ curl $MIROTALK_URL \
 
 ## `POST /whip`
 
-Upon a successful request, the API response will provide the WHIP endpoint URL and a per-room Bearer token, ready to use in OBS Studio, FFmpeg, GStreamer, or any other WHIP client. WHIP must be enabled (`WHIP_ENABLED=true`). The authorization for this request is determined by the `api.keySecret` configuration specified in your `config.js` file. See [WHIP Ingest](whip.md) for details.
+Upon a successful request, the API response will provide the WHIP endpoint URL and a per-room Bearer token, ready to use in OBS Studio, FFmpeg, GStreamer, or any other WHIP client. WHIP must be enabled (`WHIP_ENABLED=true`). The authorization for this request is determined by [`API_KEY_SECRET`](#api-key) in your `.env` file. See [WHIP Ingest](whip.md) for details.
 
 | Field    | Required | Description                                         |
 | -------- | -------- | --------------------------------------------------- |
@@ -1486,8 +1503,8 @@ Response:
 
     ```javascript
     api: {
-        // Default secret key for app/api
-        keySecret: 'YOUR_API_KEY_SECRET',
+        // Your own API_KEY_SECRET from .env, the default one is refused
+        keySecret: process.env.API_KEY_SECRET,
         // Define which endpoints are allowed
         allowed: {
             meetings: true,
