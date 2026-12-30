@@ -48,12 +48,16 @@ git clone https://github.com/miroslavpejic85/mirotalkwebrtc.git
 # Navigate to the project directory
 cd mirotalkwebrtc
 
-# Copy and customize the environment template
-cp .env.template .env
+# Create .env with random secrets, then set SERVER_URL, ADMIN_EMAIL and ADMIN_USERNAME in it
+sh scripts/create-env.sh
 
 # Copy and customize the config template
 cp backend/config.template.js backend/config.js
 ```
+
+!!! note "Admin account"
+
+    Sign up with exactly the `ADMIN_EMAIL`, `ADMIN_USERNAME` and `ADMIN_PASSWORD` from your `.env` to get the admin account. MiroTalk WEB refuses to start while `JWT_KEY`, `API_SECRET_KEY` or `ADMIN_PASSWORD` is empty or still the public default from `.env.template`.
 
 ---
 
@@ -256,8 +260,8 @@ git clone https://github.com/miroslavpejic85/mirotalkwebrtc.git
 # Navigate to the project directory
 cd mirotalkwebrtc
 
-# Copy and customize the environment template
-cp .env.template .env
+# Create .env with random secrets, then set SERVER_URL, ADMIN_EMAIL and ADMIN_USERNAME in it
+sh scripts/create-env.sh
 
 # Copy and customize the config template
 cp backend/config.template.js backend/config.js

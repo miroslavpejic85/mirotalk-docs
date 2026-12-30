@@ -103,6 +103,18 @@ if [[ -z "$DOMAIN" ]]; then
 fi
 
 #---------------------------------------------
+# Set admin account
+#---------------------------------------------
+
+read -p $'⚠️ \e[33m[READ] Enter the admin email (Enter for admin@'"$DOMAIN"$'): \e[0m' ADMIN_EMAIL || true
+ADMIN_EMAIL="${ADMIN_EMAIL:-admin@$DOMAIN}"
+ADMIN_USERNAME="admin"
+
+if [[ ! "$ADMIN_EMAIL" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]]; then
+    error "Invalid admin email: $ADMIN_EMAIL"
+fi
+
+#---------------------------------------------
 # Set Server Public IPv4
 #---------------------------------------------
 
@@ -167,32 +179,23 @@ cd $PROJECT_DIR
 #---------------------------------------------
 
 info "Setting up configuration files..."
-cp .env.template .env
+# Creates .env with random secrets: JWT_KEY, API_SECRET_KEY, SESSION_SECRET, ADMIN_PASSWORD, MONGO_PASSWORD (also in MONGO_URL)
+sh scripts/create-env.sh > /dev/null
 cp backend/config.template.js backend/config.js
 
 #---------------------------------------------
 # Set environment
 #---------------------------------------------
 
-info "Generating secrets..."
-JWT_KEY="$(openssl rand -hex 32)"
-API_KEY_SECRET="$(openssl rand -hex 32)"
+sed -i "s|^NODE_ENV=.*|NODE_ENV=production|" .env
+sed -i "s|^SERVER_PORT=.*|SERVER_PORT=$SERVER_PORT|" .env
+sed -i "s|^SERVER_URL=.*|SERVER_URL=https://$DOMAIN|" .env
+sed -i "s|^ADMIN_EMAIL=.*|ADMIN_EMAIL=$ADMIN_EMAIL|" .env
+sed -i "s|^ADMIN_USERNAME=.*|ADMIN_USERNAME=$ADMIN_USERNAME|" .env
 
-MONGO_USERNAME="root"
-MONGO_PASSWORD=$(openssl rand -hex 16)
-MONGO_DATABASE="mirotalk"
-MONGO_PORT="27017"
+get_env() { sed -n -E "s/^$1=([^[:space:]]*).*/\1/p" .env | tail -n 1; }
 
-sed -i "s|NODE_ENV=.*|NODE_ENV=production|" .env
-sed -i "s|PORT=.*|PORT=$SERVER_PORT|" .env
-sed -i "s|JWT_KEY=.*|JWT_KEY=$JWT_KEY|" .env
-sed -i "s|API_KEY_SECRET=.*|API_KEY_SECRET=$API_KEY_SECRET|" .env
-sed -i "s|MONGO_USERNAME=.*|MONGO_USERNAME=$MONGO_USERNAME|" .env
-sed -i "s|MONGO_PASSWORD=.*|MONGO_PASSWORD=$MONGO_PASSWORD|" .env
-sed -i "s|MONGO_DATABASE=.*|MONGO_DATABASE=$MONGO_DATABASE|" .env
-sed -i "s|MONGO_PORT=.*|MONGO_PORT=$MONGO_PORT|" .env
-
-info "MongoDB credentials configured successfully"
+info "Environment configured successfully"
 
 #---------------------------------------------
 # Customize docker-compose.yml network and volumes
@@ -224,7 +227,8 @@ services:
             MONGO_INITDB_ROOT_PASSWORD: \${MONGO_PASSWORD}
             MONGO_INITDB_DATABASE: \${MONGO_DATABASE}
         ports:
-            - '\${MONGO_PORT}:\${MONGO_PORT}'
+            # Reachable from this host only: Docker-published ports usually bypass the firewall.
+            - '127.0.0.1:\${MONGO_PORT}:\${MONGO_PORT}'
         volumes:
             - './.mongodb_data:/data/db'
         command: mongod --quiet --logpath /dev/null
@@ -329,14 +333,20 @@ certbot renew --dry-run --cert-name $DOMAIN
 info "MiroTalk WEB installation complete!"
 info "Access your instance at \e[32mhttps://$DOMAIN\e[0m"
 echo ""
+info "Admin account: sign up at https://$DOMAIN with exactly these values"
+echo -e "  ADMIN_EMAIL:    \e[33m$ADMIN_EMAIL\e[0m"
+echo -e "  ADMIN_USERNAME: \e[33m$ADMIN_USERNAME\e[0m"
+echo -e "  ADMIN_PASSWORD: \e[33m$(get_env ADMIN_PASSWORD)\e[0m"
+echo ""
 info "Application Secrets:"
-echo -e "  JWT_KEY:        \e[33m$JWT_KEY\e[0m"
-echo -e "  API_KEY_SECRET: \e[33m$API_KEY_SECRET\e[0m"
+echo -e "  JWT_KEY:        \e[33m$(get_env JWT_KEY)\e[0m"
+echo -e "  API_SECRET_KEY: \e[33m$(get_env API_SECRET_KEY)\e[0m"
 echo ""
 info "MongoDB Credentials:"
-echo -e "  MONGO_USERNAME: \e[33m$MONGO_USERNAME\e[0m"
-echo -e "  MONGO_PASSWORD: \e[33m$MONGO_PASSWORD\e[0m"
-echo -e "  MONGO_DATABASE: \e[33m$MONGO_DATABASE\e[0m"
-echo -e "  MONGO_PORT:     \e[33m$MONGO_PORT\e[0m"
+echo -e "  MONGO_USERNAME: \e[33m$(get_env MONGO_USERNAME)\e[0m"
+echo -e "  MONGO_PASSWORD: \e[33m$(get_env MONGO_PASSWORD)\e[0m"
+echo -e "  MONGO_DATABASE: \e[33m$(get_env MONGO_DATABASE)\e[0m"
+echo -e "  MONGO_PORT:     \e[33m$(get_env MONGO_PORT)\e[0m"
 echo ""
+info "To create MiroTalk SFU tokens, set MIROTALK_SFU_API_KEY_SECRET in $PROJECT_DIR/.env to the API_KEY_SECRET of your SFU"
 warning "Save these secrets and credentials securely. They are stored in $PROJECT_DIR/.env"
