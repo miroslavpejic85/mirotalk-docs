@@ -169,8 +169,8 @@ cd kubernetes/production
 cp ../../.env.template .env
 ```
 
-- **`.env`**: your usual MiroTalk settings (see [SFU configuration](configurations.md)). It is shared by every node, so secrets are identical everywhere. **`JWT_SECRET` is required** (`openssl rand -hex 32`), the server won't start without it. Also set `API_KEY_SECRET`, `HOST_*`, `OIDC_*`, ... as you need.
-- **`kustomization.yaml`**: `NODE_DOMAIN`, `SERVER_HOST_URL`, `SFU_NUM_WORKERS` (≤ vCPUs per node). These, and the per-node values in `mirotalksfu.yaml`, **override the same keys in `.env`**.
+- **`.env`**: your usual MiroTalk settings (see [SFU configuration](configurations.md)). It is shared by every node, so secrets are identical everywhere. **`JWT_SECRET` is required** (`openssl rand -hex 32`), the server won't start without it (the same applies to `OIDC_SECRET` when `OIDC_ENABLED=true`). Also set `API_KEY_SECRET`, `HOST_*`, `OIDC_*`, ... as you need.
+- **`kustomization.yaml`**: `NODE_DOMAIN`, `SERVER_HOST_URL`, `SFU_NUM_WORKERS` (≤ vCPUs per node). These, and the per-node values in `mirotalksfu.yaml`, **override the same keys in `.env`**. `TRUST_PROXY=1` counts Traefik only. With a proxy or CDN in front of it (e.g. Cloudflare proxied DNS) set `2`, and list its IP ranges in the Traefik `forwardedHeaders.trustedIPs`, otherwise Traefik drops the client IP it sends.
 - **`ingress.yaml`**: your hosts, one per node + `meet`, in both `tls.hosts` and `rules`.
 
 ### 7. Deploy
@@ -215,6 +215,7 @@ A stopping pod finishes within ~30 seconds (`terminationGracePeriodSeconds: 45`)
 | Symptom | Fix |
 | ------- | --- |
 | Pod `CrashLoopBackOff`, log `JWT_SECRET is not set` | Set `JWT_SECRET` in `.env`, `kubectl apply -k kubernetes/production`, delete the pods |
+| Pod `CrashLoopBackOff`, log `OIDC_SECRET is not set` or `publicly known default value` | Set your own `OIDC_SECRET` in `.env` (`openssl rand -hex 32`), `kubectl apply -k kubernetes/production`, delete the pods |
 | No pod on a node | Node not labelled: `kubectl label node sfuN mirotalk/sfu=true` |
 | Pod `CrashLoopBackOff`, log `EADDRINUSE` | Port `3010` / `40000+` already used on the host, e.g. an old Docker Compose MiroTalk still running |
 | Page loads, but no audio/video | Media ports blocked (firewall / provider firewall, UDP **and** TCP), or wrong announced IP: `kubectl -n mirotalk exec <pod> -- printenv SFU_ANNOUNCED_IP` must be the public IP |

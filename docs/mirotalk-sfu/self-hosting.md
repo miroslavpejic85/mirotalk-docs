@@ -299,9 +299,10 @@ Terminate SSL at the reverse proxy and forward to MiroTalk over plain HTTP, so y
 ```bash
 SFU_ANNOUNCED_IP=Your-Server-Public-IPv4
 SERVER_HOST_URL=https://your.domain.name
-TRUST_PROXY=true
+TRUST_PROXY=1
 ```
 
+- `TRUST_PROXY` is the **number of proxies** in front of MiroTalk: `1` for a single reverse proxy, `2` for Cloudflare + Nginx. Avoid `true`: it uses the first `X-Forwarded-For` entry, which clients can forge unless the proxy overwrites the header.
 - Keep the media ports (`40000-40100` TCP + UDP) open and **not** proxied.
 - A TURN server is **not** required for SFU to work. It is only recommended for clients behind restrictive firewalls, see [STUN & TURN](../coturn/stun-turn.md).
 

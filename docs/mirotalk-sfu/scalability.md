@@ -437,7 +437,7 @@ server {
 }
 ```
 
-Set `TRUST_PROXY=true` on the nodes when they sit behind a proxy (correct client IPs for rate limits and host protection).
+Set `TRUST_PROXY` on the nodes to the **number of proxies** in front of them (correct client IPs for rate limits and host protection): `1` for this Nginx, `2` with Cloudflare in front of it. Avoid `true`: it uses the first `X-Forwarded-For` entry, which clients can forge.
 
 !!! tip "Tip"
 
