@@ -123,7 +123,7 @@ Set these parameters in your `.env` file:
 | Variable | Default | Description |
 | :--- | :--- | :--- |
 | `PRESENTERS` | — | Presenter login usernames, or OIDC verified emails / `sub` values (comma-separated) |
-| `PRESENTER_JOIN_FIRST` | `true` | The first participant to join the room becomes presenter |
+| `PRESENTER_JOIN_FIRST` | `true` | The first participant to join the room becomes presenter. When the last presenter leaves, the next one takes over |
 
 **Example:**
 
@@ -140,6 +140,9 @@ PRESENTER_JOIN_FIRST=true
 | **Host login** (`HOST_PROTECTED` or `HOST_USER_AUTH`) | Add the **login username** to `PRESENTERS`, not the display name. In `HOST_USERS="alice:<pass>:Alice:*"`, the login username is `alice` |
 | **OIDC** | Add the verified **email** or the **`sub`** claim to `PRESENTERS` |
 | **JWT token** | Join with a token created with `presenter: true` (see the [REST API](./api.md)) |
+
+!!! note
+    With `HOST_PROTECTED`, `HOST_USER_AUTH` or OIDC enabled, `PRESENTER_JOIN_FIRST` applies only to **logged-in** participants. Guests never become presenter automatically, not even when the host leaves: the room stays without a presenter until a logged-in participant joins.
 
 !!! tip
     To make a specific person presenter every time, use host login, OIDC or a token. For open rooms without login, `PRESENTER_JOIN_FIRST=true` is the simplest choice.
