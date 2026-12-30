@@ -792,7 +792,7 @@ HOST_USERS=alice:StrongPassword   # optional: only these hosts can start meeting
 <li>Swagger docs at <code>/api/v1/docs</code></li>
 </ul>
 <p>Requests are authenticated with your <code>API_KEY_SECRET</code> in the <code>authorization</code> header. Code examples are provided in JavaScript, PHP, Python, and Bash.</p>
-<p><strong>MiroTalk SFU</strong> refuses every request with <code>403</code> while <code>API_KEY_SECRET</code> is empty or still the default one. <a href="/mirotalk-sfu/api/#api-key">Set your own key</a> first.</p>
+<p><strong>MiroTalk SFU</strong> and <strong>P2P</strong> refuse every request with <code>403</code> while <code>API_KEY_SECRET</code> is empty or still the default one. Set your own key first (<a href="/mirotalk-sfu/api/#api-key">SFU</a>, <a href="/mirotalk-p2p/api/#api-key">P2P</a>).</p>
 <p><strong>MiroTalk LK</strong> has its own HTTP API: <code>POST /api/token</code> issues LiveKit access tokens, and <code>/api/host/*</code> endpoints run host actions (mute, remove, lock, waiting room, webinar mode, recording, live streaming, captions). Host endpoints are authorized with the caller's LiveKit token and role. See the <a href="/mirotalk-lk/api/">LK HTTP API</a>.</p>
 <div class="answer-foot"><button class="copy" type="button" data-id="does-mirotalk-have-a-rest-api"><i data-lucide="link"></i><span>Copy link</span></button></div></div>
 </details>

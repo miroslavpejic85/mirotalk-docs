@@ -49,7 +49,7 @@ git clone https://github.com/miroslavpejic85/mirotalk.git
 # Navigate to the project directory
 cd mirotalk
 
-# Copy and customize the environment template
+# Copy and customize the environment template (set JWT_KEY and API_KEY_SECRET, see below)
 cp .env.template .env
 
 # Copy and customize the config template
@@ -61,6 +61,13 @@ npm ci
 # Start the server
 npm start
 ```
+
+Set these secrets in `.env` before starting the server, each with its own value from `openssl rand -hex 32`:
+
+| Setting | What it does |
+| --- | --- |
+| `JWT_KEY` | Signs login and meeting tokens, at least 32 characters. The server won't start without it. |
+| `API_KEY_SECRET` | Key for the [REST API](api.md#api-key). While it is empty or still the old default, the server starts but every REST API request is refused. |
 
 Verify the installation: [http://YOUR.DOMAIN.NAME:3000](http://YOUR.DOMAIN.NAME:3000)
 
@@ -101,7 +108,7 @@ git clone https://github.com/miroslavpejic85/mirotalk.git
 # Navigate to the project directory
 cd mirotalk
 
-# Copy and customize the environment template
+# Copy and customize the environment template (set JWT_KEY and API_KEY_SECRET, see Quick start)
 cp .env.template .env
 
 # Copy and customize the config template
