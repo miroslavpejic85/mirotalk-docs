@@ -7,7 +7,7 @@ description: Explore MiroTalk LK features: HD video, screen sharing, whiteboard,
 
 - 🎥 Video & 🎙️ audio with simulcast, adaptive stream and dynacast
 - 🖥️ Screen sharing (with tab/system audio) shown in a spotlight layout
-- 🎞️ Share a video file (**More options → Share a video file**): it plays in your browser and goes out as your screen share, with its sound, so everyone watches it together; it stops when the video ends or when you stop sharing
+- 🎞️ Share a video file (**More options → Share a video file**): it plays in your browser and goes out as your screen share, with its sound, so everyone watches it together; it stops when the video ends, or when you stop it with **More options → Stop the video file** or the screen share button (**Stop sharing**)
 - ✏️ Draw on a screen share: everyone's pointer with their name and freehand strokes in their own colour, gone after a few seconds
 - 📌 Pin anyone (or a screen share) to the spotlight, and switch between grid and speaker view (remembered); the host can put someone in the spotlight **for everyone**
 - 👥 Participants panel with live mic/camera status for everyone
