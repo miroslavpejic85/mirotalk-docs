@@ -2,7 +2,7 @@
 
 ![mirotalksfu-hp](../images/mirotalk-sfu-login.png)
 
-Host protection lets you secure video conferencing rooms by requiring authentication before creating or joining a room.
+Host protection requires a host to authenticate before opening a room. Guests can join an existing room; use `HOST_USER_AUTH` to require participants to authenticate too.
 
 ## Configuration
 
@@ -52,19 +52,32 @@ HOST_USERS='[{"username":"alice","password":"<strong-password>","displayname":"A
 When `HOST_PROTECTED` is `true`:
 
 1. The host must log in with a username and password.
-2. On success, the host's IP is saved as an authenticated IP.
-3. The host can now create rooms, join rooms, and share links.
-4. Guests can join freely while the host is active.
-5. When the host leaves the room or closes the browser, their IP is removed — preventing further unauthorized access.
-6. The host must log in again to regain access.
+2. On success, the server creates a browser session using an `HttpOnly`, `SameSite=Lax` cookie. Host authentication is no longer based on the IP address.
+3. The host can create rooms, join rooms, and share links. Another browser on the same network must log in separately.
+4. Guests can join an existing room while `HOST_USER_AUTH` is disabled.
+5. The host session ends on logout, when the host leaves the room or after 24 hours. The browser also treats the cookie as a session cookie.
+6. To regain host access, log in again. Standalone server restarts also clear host sessions.
 
 When `HOST_USER_AUTH` is also `true`, **participants** are additionally required to authenticate before joining.
+
+!!! note "Upgrading from IP-based host login"
+    Hosts must log in again after updating. A login no longer grants host access to other devices sharing the same IP address.
+
+!!! note "HTTPS and embedded meetings"
+    Use HTTPS and allow cookies for the MiroTalk site. Behind an HTTPS reverse proxy, configure `TRUST_PROXY` and forward the original protocol so the session cookie is marked `Secure`. See [self-hosting](self-hosting.md).
+
+    In an iframe, browsers may block the session cookie. When joining a room after login in an iframe, the login page includes the login token in the join URL as a fallback. Treat that URL as a credential.
+
+In [SFU cluster mode](scalability.md#option-4-built-in-cluster-with-redis), host session identifiers are shared between nodes through Redis. Cookies are scoped to their hostname; the login page can include the login token in the join URL when a room is hosted on another node.
 
 ---
 
 ## Token
 
-After authentication, a JWT token is stored in `window.sessionStorage.peer_token`. The default expiration is **1 hour**, configurable via `JWT_EXPIRATION` in the `.env` file. Tokens can also be generated through the [REST API](./api.md).
+After authentication, a JWT token is stored in `window.sessionStorage.peer_token`. This is separate from the host session cookie. The token expiration defaults to **1 hour**, configurable via `JWT_EXPIRATION` in the `.env` file. Tokens can also be generated through the [REST API](./api.md).
+
+!!! warning "Keep token links private"
+    Anyone with a valid token can use it until it expires. Logging out of the host session does not revoke an already issued JWT.
 
 ---
 

@@ -298,7 +298,7 @@ Compared to Option 2 (room hash on the load balancer), SFU nodes coordinate thro
 - Nodes can be added or removed at any time, with no room reshuffling.
 - A dead node's rooms are taken over by the remaining nodes.
 - The REST API (`/stats`, `/meetings`, `/activeRooms`, `DELETE /meeting`) works **cluster-wide** from any node.
-- A host login (host protection) on one node is valid on every node.
+- Host sessions are shared across nodes; the browser must present the session cookie or a valid login token.
 
 !!! tip "Kubernetes"
 
@@ -412,6 +412,7 @@ server {
         proxy_set_header Connection "upgrade";
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
         proxy_read_timeout 600s;
         proxy_send_timeout 600s;
     }
@@ -431,13 +432,14 @@ server {
         proxy_set_header Connection "upgrade";
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
         proxy_read_timeout 600s;
         proxy_send_timeout 600s;
     }
 }
 ```
 
-Set `TRUST_PROXY` on the nodes to the **number of proxies** in front of them (correct client IPs for rate limits and host protection): `1` for this Nginx, `2` with Cloudflare in front of it. `true` is the same as `1`, but avoid it on older versions: clients could forge their IP.
+Set `TRUST_PROXY` on the nodes to the **number of proxies** in front of them (correct client IPs for rate limits and the IP allow-list): `1` for this Nginx, `2` with Cloudflare in front of it. `true` is the same as `1`, but avoid it on older versions: clients could forge their IP. Block direct access to the app port and ensure every request passes through the configured proxy chain; too many trusted hops can allow IP spoofing.
 
 !!! tip "Tip"
 
@@ -478,7 +480,7 @@ curl -s -H "authorization: YOUR_API_KEY_SECRET" https://meet.yourdomain.com/api/
 
 | Feature | Behavior in cluster mode |
 | ------- | ------------------------- |
-| Host protection | Logins/logouts are replicated to every node through Redis. |
+| Host protection | Session identifiers and logouts are replicated through Redis. Cookies are hostname-scoped, so the login page can pass a login token in the join URL when routing to another node. Keep token URLs private. |
 | OIDC | Set `OIDC_BASE_URL_DYNAMIC=true` and list the entry URL and every node URL in `OIDC_ALLOWED_DYNAMIC_BASE_URLS`. Register each node's `/auth/callback` URL in your identity provider. The provider's SSO session signs users in on the node they land on. |
 | REST API | `GET /stats`, `/meetings`, `/activeRooms` include all nodes. `DELETE /meeting/ROOM` is forwarded to the room's node. |
 | WHIP (OBS, FFmpeg) | `POST /api/v1/whip` returns the URL of the node hosting the room; use it. A `POST /whip/ROOM` to another node gets a `307`. |
@@ -519,7 +521,7 @@ curl -s -H "authorization: YOUR_API_KEY_SECRET" https://meet.yourdomain.com/api/
 | `mirotalksfu:nodes` | Set of node ids |
 | `mirotalksfu:node:<id>` | JSON: url, peers, rooms (expires after `SCALING_NODE_TTL`) |
 | `mirotalksfu:room:<room>` | Id of the node hosting or reserved for the room |
-| `mirotalksfu:set:hostauth` | Host protection logins shared by all nodes |
+| `mirotalksfu:set:hostsessions` | Hashed host-session identifiers and expiration times shared by all nodes |
 | `mirotalksfu:rpc:<id>` (pub/sub) | Requests between nodes (meetings list, end meeting) |
 
 ---
